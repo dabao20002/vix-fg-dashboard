@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-14",
+  "vix": 22.46,
+  "vix_change": -0.79,
+  "vix_change_pct": -3.4,
+  "vix_zone": {
+    "key": "elevated",
+    "en": "Elevated",
+    "zh": "偏高・警戒"
+  },
+  "fg_score": 27.83,
+  "fg_change": 0.0,
+  "fg_rating": "fear",
+  "fg_zone": {
+    "key": "fear",
+    "en": "Fear",
+    "zh": "恐慌"
+  },
+  "previous_date": "2026-12-11",
+  "total_records": 275,
+  "updated_at": "2026-12-14T15:04:39Z",
+  "sources": {
+    "vix": "yahoo_finance",
+    "fg": "cnn_dataviz"
+  }
+}

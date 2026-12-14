@@ -1,0 +1,14 @@
+{
+  "github_username": "dabao20002",
+  "github_repo": "vix-fg-dashboard",
+  "public_data_base_url": "https://dabao20002.github.io/vix-fg-dashboard/data",
+  "fallback_raw_base_url": "https://raw.githubusercontent.com/dabao20002/vix-fg-dashboard/main/docs/data",
+  "window": {
+    "title": "VIX × CNN Fear & Greed 儀表板",
+    "width": 420,
+    "height": 860,
+    "min_width": 360,
+    "min_height": 680
+  },
+  "default_range_days": 90
+}
