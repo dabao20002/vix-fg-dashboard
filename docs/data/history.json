@@ -1,10 +1,10 @@
 {
-  "updated_at": "2026-12-14T22:44:29Z",
+  "updated_at": "2026-12-15T22:44:57Z",
   "sources": {
     "vix": "yahoo_finance",
     "fg": "cnn_dataviz"
   },
-  "count": 275,
+  "count": 276,
   "records": [
     {
       "date": "2025-11-10",
@@ -1653,7 +1653,13 @@
     {
       "date": "2026-12-14",
       "vix": 24.61,
-      "fg_score": 23.94,
+      "fg_score": 25.77,
+      "fg_rating": "fear"
+    },
+    {
+      "date": "2026-12-15",
+      "vix": 25.4,
+      "fg_score": 22.09,
       "fg_rating": "extreme fear"
     }
   ]
