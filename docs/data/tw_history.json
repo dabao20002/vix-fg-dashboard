@@ -1,12 +1,2032 @@
 {
-  "updated_at": "2026-12-16T15:00:16Z",
+  "updated_at": "2026-12-16T15:18:15Z",
   "sources": {
     "margin_balance": "TWSE MI_MARGN",
     "foreign_net": "TWSE BFI82U",
     "futures_oi": "TAIFEX TXF"
   },
-  "count": 46,
+  "count": 248,
   "records": [
+    {
+      "date": "2025-12-08",
+      "margin_balance_billion": 3247.39,
+      "margin_change_billion": 18.23,
+      "foreign_net_billion": 140.88,
+      "futures_net_oi": -27463,
+      "futures_long_oi": 22295,
+      "futures_short_oi": 49758,
+      "futures_oi_change": 0
+    },
+    {
+      "date": "2025-12-09",
+      "margin_balance_billion": 3268.84,
+      "margin_change_billion": 21.45,
+      "foreign_net_billion": -58.88,
+      "futures_net_oi": -31427,
+      "futures_long_oi": 20194,
+      "futures_short_oi": 51621,
+      "futures_oi_change": -3964
+    },
+    {
+      "date": "2025-12-10",
+      "margin_balance_billion": 3276.95,
+      "margin_change_billion": 8.1,
+      "foreign_net_billion": 196.07,
+      "futures_net_oi": -28629,
+      "futures_long_oi": 21765,
+      "futures_short_oi": 50394,
+      "futures_oi_change": 2798
+    },
+    {
+      "date": "2025-12-11",
+      "margin_balance_billion": 3266.72,
+      "margin_change_billion": -10.23,
+      "foreign_net_billion": -189.77,
+      "futures_net_oi": -31008,
+      "futures_long_oi": 21050,
+      "futures_short_oi": 52058,
+      "futures_oi_change": -2379
+    },
+    {
+      "date": "2025-12-12",
+      "margin_balance_billion": 3293.5,
+      "margin_change_billion": 26.78,
+      "foreign_net_billion": 166.24,
+      "futures_net_oi": -29032,
+      "futures_long_oi": 22121,
+      "futures_short_oi": 51153,
+      "futures_oi_change": 1976
+    },
+    {
+      "date": "2025-12-15",
+      "margin_balance_billion": 3318.59,
+      "margin_change_billion": 25.1,
+      "foreign_net_billion": -489.95,
+      "futures_net_oi": -33686,
+      "futures_long_oi": 20312,
+      "futures_short_oi": 53998,
+      "futures_oi_change": -4654
+    },
+    {
+      "date": "2025-12-16",
+      "margin_balance_billion": 3287.89,
+      "margin_change_billion": -30.7,
+      "foreign_net_billion": -595.01,
+      "futures_net_oi": -34213,
+      "futures_long_oi": 17364,
+      "futures_short_oi": 51577,
+      "futures_oi_change": -527
+    },
+    {
+      "date": "2025-12-17",
+      "margin_balance_billion": 3321.75,
+      "margin_change_billion": 33.85,
+      "foreign_net_billion": -354.34,
+      "futures_net_oi": -29032,
+      "futures_long_oi": 16177,
+      "futures_short_oi": 45209,
+      "futures_oi_change": 5181
+    },
+    {
+      "date": "2025-12-18",
+      "margin_balance_billion": 3323.8,
+      "margin_change_billion": 2.05,
+      "foreign_net_billion": -268.41,
+      "futures_net_oi": -28731,
+      "futures_long_oi": 16867,
+      "futures_short_oi": 45598,
+      "futures_oi_change": 301
+    },
+    {
+      "date": "2025-12-19",
+      "margin_balance_billion": 3333.09,
+      "margin_change_billion": 9.29,
+      "foreign_net_billion": -1.24,
+      "futures_net_oi": -24428,
+      "futures_long_oi": 20240,
+      "futures_short_oi": 44668,
+      "futures_oi_change": 4303
+    },
+    {
+      "date": "2025-12-22",
+      "margin_balance_billion": 3351.96,
+      "margin_change_billion": 18.87,
+      "foreign_net_billion": 226.22,
+      "futures_net_oi": -25852,
+      "futures_long_oi": 20106,
+      "futures_short_oi": 45958,
+      "futures_oi_change": -1424
+    },
+    {
+      "date": "2025-12-23",
+      "margin_balance_billion": 3375.88,
+      "margin_change_billion": 23.92,
+      "foreign_net_billion": -81.75,
+      "futures_net_oi": -25441,
+      "futures_long_oi": 20004,
+      "futures_short_oi": 45445,
+      "futures_oi_change": 411
+    },
+    {
+      "date": "2025-12-24",
+      "margin_balance_billion": 3389.03,
+      "margin_change_billion": 13.14,
+      "foreign_net_billion": -38.02,
+      "futures_net_oi": -24484,
+      "futures_long_oi": 21338,
+      "futures_short_oi": 45822,
+      "futures_oi_change": 957
+    },
+    {
+      "date": "2025-12-26",
+      "margin_balance_billion": 3403.37,
+      "margin_change_billion": 14.34,
+      "foreign_net_billion": 84.17,
+      "futures_net_oi": -23476,
+      "futures_long_oi": 22479,
+      "futures_short_oi": 45955,
+      "futures_oi_change": 1008
+    },
+    {
+      "date": "2025-12-29",
+      "margin_balance_billion": 3398.87,
+      "margin_change_billion": -4.5,
+      "foreign_net_billion": 95.1,
+      "futures_net_oi": -22173,
+      "futures_long_oi": 24408,
+      "futures_short_oi": 46581,
+      "futures_oi_change": 1303
+    },
+    {
+      "date": "2025-12-30",
+      "margin_balance_billion": 3413.68,
+      "margin_change_billion": 14.81,
+      "foreign_net_billion": 44.72,
+      "futures_net_oi": -26259,
+      "futures_long_oi": 21047,
+      "futures_short_oi": 47306,
+      "futures_oi_change": -4086
+    },
+    {
+      "date": "2025-12-31",
+      "margin_balance_billion": 3434.1,
+      "margin_change_billion": 20.42,
+      "foreign_net_billion": -5.19,
+      "futures_net_oi": -25059,
+      "futures_long_oi": 20994,
+      "futures_short_oi": 46053,
+      "futures_oi_change": 1200
+    },
+    {
+      "date": "2026-01-02",
+      "margin_balance_billion": 3466.34,
+      "margin_change_billion": 32.25,
+      "foreign_net_billion": 120.18,
+      "futures_net_oi": -23154,
+      "futures_long_oi": 23061,
+      "futures_short_oi": 46215,
+      "futures_oi_change": 1905
+    },
+    {
+      "date": "2026-01-05",
+      "margin_balance_billion": 3509.48,
+      "margin_change_billion": 43.15,
+      "foreign_net_billion": -76.43,
+      "futures_net_oi": -25101,
+      "futures_long_oi": 23747,
+      "futures_short_oi": 48848,
+      "futures_oi_change": -1947
+    },
+    {
+      "date": "2026-01-06",
+      "margin_balance_billion": 3545.49,
+      "margin_change_billion": 36.01,
+      "foreign_net_billion": 28.41,
+      "futures_net_oi": -29520,
+      "futures_long_oi": 21970,
+      "futures_short_oi": 51490,
+      "futures_oi_change": -4419
+    },
+    {
+      "date": "2026-01-07",
+      "margin_balance_billion": 3570.59,
+      "margin_change_billion": 25.08,
+      "foreign_net_billion": -295.1,
+      "futures_net_oi": -29422,
+      "futures_long_oi": 22073,
+      "futures_short_oi": 51495,
+      "futures_oi_change": 98
+    },
+    {
+      "date": "2026-01-08",
+      "margin_balance_billion": 3523.88,
+      "margin_change_billion": -46.71,
+      "foreign_net_billion": -6.78,
+      "futures_net_oi": -26047,
+      "futures_long_oi": 22422,
+      "futures_short_oi": 48469,
+      "futures_oi_change": 3375
+    },
+    {
+      "date": "2026-01-09",
+      "margin_balance_billion": 3514.93,
+      "margin_change_billion": -8.95,
+      "foreign_net_billion": -84.42,
+      "futures_net_oi": -26583,
+      "futures_long_oi": 22795,
+      "futures_short_oi": 49378,
+      "futures_oi_change": -536
+    },
+    {
+      "date": "2026-01-12",
+      "margin_balance_billion": 3564.9,
+      "margin_change_billion": 49.97,
+      "foreign_net_billion": -121.67,
+      "futures_net_oi": -26892,
+      "futures_long_oi": 23261,
+      "futures_short_oi": 50153,
+      "futures_oi_change": -309
+    },
+    {
+      "date": "2026-01-13",
+      "margin_balance_billion": 3556.39,
+      "margin_change_billion": -8.51,
+      "foreign_net_billion": 157.41,
+      "futures_net_oi": -30117,
+      "futures_long_oi": 23109,
+      "futures_short_oi": 53226,
+      "futures_oi_change": -3225
+    },
+    {
+      "date": "2026-01-14",
+      "margin_balance_billion": 3584.53,
+      "margin_change_billion": 28.14,
+      "foreign_net_billion": 132.83,
+      "futures_net_oi": -33957,
+      "futures_long_oi": 23313,
+      "futures_short_oi": 57270,
+      "futures_oi_change": -3840
+    },
+    {
+      "date": "2026-01-15",
+      "margin_balance_billion": 3592.99,
+      "margin_change_billion": 8.46,
+      "foreign_net_billion": -2.1,
+      "futures_net_oi": -35130,
+      "futures_long_oi": 23635,
+      "futures_short_oi": 58765,
+      "futures_oi_change": -1173
+    },
+    {
+      "date": "2026-01-16",
+      "margin_balance_billion": 3633.92,
+      "margin_change_billion": 40.93,
+      "foreign_net_billion": 399.17,
+      "futures_net_oi": -33249,
+      "futures_long_oi": 26095,
+      "futures_short_oi": 59344,
+      "futures_oi_change": 1881
+    },
+    {
+      "date": "2026-01-19",
+      "margin_balance_billion": 3694.16,
+      "margin_change_billion": 60.24,
+      "foreign_net_billion": -277.95,
+      "futures_net_oi": -33726,
+      "futures_long_oi": 22781,
+      "futures_short_oi": 56507,
+      "futures_oi_change": -477
+    },
+    {
+      "date": "2026-01-20",
+      "margin_balance_billion": 3712.26,
+      "margin_change_billion": 18.1,
+      "foreign_net_billion": -39.83,
+      "futures_net_oi": -32675,
+      "futures_long_oi": 21969,
+      "futures_short_oi": 54644,
+      "futures_oi_change": 1051
+    },
+    {
+      "date": "2026-01-21",
+      "margin_balance_billion": 3677.5,
+      "margin_change_billion": -34.76,
+      "foreign_net_billion": -445.68,
+      "futures_net_oi": -24473,
+      "futures_long_oi": 20490,
+      "futures_short_oi": 44963,
+      "futures_oi_change": 8202
+    },
+    {
+      "date": "2026-01-22",
+      "margin_balance_billion": 3717.34,
+      "margin_change_billion": 39.89,
+      "foreign_net_billion": 192.78,
+      "futures_net_oi": -24293,
+      "futures_long_oi": 20380,
+      "futures_short_oi": 44673,
+      "futures_oi_change": 180
+    },
+    {
+      "date": "2026-01-23",
+      "margin_balance_billion": 3760.77,
+      "margin_change_billion": 43.43,
+      "foreign_net_billion": 232.09,
+      "futures_net_oi": -22666,
+      "futures_long_oi": 21267,
+      "futures_short_oi": 43933,
+      "futures_oi_change": 1627
+    },
+    {
+      "date": "2026-01-26",
+      "margin_balance_billion": 3815.81,
+      "margin_change_billion": 55.04,
+      "foreign_net_billion": -14.93,
+      "futures_net_oi": -26527,
+      "futures_long_oi": 17833,
+      "futures_short_oi": 44360,
+      "futures_oi_change": -3861
+    },
+    {
+      "date": "2026-01-27",
+      "margin_balance_billion": 3827.28,
+      "margin_change_billion": 11.47,
+      "foreign_net_billion": 222.79,
+      "futures_net_oi": -25318,
+      "futures_long_oi": 19233,
+      "futures_short_oi": 44551,
+      "futures_oi_change": 1209
+    },
+    {
+      "date": "2026-01-28",
+      "margin_balance_billion": 3849.2,
+      "margin_change_billion": 21.92,
+      "foreign_net_billion": 332.76,
+      "futures_net_oi": -27932,
+      "futures_long_oi": 18558,
+      "futures_short_oi": 46490,
+      "futures_oi_change": -2614
+    },
+    {
+      "date": "2026-01-29",
+      "margin_balance_billion": 3817.78,
+      "margin_change_billion": -31.42,
+      "foreign_net_billion": 146.59,
+      "futures_net_oi": -32702,
+      "futures_long_oi": 17591,
+      "futures_short_oi": 50293,
+      "futures_oi_change": -4770
+    },
+    {
+      "date": "2026-01-30",
+      "margin_balance_billion": 3838.93,
+      "margin_change_billion": 21.15,
+      "foreign_net_billion": -512.39,
+      "futures_net_oi": -32670,
+      "futures_long_oi": 17509,
+      "futures_short_oi": 50179,
+      "futures_oi_change": 32
+    },
+    {
+      "date": "2026-02-02",
+      "margin_balance_billion": 3788.48,
+      "margin_change_billion": -50.45,
+      "foreign_net_billion": -480.5,
+      "futures_net_oi": -27673,
+      "futures_long_oi": 21490,
+      "futures_short_oi": 49163,
+      "futures_oi_change": 4997
+    },
+    {
+      "date": "2026-02-03",
+      "margin_balance_billion": 3821.25,
+      "margin_change_billion": 32.77,
+      "foreign_net_billion": 72.68,
+      "futures_net_oi": -26496,
+      "futures_long_oi": 22831,
+      "futures_short_oi": 49327,
+      "futures_oi_change": 1177
+    },
+    {
+      "date": "2026-02-04",
+      "margin_balance_billion": 3840.46,
+      "margin_change_billion": 19.21,
+      "foreign_net_billion": 120.66,
+      "futures_net_oi": -25699,
+      "futures_long_oi": 22837,
+      "futures_short_oi": 48536,
+      "futures_oi_change": 797
+    },
+    {
+      "date": "2026-02-05",
+      "margin_balance_billion": 3829.18,
+      "margin_change_billion": -11.28,
+      "foreign_net_billion": -726.94,
+      "futures_net_oi": -26743,
+      "futures_long_oi": 23294,
+      "futures_short_oi": 50037,
+      "futures_oi_change": -1044
+    },
+    {
+      "date": "2026-02-06",
+      "margin_balance_billion": 3739.91,
+      "margin_change_billion": -89.27,
+      "foreign_net_billion": -71.53,
+      "futures_net_oi": -25102,
+      "futures_long_oi": 22080,
+      "futures_short_oi": 47182,
+      "futures_oi_change": 1641
+    },
+    {
+      "date": "2026-02-09",
+      "margin_balance_billion": 3754.7,
+      "margin_change_billion": 14.79,
+      "foreign_net_billion": 247.69,
+      "futures_net_oi": -23585,
+      "futures_long_oi": 24970,
+      "futures_short_oi": 48555,
+      "futures_oi_change": 1517
+    },
+    {
+      "date": "2026-02-10",
+      "margin_balance_billion": 3725.86,
+      "margin_change_billion": -28.84,
+      "foreign_net_billion": 557.11,
+      "futures_net_oi": -24884,
+      "futures_long_oi": 29343,
+      "futures_short_oi": 54227,
+      "futures_oi_change": -1299
+    },
+    {
+      "date": "2026-02-11",
+      "margin_balance_billion": 3680.47,
+      "margin_change_billion": -45.4,
+      "foreign_net_billion": 523.6,
+      "futures_net_oi": -27665,
+      "futures_long_oi": 29426,
+      "futures_short_oi": 57091,
+      "futures_oi_change": -2781
+    },
+    {
+      "date": "2026-02-23",
+      "margin_balance_billion": 3721.56,
+      "margin_change_billion": 46.58,
+      "foreign_net_billion": 83.52,
+      "futures_net_oi": -30852,
+      "futures_long_oi": 20336,
+      "futures_short_oi": 51188,
+      "futures_oi_change": -3187
+    },
+    {
+      "date": "2026-02-24",
+      "margin_balance_billion": 3774.95,
+      "margin_change_billion": 53.39,
+      "foreign_net_billion": 627.34,
+      "futures_net_oi": -29372,
+      "futures_long_oi": 23438,
+      "futures_short_oi": 52810,
+      "futures_oi_change": 1480
+    },
+    {
+      "date": "2026-02-25",
+      "margin_balance_billion": 3831.27,
+      "margin_change_billion": 56.32,
+      "foreign_net_billion": 411.48,
+      "futures_net_oi": -35753,
+      "futures_long_oi": 22000,
+      "futures_short_oi": 57753,
+      "futures_oi_change": -6381
+    },
+    {
+      "date": "2026-02-26",
+      "margin_balance_billion": 3898.61,
+      "margin_change_billion": 67.34,
+      "foreign_net_billion": -105.64,
+      "futures_net_oi": -36168,
+      "futures_long_oi": 21917,
+      "futures_short_oi": 58085,
+      "futures_oi_change": -415
+    },
+    {
+      "date": "2026-03-02",
+      "margin_balance_billion": 3916.23,
+      "margin_change_billion": 17.62,
+      "foreign_net_billion": -389.89,
+      "futures_net_oi": -41274,
+      "futures_long_oi": 18093,
+      "futures_short_oi": 59367,
+      "futures_oi_change": -5106
+    },
+    {
+      "date": "2026-03-03",
+      "margin_balance_billion": 3843.58,
+      "margin_change_billion": -71.65,
+      "foreign_net_billion": -947.08,
+      "futures_net_oi": -40421,
+      "futures_long_oi": 19351,
+      "futures_short_oi": 59772,
+      "futures_oi_change": 853
+    },
+    {
+      "date": "2026-03-04",
+      "margin_balance_billion": 3766.16,
+      "margin_change_billion": -77.42,
+      "foreign_net_billion": -966.15,
+      "futures_net_oi": -41633,
+      "futures_long_oi": 19134,
+      "futures_short_oi": 60767,
+      "futures_oi_change": -1212
+    },
+    {
+      "date": "2026-03-05",
+      "margin_balance_billion": 3791.67,
+      "margin_change_billion": 25.5,
+      "foreign_net_billion": -514.95,
+      "futures_net_oi": -41134,
+      "futures_long_oi": 15797,
+      "futures_short_oi": 56931,
+      "futures_oi_change": 499
+    },
+    {
+      "date": "2026-03-06",
+      "margin_balance_billion": 3826.84,
+      "margin_change_billion": 35.17,
+      "foreign_net_billion": -352.36,
+      "futures_net_oi": -38930,
+      "futures_long_oi": 16819,
+      "futures_short_oi": 55749,
+      "futures_oi_change": 2204
+    },
+    {
+      "date": "2026-03-09",
+      "margin_balance_billion": 3719.6,
+      "margin_change_billion": -107.23,
+      "foreign_net_billion": -1208.17,
+      "futures_net_oi": -40462,
+      "futures_long_oi": 13164,
+      "futures_short_oi": 53626,
+      "futures_oi_change": -1532
+    },
+    {
+      "date": "2026-03-10",
+      "margin_balance_billion": 3682.36,
+      "margin_change_billion": -37.24,
+      "foreign_net_billion": -250.86,
+      "futures_net_oi": -36856,
+      "futures_long_oi": 14595,
+      "futures_short_oi": 51451,
+      "futures_oi_change": 3606
+    },
+    {
+      "date": "2026-03-11",
+      "margin_balance_billion": 3761.48,
+      "margin_change_billion": 79.12,
+      "foreign_net_billion": 371.81,
+      "futures_net_oi": -40958,
+      "futures_long_oi": 14944,
+      "futures_short_oi": 55902,
+      "futures_oi_change": -4102
+    },
+    {
+      "date": "2026-03-12",
+      "margin_balance_billion": 3793.67,
+      "margin_change_billion": 32.19,
+      "foreign_net_billion": -711.28,
+      "futures_net_oi": -43064,
+      "futures_long_oi": 12194,
+      "futures_short_oi": 55258,
+      "futures_oi_change": -2106
+    },
+    {
+      "date": "2026-03-13",
+      "margin_balance_billion": 3854.47,
+      "margin_change_billion": 60.8,
+      "foreign_net_billion": -580.17,
+      "futures_net_oi": -40347,
+      "futures_long_oi": 12916,
+      "futures_short_oi": 53263,
+      "futures_oi_change": 2717
+    },
+    {
+      "date": "2026-03-16",
+      "margin_balance_billion": 3922.84,
+      "margin_change_billion": 68.37,
+      "foreign_net_billion": -438.25,
+      "futures_net_oi": -38512,
+      "futures_long_oi": 13733,
+      "futures_short_oi": 52245,
+      "futures_oi_change": 1835
+    },
+    {
+      "date": "2026-03-17",
+      "margin_balance_billion": 3934.67,
+      "margin_change_billion": 11.83,
+      "foreign_net_billion": 4.72,
+      "futures_net_oi": -36158,
+      "futures_long_oi": 16754,
+      "futures_short_oi": 52912,
+      "futures_oi_change": 2354
+    },
+    {
+      "date": "2026-03-18",
+      "margin_balance_billion": 3997.72,
+      "margin_change_billion": 63.05,
+      "foreign_net_billion": 90.21,
+      "futures_net_oi": -34549,
+      "futures_long_oi": 13055,
+      "futures_short_oi": 47604,
+      "futures_oi_change": 1609
+    },
+    {
+      "date": "2026-03-19",
+      "margin_balance_billion": 4020.96,
+      "margin_change_billion": 23.24,
+      "foreign_net_billion": -909.48,
+      "futures_net_oi": -40825,
+      "futures_long_oi": 9789,
+      "futures_short_oi": 50614,
+      "futures_oi_change": -6276
+    },
+    {
+      "date": "2026-03-20",
+      "margin_balance_billion": 3985.91,
+      "margin_change_billion": -35.05,
+      "foreign_net_billion": -403.11,
+      "futures_net_oi": -36366,
+      "futures_long_oi": 10562,
+      "futures_short_oi": 46928,
+      "futures_oi_change": 4459
+    },
+    {
+      "date": "2026-03-23",
+      "margin_balance_billion": 3933.34,
+      "margin_change_billion": -52.57,
+      "foreign_net_billion": -839.23,
+      "futures_net_oi": -37717,
+      "futures_long_oi": 8931,
+      "futures_short_oi": 46648,
+      "futures_oi_change": -1351
+    },
+    {
+      "date": "2026-03-24",
+      "margin_balance_billion": 3901.03,
+      "margin_change_billion": -32.31,
+      "foreign_net_billion": -123.06,
+      "futures_net_oi": -34108,
+      "futures_long_oi": 10873,
+      "futures_short_oi": 44981,
+      "futures_oi_change": 3609
+    },
+    {
+      "date": "2026-03-25",
+      "margin_balance_billion": 3954.99,
+      "margin_change_billion": 53.96,
+      "foreign_net_billion": 374.75,
+      "futures_net_oi": -35947,
+      "futures_long_oi": 9961,
+      "futures_short_oi": 45908,
+      "futures_oi_change": -1839
+    },
+    {
+      "date": "2026-03-26",
+      "margin_balance_billion": 3911.37,
+      "margin_change_billion": -43.62,
+      "foreign_net_billion": -79.2,
+      "futures_net_oi": -37065,
+      "futures_long_oi": 10102,
+      "futures_short_oi": 47167,
+      "futures_oi_change": -1118
+    },
+    {
+      "date": "2026-03-27",
+      "margin_balance_billion": 3937.23,
+      "margin_change_billion": 25.86,
+      "foreign_net_billion": -363.56,
+      "futures_net_oi": -39919,
+      "futures_long_oi": 8029,
+      "futures_short_oi": 47948,
+      "futures_oi_change": -2854
+    },
+    {
+      "date": "2026-03-30",
+      "margin_balance_billion": 3927.09,
+      "margin_change_billion": -10.14,
+      "foreign_net_billion": -639.37,
+      "futures_net_oi": -37282,
+      "futures_long_oi": 8986,
+      "futures_short_oi": 46268,
+      "futures_oi_change": 2637
+    },
+    {
+      "date": "2026-03-31",
+      "margin_balance_billion": 3817.25,
+      "margin_change_billion": -109.84,
+      "foreign_net_billion": -807.46,
+      "futures_net_oi": -37214,
+      "futures_long_oi": 10045,
+      "futures_short_oi": 47259,
+      "futures_oi_change": 68
+    },
+    {
+      "date": "2026-04-01",
+      "margin_balance_billion": 3849.08,
+      "margin_change_billion": 31.83,
+      "foreign_net_billion": 232.51,
+      "futures_net_oi": -31373,
+      "futures_long_oi": 14923,
+      "futures_short_oi": 46296,
+      "futures_oi_change": 5841
+    },
+    {
+      "date": "2026-04-02",
+      "margin_balance_billion": 3852.01,
+      "margin_change_billion": -7.07,
+      "foreign_net_billion": -386.96,
+      "futures_net_oi": -34855,
+      "futures_long_oi": 11742,
+      "futures_short_oi": 46597,
+      "futures_oi_change": -3482
+    },
+    {
+      "date": "2026-04-07",
+      "margin_balance_billion": 3877.35,
+      "margin_change_billion": 35.34,
+      "foreign_net_billion": 100.97,
+      "futures_net_oi": -31350,
+      "futures_long_oi": 14038,
+      "futures_short_oi": 45388,
+      "futures_oi_change": 3505
+    },
+    {
+      "date": "2026-04-08",
+      "margin_balance_billion": 3948.21,
+      "margin_change_billion": 70.86,
+      "foreign_net_billion": 1177.73,
+      "futures_net_oi": -32478,
+      "futures_long_oi": 14559,
+      "futures_short_oi": 47037,
+      "futures_oi_change": -1128
+    },
+    {
+      "date": "2026-04-09",
+      "margin_balance_billion": 3965.18,
+      "margin_change_billion": 11.84,
+      "foreign_net_billion": 317.8,
+      "futures_net_oi": -33399,
+      "futures_long_oi": 13893,
+      "futures_short_oi": 47292,
+      "futures_oi_change": -921
+    },
+    {
+      "date": "2026-04-10",
+      "margin_balance_billion": 4012.41,
+      "margin_change_billion": 47.23,
+      "foreign_net_billion": 288.08,
+      "futures_net_oi": -34403,
+      "futures_long_oi": 13115,
+      "futures_short_oi": 47518,
+      "futures_oi_change": -1004
+    },
+    {
+      "date": "2026-04-13",
+      "margin_balance_billion": 4086.51,
+      "margin_change_billion": 74.11,
+      "foreign_net_billion": -161.79,
+      "futures_net_oi": -35996,
+      "futures_long_oi": 15086,
+      "futures_short_oi": 51082,
+      "futures_oi_change": -1593
+    },
+    {
+      "date": "2026-04-14",
+      "margin_balance_billion": 4149.55,
+      "margin_change_billion": 63.04,
+      "foreign_net_billion": 689.08,
+      "futures_net_oi": -36664,
+      "futures_long_oi": 16327,
+      "futures_short_oi": 52991,
+      "futures_oi_change": -668
+    },
+    {
+      "date": "2026-04-15",
+      "margin_balance_billion": 4162.54,
+      "margin_change_billion": 12.66,
+      "foreign_net_billion": 553.5,
+      "futures_net_oi": -36783,
+      "futures_long_oi": 16346,
+      "futures_short_oi": 53129,
+      "futures_oi_change": -119
+    },
+    {
+      "date": "2026-04-16",
+      "margin_balance_billion": 4224.09,
+      "margin_change_billion": 61.55,
+      "foreign_net_billion": 440.08,
+      "futures_net_oi": -39683,
+      "futures_long_oi": 16924,
+      "futures_short_oi": 56607,
+      "futures_oi_change": -2900
+    },
+    {
+      "date": "2026-04-17",
+      "margin_balance_billion": 4271.2,
+      "margin_change_billion": 47.12,
+      "foreign_net_billion": -20.4,
+      "futures_net_oi": -41151,
+      "futures_long_oi": 18245,
+      "futures_short_oi": 59396,
+      "futures_oi_change": -1468
+    },
+    {
+      "date": "2026-04-20",
+      "margin_balance_billion": 4298.31,
+      "margin_change_billion": 27.1,
+      "foreign_net_billion": 43.46,
+      "futures_net_oi": -42618,
+      "futures_long_oi": 18280,
+      "futures_short_oi": 60898,
+      "futures_oi_change": -1467
+    },
+    {
+      "date": "2026-04-21",
+      "margin_balance_billion": 4331.64,
+      "margin_change_billion": 33.34,
+      "foreign_net_billion": 601.54,
+      "futures_net_oi": -41295,
+      "futures_long_oi": 20082,
+      "futures_short_oi": 61377,
+      "futures_oi_change": 1323
+    },
+    {
+      "date": "2026-04-22",
+      "margin_balance_billion": 4385.45,
+      "margin_change_billion": 53.81,
+      "foreign_net_billion": 116.09,
+      "futures_net_oi": -42555,
+      "futures_long_oi": 19557,
+      "futures_short_oi": 62112,
+      "futures_oi_change": -1260
+    },
+    {
+      "date": "2026-04-23",
+      "margin_balance_billion": 4308.27,
+      "margin_change_billion": -77.18,
+      "foreign_net_billion": -27.55,
+      "futures_net_oi": -44027,
+      "futures_long_oi": 18185,
+      "futures_short_oi": 62212,
+      "futures_oi_change": -1472
+    },
+    {
+      "date": "2026-04-24",
+      "margin_balance_billion": 4409.07,
+      "margin_change_billion": 100.81,
+      "foreign_net_billion": 439.08,
+      "futures_net_oi": -40633,
+      "futures_long_oi": 20056,
+      "futures_short_oi": 60689,
+      "futures_oi_change": 3394
+    },
+    {
+      "date": "2026-04-27",
+      "margin_balance_billion": 4520.44,
+      "margin_change_billion": 111.37,
+      "foreign_net_billion": -511.96,
+      "futures_net_oi": -44223,
+      "futures_long_oi": 18523,
+      "futures_short_oi": 62746,
+      "futures_oi_change": -3590
+    },
+    {
+      "date": "2026-04-28",
+      "margin_balance_billion": 4571.1,
+      "margin_change_billion": 50.65,
+      "foreign_net_billion": -392.98,
+      "futures_net_oi": -45869,
+      "futures_long_oi": 17922,
+      "futures_short_oi": 63791,
+      "futures_oi_change": -1646
+    },
+    {
+      "date": "2026-04-29",
+      "margin_balance_billion": 4609.64,
+      "margin_change_billion": 38.51,
+      "foreign_net_billion": -481.47,
+      "futures_net_oi": -47074,
+      "futures_long_oi": 18063,
+      "futures_short_oi": 65137,
+      "futures_oi_change": -1205
+    },
+    {
+      "date": "2026-04-30",
+      "margin_balance_billion": 4609.05,
+      "margin_change_billion": -0.7,
+      "foreign_net_billion": -535.62,
+      "futures_net_oi": -44044,
+      "futures_long_oi": 19569,
+      "futures_short_oi": 63613,
+      "futures_oi_change": 3030
+    },
+    {
+      "date": "2026-05-04",
+      "margin_balance_billion": 4703.94,
+      "margin_change_billion": 94.88,
+      "foreign_net_billion": 669.76,
+      "futures_net_oi": -43504,
+      "futures_long_oi": 21596,
+      "futures_short_oi": 65100,
+      "futures_oi_change": 540
+    },
+    {
+      "date": "2026-05-05",
+      "margin_balance_billion": 4751.45,
+      "margin_change_billion": 47.56,
+      "foreign_net_billion": 39.9,
+      "futures_net_oi": -48687,
+      "futures_long_oi": 20156,
+      "futures_short_oi": 68843,
+      "futures_oi_change": -5183
+    },
+    {
+      "date": "2026-05-06",
+      "margin_balance_billion": 4756.48,
+      "margin_change_billion": 5.03,
+      "foreign_net_billion": 751.05,
+      "futures_net_oi": -50967,
+      "futures_long_oi": 19078,
+      "futures_short_oi": 70045,
+      "futures_oi_change": -2280
+    },
+    {
+      "date": "2026-05-07",
+      "margin_balance_billion": 4826.64,
+      "margin_change_billion": 70.16,
+      "foreign_net_billion": 464.12,
+      "futures_net_oi": -51132,
+      "futures_long_oi": 20333,
+      "futures_short_oi": 71465,
+      "futures_oi_change": -165
+    },
+    {
+      "date": "2026-05-08",
+      "margin_balance_billion": 4771.85,
+      "margin_change_billion": -54.79,
+      "foreign_net_billion": -120.85,
+      "futures_net_oi": -54530,
+      "futures_long_oi": 20593,
+      "futures_short_oi": 75123,
+      "futures_oi_change": -3398
+    },
+    {
+      "date": "2026-05-11",
+      "margin_balance_billion": 4845.93,
+      "margin_change_billion": 74.08,
+      "foreign_net_billion": -109.84,
+      "futures_net_oi": -54225,
+      "futures_long_oi": 21382,
+      "futures_short_oi": 75607,
+      "futures_oi_change": 305
+    },
+    {
+      "date": "2026-05-12",
+      "margin_balance_billion": 4911.95,
+      "margin_change_billion": 66.02,
+      "foreign_net_billion": -304.94,
+      "futures_net_oi": -53072,
+      "futures_long_oi": 22285,
+      "futures_short_oi": 75357,
+      "futures_oi_change": 1153
+    },
+    {
+      "date": "2026-05-13",
+      "margin_balance_billion": 4944.18,
+      "margin_change_billion": 32.23,
+      "foreign_net_billion": -434.29,
+      "futures_net_oi": -52760,
+      "futures_long_oi": 22098,
+      "futures_short_oi": 74858,
+      "futures_oi_change": 312
+    },
+    {
+      "date": "2026-05-14",
+      "margin_balance_billion": 4991.35,
+      "margin_change_billion": 47.17,
+      "foreign_net_billion": 45.43,
+      "futures_net_oi": -51068,
+      "futures_long_oi": 22401,
+      "futures_short_oi": 73469,
+      "futures_oi_change": 1692
+    },
+    {
+      "date": "2026-05-15",
+      "margin_balance_billion": 4927.97,
+      "margin_change_billion": -63.38,
+      "foreign_net_billion": -104.27,
+      "futures_net_oi": -50963,
+      "futures_long_oi": 20970,
+      "futures_short_oi": 71933,
+      "futures_oi_change": 105
+    },
+    {
+      "date": "2026-05-18",
+      "margin_balance_billion": 5016.2,
+      "margin_change_billion": 88.22,
+      "foreign_net_billion": -452.41,
+      "futures_net_oi": -44996,
+      "futures_long_oi": 21791,
+      "futures_short_oi": 66787,
+      "futures_oi_change": 5967
+    },
+    {
+      "date": "2026-05-19",
+      "margin_balance_billion": 4968.87,
+      "margin_change_billion": -47.33,
+      "foreign_net_billion": -632.35,
+      "futures_net_oi": -45376,
+      "futures_long_oi": 21448,
+      "futures_short_oi": 66824,
+      "futures_oi_change": -380
+    },
+    {
+      "date": "2026-05-20",
+      "margin_balance_billion": 5020.79,
+      "margin_change_billion": 51.92,
+      "foreign_net_billion": -466.21,
+      "futures_net_oi": -42744,
+      "futures_long_oi": 18699,
+      "futures_short_oi": 61443,
+      "futures_oi_change": 2632
+    },
+    {
+      "date": "2026-05-21",
+      "margin_balance_billion": 5111.54,
+      "margin_change_billion": 90.75,
+      "foreign_net_billion": 603.41,
+      "futures_net_oi": -44454,
+      "futures_long_oi": 17834,
+      "futures_short_oi": 62288,
+      "futures_oi_change": -1710
+    },
+    {
+      "date": "2026-05-22",
+      "margin_balance_billion": 5222.89,
+      "margin_change_billion": 111.35,
+      "foreign_net_billion": 761.37,
+      "futures_net_oi": -46483,
+      "futures_long_oi": 16747,
+      "futures_short_oi": 63230,
+      "futures_oi_change": -2029
+    },
+    {
+      "date": "2026-05-25",
+      "margin_balance_billion": 5304.76,
+      "margin_change_billion": 81.86,
+      "foreign_net_billion": 494.59,
+      "futures_net_oi": -51458,
+      "futures_long_oi": 16232,
+      "futures_short_oi": 67690,
+      "futures_oi_change": -4975
+    },
+    {
+      "date": "2026-05-26",
+      "margin_balance_billion": 5345.93,
+      "margin_change_billion": 41.17,
+      "foreign_net_billion": 354.36,
+      "futures_net_oi": -54391,
+      "futures_long_oi": 15813,
+      "futures_short_oi": 70204,
+      "futures_oi_change": -2933
+    },
+    {
+      "date": "2026-05-27",
+      "margin_balance_billion": 5362.69,
+      "margin_change_billion": 16.76,
+      "foreign_net_billion": 381.28,
+      "futures_net_oi": -56302,
+      "futures_long_oi": 15979,
+      "futures_short_oi": 72281,
+      "futures_oi_change": -1911
+    },
+    {
+      "date": "2026-05-28",
+      "margin_balance_billion": 5350.3,
+      "margin_change_billion": -12.4,
+      "foreign_net_billion": -381.37,
+      "futures_net_oi": -58196,
+      "futures_long_oi": 16585,
+      "futures_short_oi": 74781,
+      "futures_oi_change": -1894
+    },
+    {
+      "date": "2026-05-29",
+      "margin_balance_billion": 5563.6,
+      "margin_change_billion": 213.34,
+      "foreign_net_billion": 801.45,
+      "futures_net_oi": -60650,
+      "futures_long_oi": 15766,
+      "futures_short_oi": 76416,
+      "futures_oi_change": -2454
+    },
+    {
+      "date": "2026-06-01",
+      "margin_balance_billion": 5657.79,
+      "margin_change_billion": 94.19,
+      "foreign_net_billion": 368.17,
+      "futures_net_oi": -64673,
+      "futures_long_oi": 16134,
+      "futures_short_oi": 80807,
+      "futures_oi_change": -4023
+    },
+    {
+      "date": "2026-06-02",
+      "margin_balance_billion": 5669.71,
+      "margin_change_billion": 11.92,
+      "foreign_net_billion": 108.43,
+      "futures_net_oi": -67018,
+      "futures_long_oi": 15432,
+      "futures_short_oi": 82450,
+      "futures_oi_change": -2345
+    },
+    {
+      "date": "2026-06-03",
+      "margin_balance_billion": 5683.95,
+      "margin_change_billion": 14.26,
+      "foreign_net_billion": 433.96,
+      "futures_net_oi": -66772,
+      "futures_long_oi": 15473,
+      "futures_short_oi": 82245,
+      "futures_oi_change": 246
+    },
+    {
+      "date": "2026-06-04",
+      "margin_balance_billion": 5726.36,
+      "margin_change_billion": 42.41,
+      "foreign_net_billion": -756.85,
+      "futures_net_oi": -69476,
+      "futures_long_oi": 15138,
+      "futures_short_oi": 84614,
+      "futures_oi_change": -2704
+    },
+    {
+      "date": "2026-06-05",
+      "margin_balance_billion": 5666.49,
+      "margin_change_billion": -59.86,
+      "foreign_net_billion": -826.31,
+      "futures_net_oi": -69146,
+      "futures_long_oi": 12857,
+      "futures_short_oi": 82003,
+      "futures_oi_change": 330
+    },
+    {
+      "date": "2026-06-08",
+      "margin_balance_billion": 5510.12,
+      "margin_change_billion": -156.37,
+      "foreign_net_billion": -938.52,
+      "futures_net_oi": -65501,
+      "futures_long_oi": 11990,
+      "futures_short_oi": 77491,
+      "futures_oi_change": 3645
+    },
+    {
+      "date": "2026-06-09",
+      "margin_balance_billion": 5638.77,
+      "margin_change_billion": 128.65,
+      "foreign_net_billion": -917.33,
+      "futures_net_oi": -61871,
+      "futures_long_oi": 9344,
+      "futures_short_oi": 71215,
+      "futures_oi_change": 3630
+    },
+    {
+      "date": "2026-06-10",
+      "margin_balance_billion": 5468.12,
+      "margin_change_billion": -170.65,
+      "foreign_net_billion": -935.74,
+      "futures_net_oi": -61949,
+      "futures_long_oi": 9129,
+      "futures_short_oi": 71078,
+      "futures_oi_change": -78
+    },
+    {
+      "date": "2026-06-11",
+      "margin_balance_billion": 5491.77,
+      "margin_change_billion": 23.65,
+      "foreign_net_billion": -357.79,
+      "futures_net_oi": -63168,
+      "futures_long_oi": 8969,
+      "futures_short_oi": 72137,
+      "futures_oi_change": -1219
+    },
+    {
+      "date": "2026-06-12",
+      "margin_balance_billion": 5570.28,
+      "margin_change_billion": 78.51,
+      "foreign_net_billion": 286.9,
+      "futures_net_oi": -65039,
+      "futures_long_oi": 9318,
+      "futures_short_oi": 74357,
+      "futures_oi_change": -1871
+    },
+    {
+      "date": "2026-06-15",
+      "margin_balance_billion": 5719.07,
+      "margin_change_billion": 148.79,
+      "foreign_net_billion": 465.32,
+      "futures_net_oi": -66734,
+      "futures_long_oi": 12920,
+      "futures_short_oi": 79654,
+      "futures_oi_change": -1695
+    },
+    {
+      "date": "2026-06-16",
+      "margin_balance_billion": 5713.08,
+      "margin_change_billion": -5.97,
+      "foreign_net_billion": 407.98,
+      "futures_net_oi": -69847,
+      "futures_long_oi": 11803,
+      "futures_short_oi": 81650,
+      "futures_oi_change": -3113
+    },
+    {
+      "date": "2026-06-17",
+      "margin_balance_billion": 5839.12,
+      "margin_change_billion": 126.04,
+      "foreign_net_billion": -206.84,
+      "futures_net_oi": -67394,
+      "futures_long_oi": 9996,
+      "futures_short_oi": 77390,
+      "futures_oi_change": 2453
+    },
+    {
+      "date": "2026-06-18",
+      "margin_balance_billion": 5930.47,
+      "margin_change_billion": 82.86,
+      "foreign_net_billion": 211.47,
+      "futures_net_oi": -68337,
+      "futures_long_oi": 10085,
+      "futures_short_oi": 78422,
+      "futures_oi_change": -943
+    },
+    {
+      "date": "2026-06-22",
+      "margin_balance_billion": 6050.42,
+      "margin_change_billion": 119.95,
+      "foreign_net_billion": 684.58,
+      "futures_net_oi": -70290,
+      "futures_long_oi": 11004,
+      "futures_short_oi": 81294,
+      "futures_oi_change": -1953
+    },
+    {
+      "date": "2026-06-23",
+      "margin_balance_billion": 5939.29,
+      "margin_change_billion": -111.13,
+      "foreign_net_billion": -385.92,
+      "futures_net_oi": -76502,
+      "futures_long_oi": 10506,
+      "futures_short_oi": 87008,
+      "futures_oi_change": -6212
+    },
+    {
+      "date": "2026-06-24",
+      "margin_balance_billion": 6074.56,
+      "margin_change_billion": 135.26,
+      "foreign_net_billion": -1774.03,
+      "futures_net_oi": -83605,
+      "futures_long_oi": 7263,
+      "futures_short_oi": 90868,
+      "futures_oi_change": -7103
+    },
+    {
+      "date": "2026-06-25",
+      "margin_balance_billion": 6110.01,
+      "margin_change_billion": 35.44,
+      "foreign_net_billion": -405.1,
+      "futures_net_oi": -81051,
+      "futures_long_oi": 6034,
+      "futures_short_oi": 87085,
+      "futures_oi_change": 2554
+    },
+    {
+      "date": "2026-06-26",
+      "margin_balance_billion": 5909.26,
+      "margin_change_billion": -200.75,
+      "foreign_net_billion": -1431.89,
+      "futures_net_oi": -76391,
+      "futures_long_oi": 7493,
+      "futures_short_oi": 83884,
+      "futures_oi_change": 4660
+    },
+    {
+      "date": "2026-06-29",
+      "margin_balance_billion": 5942.3,
+      "margin_change_billion": 33.03,
+      "foreign_net_billion": -43.36,
+      "futures_net_oi": -76627,
+      "futures_long_oi": 7494,
+      "futures_short_oi": 84121,
+      "futures_oi_change": -236
+    },
+    {
+      "date": "2026-06-30",
+      "margin_balance_billion": 6116.52,
+      "margin_change_billion": 174.23,
+      "foreign_net_billion": -5.09,
+      "futures_net_oi": -83063,
+      "futures_long_oi": 5391,
+      "futures_short_oi": 88454,
+      "futures_oi_change": -6436
+    },
+    {
+      "date": "2026-07-01",
+      "margin_balance_billion": 6095.02,
+      "margin_change_billion": -21.5,
+      "foreign_net_billion": 323.76,
+      "futures_net_oi": -84168,
+      "futures_long_oi": 5526,
+      "futures_short_oi": 89694,
+      "futures_oi_change": -1105
+    },
+    {
+      "date": "2026-07-02",
+      "margin_balance_billion": 6208.37,
+      "margin_change_billion": 113.35,
+      "foreign_net_billion": -890.47,
+      "futures_net_oi": -84487,
+      "futures_long_oi": 4770,
+      "futures_short_oi": 89257,
+      "futures_oi_change": -319
+    },
+    {
+      "date": "2026-07-03",
+      "margin_balance_billion": 6308.12,
+      "margin_change_billion": 99.75,
+      "foreign_net_billion": -777.83,
+      "futures_net_oi": -81052,
+      "futures_long_oi": 6178,
+      "futures_short_oi": 87230,
+      "futures_oi_change": 3435
+    },
+    {
+      "date": "2026-07-06",
+      "margin_balance_billion": 6313.45,
+      "margin_change_billion": 5.27,
+      "foreign_net_billion": -255.04,
+      "futures_net_oi": -80087,
+      "futures_long_oi": 6297,
+      "futures_short_oi": 86384,
+      "futures_oi_change": 965
+    },
+    {
+      "date": "2026-07-07",
+      "margin_balance_billion": 6109.45,
+      "margin_change_billion": -204.0,
+      "foreign_net_billion": -547.31,
+      "futures_net_oi": -80042,
+      "futures_long_oi": 6562,
+      "futures_short_oi": 86604,
+      "futures_oi_change": 45
+    },
+    {
+      "date": "2026-07-08",
+      "margin_balance_billion": 6138.16,
+      "margin_change_billion": 28.7,
+      "foreign_net_billion": -379.49,
+      "futures_net_oi": -81268,
+      "futures_long_oi": 5632,
+      "futures_short_oi": 86900,
+      "futures_oi_change": -1226
+    },
+    {
+      "date": "2026-07-09",
+      "margin_balance_billion": 6196.48,
+      "margin_change_billion": 58.33,
+      "foreign_net_billion": -472.53,
+      "futures_net_oi": -80730,
+      "futures_long_oi": 6562,
+      "futures_short_oi": 87292,
+      "futures_oi_change": 538
+    },
+    {
+      "date": "2026-07-13",
+      "margin_balance_billion": 6182.99,
+      "margin_change_billion": -13.49,
+      "foreign_net_billion": -195.6,
+      "futures_net_oi": -81066,
+      "futures_long_oi": 10564,
+      "futures_short_oi": 91630,
+      "futures_oi_change": -336
+    },
+    {
+      "date": "2026-07-14",
+      "margin_balance_billion": 6040.34,
+      "margin_change_billion": -142.66,
+      "foreign_net_billion": -518.93,
+      "futures_net_oi": -83390,
+      "futures_long_oi": 10732,
+      "futures_short_oi": 94122,
+      "futures_oi_change": -2324
+    },
+    {
+      "date": "2026-07-15",
+      "margin_balance_billion": 6153.68,
+      "margin_change_billion": 113.34,
+      "foreign_net_billion": -14.15,
+      "futures_net_oi": -79557,
+      "futures_long_oi": 7319,
+      "futures_short_oi": 86876,
+      "futures_oi_change": 3833
+    },
+    {
+      "date": "2026-07-16",
+      "margin_balance_billion": 6155.76,
+      "margin_change_billion": 1.87,
+      "foreign_net_billion": -483.35,
+      "futures_net_oi": -84453,
+      "futures_long_oi": 5895,
+      "futures_short_oi": 90348,
+      "futures_oi_change": -4896
+    },
+    {
+      "date": "2026-07-17",
+      "margin_balance_billion": 5879.63,
+      "margin_change_billion": -276.13,
+      "foreign_net_billion": -1883.15,
+      "futures_net_oi": -86189,
+      "futures_long_oi": 6867,
+      "futures_short_oi": 93056,
+      "futures_oi_change": -1736
+    },
+    {
+      "date": "2026-07-20",
+      "margin_balance_billion": 5690.36,
+      "margin_change_billion": -189.27,
+      "foreign_net_billion": -60.84,
+      "futures_net_oi": -78337,
+      "futures_long_oi": 10496,
+      "futures_short_oi": 88833,
+      "futures_oi_change": 7852
+    },
+    {
+      "date": "2026-07-21",
+      "margin_balance_billion": 5764.96,
+      "margin_change_billion": 74.61,
+      "foreign_net_billion": -43.32,
+      "futures_net_oi": -78490,
+      "futures_long_oi": 9379,
+      "futures_short_oi": 87869,
+      "futures_oi_change": -153
+    },
+    {
+      "date": "2026-07-22",
+      "margin_balance_billion": 5828.24,
+      "margin_change_billion": 63.27,
+      "foreign_net_billion": 173.44,
+      "futures_net_oi": -76595,
+      "futures_long_oi": 8455,
+      "futures_short_oi": 85050,
+      "futures_oi_change": 1895
+    },
+    {
+      "date": "2026-07-23",
+      "margin_balance_billion": 5826.26,
+      "margin_change_billion": -1.97,
+      "foreign_net_billion": 69.58,
+      "futures_net_oi": -75198,
+      "futures_long_oi": 8155,
+      "futures_short_oi": 83353,
+      "futures_oi_change": 1397
+    },
+    {
+      "date": "2026-07-24",
+      "margin_balance_billion": 5770.6,
+      "margin_change_billion": -55.67,
+      "foreign_net_billion": -609.5,
+      "futures_net_oi": -76260,
+      "futures_long_oi": 7107,
+      "futures_short_oi": 83367,
+      "futures_oi_change": -1062
+    },
+    {
+      "date": "2026-07-27",
+      "margin_balance_billion": 5686.63,
+      "margin_change_billion": -83.96,
+      "foreign_net_billion": 80.4,
+      "futures_net_oi": -78699,
+      "futures_long_oi": 6870,
+      "futures_short_oi": 85569,
+      "futures_oi_change": -2439
+    },
+    {
+      "date": "2026-07-28",
+      "margin_balance_billion": 5455.35,
+      "margin_change_billion": -231.29,
+      "foreign_net_billion": -874.85,
+      "futures_net_oi": -82255,
+      "futures_long_oi": 7401,
+      "futures_short_oi": 89656,
+      "futures_oi_change": -3556
+    },
+    {
+      "date": "2026-07-29",
+      "margin_balance_billion": 5070.11,
+      "margin_change_billion": -385.22,
+      "foreign_net_billion": -222.52,
+      "futures_net_oi": -82785,
+      "futures_long_oi": 11982,
+      "futures_short_oi": 94767,
+      "futures_oi_change": -530
+    },
+    {
+      "date": "2026-07-30",
+      "margin_balance_billion": 4938.67,
+      "margin_change_billion": -131.43,
+      "foreign_net_billion": -483.12,
+      "futures_net_oi": -81017,
+      "futures_long_oi": 13822,
+      "futures_short_oi": 94839,
+      "futures_oi_change": 1768
+    },
+    {
+      "date": "2026-07-31",
+      "margin_balance_billion": 5074.63,
+      "margin_change_billion": 135.97,
+      "foreign_net_billion": 675.54,
+      "futures_net_oi": -82515,
+      "futures_long_oi": 12704,
+      "futures_short_oi": 95219,
+      "futures_oi_change": -1498
+    },
+    {
+      "date": "2026-08-03",
+      "margin_balance_billion": 5147.55,
+      "margin_change_billion": 72.93,
+      "foreign_net_billion": -191.91,
+      "futures_net_oi": -90038,
+      "futures_long_oi": 9876,
+      "futures_short_oi": 99914,
+      "futures_oi_change": -7523
+    },
+    {
+      "date": "2026-08-04",
+      "margin_balance_billion": 5211.35,
+      "margin_change_billion": 63.79,
+      "foreign_net_billion": -57.32,
+      "futures_net_oi": -87858,
+      "futures_long_oi": 8626,
+      "futures_short_oi": 96484,
+      "futures_oi_change": 2180
+    },
+    {
+      "date": "2026-08-05",
+      "margin_balance_billion": 5234.92,
+      "margin_change_billion": 23.58,
+      "foreign_net_billion": 903.08,
+      "futures_net_oi": -87199,
+      "futures_long_oi": 9180,
+      "futures_short_oi": 96379,
+      "futures_oi_change": 659
+    },
+    {
+      "date": "2026-08-06",
+      "margin_balance_billion": 5328.05,
+      "margin_change_billion": 93.13,
+      "foreign_net_billion": 20.2,
+      "futures_net_oi": -89383,
+      "futures_long_oi": 8953,
+      "futures_short_oi": 98336,
+      "futures_oi_change": -2184
+    },
+    {
+      "date": "2026-08-07",
+      "margin_balance_billion": 5376.65,
+      "margin_change_billion": 48.6,
+      "foreign_net_billion": -407.16,
+      "futures_net_oi": -87911,
+      "futures_long_oi": 8321,
+      "futures_short_oi": 96232,
+      "futures_oi_change": 1472
+    },
+    {
+      "date": "2026-08-10",
+      "margin_balance_billion": 5452.96,
+      "margin_change_billion": 76.31,
+      "foreign_net_billion": 517.41,
+      "futures_net_oi": -89201,
+      "futures_long_oi": 9346,
+      "futures_short_oi": 98547,
+      "futures_oi_change": -1290
+    },
+    {
+      "date": "2026-08-11",
+      "margin_balance_billion": 5441.52,
+      "margin_change_billion": -11.44,
+      "foreign_net_billion": 223.29,
+      "futures_net_oi": -88924,
+      "futures_long_oi": 9385,
+      "futures_short_oi": 98309,
+      "futures_oi_change": 277
+    },
+    {
+      "date": "2026-08-12",
+      "margin_balance_billion": 5480.84,
+      "margin_change_billion": 39.32,
+      "foreign_net_billion": 110.21,
+      "futures_net_oi": -86633,
+      "futures_long_oi": 10937,
+      "futures_short_oi": 97570,
+      "futures_oi_change": 2291
+    },
+    {
+      "date": "2026-08-13",
+      "margin_balance_billion": 5497.81,
+      "margin_change_billion": 16.97,
+      "foreign_net_billion": 756.95,
+      "futures_net_oi": -86249,
+      "futures_long_oi": 12073,
+      "futures_short_oi": 98322,
+      "futures_oi_change": 384
+    },
+    {
+      "date": "2026-08-14",
+      "margin_balance_billion": 5470.59,
+      "margin_change_billion": -27.21,
+      "foreign_net_billion": 453.51,
+      "futures_net_oi": -85179,
+      "futures_long_oi": 12934,
+      "futures_short_oi": 98113,
+      "futures_oi_change": 1070
+    },
+    {
+      "date": "2026-08-17",
+      "margin_balance_billion": 5501.02,
+      "margin_change_billion": 30.42,
+      "foreign_net_billion": 454.47,
+      "futures_net_oi": -83474,
+      "futures_long_oi": 14587,
+      "futures_short_oi": 98061,
+      "futures_oi_change": 1705
+    },
+    {
+      "date": "2026-08-18",
+      "margin_balance_billion": 5470.11,
+      "margin_change_billion": -30.9,
+      "foreign_net_billion": -119.86,
+      "futures_net_oi": -83078,
+      "futures_long_oi": 16996,
+      "futures_short_oi": 100074,
+      "futures_oi_change": 396
+    },
+    {
+      "date": "2026-08-19",
+      "margin_balance_billion": 5481.9,
+      "margin_change_billion": 11.78,
+      "foreign_net_billion": -416.39,
+      "futures_net_oi": -81501,
+      "futures_long_oi": 6692,
+      "futures_short_oi": 88193,
+      "futures_oi_change": 1577
+    },
+    {
+      "date": "2026-08-20",
+      "margin_balance_billion": 5484.08,
+      "margin_change_billion": 2.17,
+      "foreign_net_billion": 73.18,
+      "futures_net_oi": -82423,
+      "futures_long_oi": 6959,
+      "futures_short_oi": 89382,
+      "futures_oi_change": -922
+    },
+    {
+      "date": "2026-08-21",
+      "margin_balance_billion": 5469.39,
+      "margin_change_billion": -14.68,
+      "foreign_net_billion": 283.05,
+      "futures_net_oi": -82594,
+      "futures_long_oi": 6735,
+      "futures_short_oi": 89329,
+      "futures_oi_change": -171
+    },
+    {
+      "date": "2026-08-24",
+      "margin_balance_billion": 5452.59,
+      "margin_change_billion": -16.8,
+      "foreign_net_billion": -157.36,
+      "futures_net_oi": -82529,
+      "futures_long_oi": 6842,
+      "futures_short_oi": 89371,
+      "futures_oi_change": 65
+    },
+    {
+      "date": "2026-08-25",
+      "margin_balance_billion": 5469.38,
+      "margin_change_billion": 16.78,
+      "foreign_net_billion": -7.87,
+      "futures_net_oi": -85380,
+      "futures_long_oi": 5030,
+      "futures_short_oi": 90410,
+      "futures_oi_change": -2851
+    },
+    {
+      "date": "2026-08-26",
+      "margin_balance_billion": 5548.03,
+      "margin_change_billion": 78.65,
+      "foreign_net_billion": 366.13,
+      "futures_net_oi": -83654,
+      "futures_long_oi": 8657,
+      "futures_short_oi": 92311,
+      "futures_oi_change": 1726
+    },
+    {
+      "date": "2026-08-27",
+      "margin_balance_billion": 5599.19,
+      "margin_change_billion": 51.16,
+      "foreign_net_billion": 490.94,
+      "futures_net_oi": -84836,
+      "futures_long_oi": 6963,
+      "futures_short_oi": 91799,
+      "futures_oi_change": -1182
+    },
+    {
+      "date": "2026-08-28",
+      "margin_balance_billion": 5671.78,
+      "margin_change_billion": 72.59,
+      "foreign_net_billion": 417.54,
+      "futures_net_oi": -83655,
+      "futures_long_oi": 8732,
+      "futures_short_oi": 92387,
+      "futures_oi_change": 1181
+    },
+    {
+      "date": "2026-08-31",
+      "margin_balance_billion": 5698.77,
+      "margin_change_billion": 26.99,
+      "foreign_net_billion": -143.92,
+      "futures_net_oi": -82970,
+      "futures_long_oi": 8105,
+      "futures_short_oi": 91075,
+      "futures_oi_change": 685
+    },
+    {
+      "date": "2026-09-01",
+      "margin_balance_billion": 5781.15,
+      "margin_change_billion": 82.39,
+      "foreign_net_billion": 267.08,
+      "futures_net_oi": -78706,
+      "futures_long_oi": 9797,
+      "futures_short_oi": 88503,
+      "futures_oi_change": 4264
+    },
+    {
+      "date": "2026-09-02",
+      "margin_balance_billion": 5856.75,
+      "margin_change_billion": 75.6,
+      "foreign_net_billion": -913.55,
+      "futures_net_oi": -85329,
+      "futures_long_oi": 6686,
+      "futures_short_oi": 92015,
+      "futures_oi_change": -6623
+    },
+    {
+      "date": "2026-09-03",
+      "margin_balance_billion": 5787.39,
+      "margin_change_billion": -69.36,
+      "foreign_net_billion": -481.46,
+      "futures_net_oi": -81575,
+      "futures_long_oi": 7604,
+      "futures_short_oi": 89179,
+      "futures_oi_change": 3754
+    },
+    {
+      "date": "2026-09-04",
+      "margin_balance_billion": 5818.95,
+      "margin_change_billion": 31.55,
+      "foreign_net_billion": 562.13,
+      "futures_net_oi": -82389,
+      "futures_long_oi": 8153,
+      "futures_short_oi": 90542,
+      "futures_oi_change": -814
+    },
+    {
+      "date": "2026-09-07",
+      "margin_balance_billion": 5882.72,
+      "margin_change_billion": 63.77,
+      "foreign_net_billion": 883.08,
+      "futures_net_oi": -79399,
+      "futures_long_oi": 10793,
+      "futures_short_oi": 90192,
+      "futures_oi_change": 2990
+    },
+    {
+      "date": "2026-09-08",
+      "margin_balance_billion": 5862.67,
+      "margin_change_billion": -20.05,
+      "foreign_net_billion": 132.69,
+      "futures_net_oi": -82262,
+      "futures_long_oi": 10316,
+      "futures_short_oi": 92578,
+      "futures_oi_change": -2863
+    },
+    {
+      "date": "2026-09-09",
+      "margin_balance_billion": 5871.67,
+      "margin_change_billion": 9.0,
+      "foreign_net_billion": 209.24,
+      "futures_net_oi": -81066,
+      "futures_long_oi": 10526,
+      "futures_short_oi": 91592,
+      "futures_oi_change": 1196
+    },
+    {
+      "date": "2026-09-10",
+      "margin_balance_billion": 5918.98,
+      "margin_change_billion": 47.31,
+      "foreign_net_billion": -383.34,
+      "futures_net_oi": -83918,
+      "futures_long_oi": 8264,
+      "futures_short_oi": 92182,
+      "futures_oi_change": -2852
+    },
+    {
+      "date": "2026-09-11",
+      "margin_balance_billion": 5878.71,
+      "margin_change_billion": -40.27,
+      "foreign_net_billion": -892.7,
+      "futures_net_oi": -85067,
+      "futures_long_oi": 8242,
+      "futures_short_oi": 93309,
+      "futures_oi_change": -1149
+    },
+    {
+      "date": "2026-09-14",
+      "margin_balance_billion": 5838.78,
+      "margin_change_billion": -39.94,
+      "foreign_net_billion": -369.64,
+      "futures_net_oi": -82658,
+      "futures_long_oi": 9490,
+      "futures_short_oi": 92148,
+      "futures_oi_change": 2409
+    },
+    {
+      "date": "2026-09-15",
+      "margin_balance_billion": 5822.4,
+      "margin_change_billion": -16.37,
+      "foreign_net_billion": -626.99,
+      "futures_net_oi": -83223,
+      "futures_long_oi": 10863,
+      "futures_short_oi": 94086,
+      "futures_oi_change": -565
+    },
+    {
+      "date": "2026-09-16",
+      "margin_balance_billion": 5861.67,
+      "margin_change_billion": 39.26,
+      "foreign_net_billion": -179.8,
+      "futures_net_oi": -76351,
+      "futures_long_oi": 7805,
+      "futures_short_oi": 84156,
+      "futures_oi_change": 6872
+    },
+    {
+      "date": "2026-09-17",
+      "margin_balance_billion": 5893.97,
+      "margin_change_billion": 32.29,
+      "foreign_net_billion": 121.85,
+      "futures_net_oi": -78674,
+      "futures_long_oi": 8161,
+      "futures_short_oi": 86835,
+      "futures_oi_change": -2323
+    },
+    {
+      "date": "2026-09-18",
+      "margin_balance_billion": 5940.39,
+      "margin_change_billion": 46.42,
+      "foreign_net_billion": 869.94,
+      "futures_net_oi": -76110,
+      "futures_long_oi": 10323,
+      "futures_short_oi": 86433,
+      "futures_oi_change": 2564
+    },
+    {
+      "date": "2026-09-21",
+      "margin_balance_billion": 6030.38,
+      "margin_change_billion": 89.98,
+      "foreign_net_billion": 204.79,
+      "futures_net_oi": -74081,
+      "futures_long_oi": 10318,
+      "futures_short_oi": 84399,
+      "futures_oi_change": 2029
+    },
+    {
+      "date": "2026-09-22",
+      "margin_balance_billion": 6048.61,
+      "margin_change_billion": 18.24,
+      "foreign_net_billion": 453.21,
+      "futures_net_oi": -75568,
+      "futures_long_oi": 10740,
+      "futures_short_oi": 86308,
+      "futures_oi_change": -1487
+    },
+    {
+      "date": "2026-09-23",
+      "margin_balance_billion": 6063.68,
+      "margin_change_billion": 15.06,
+      "foreign_net_billion": 373.13,
+      "futures_net_oi": -76084,
+      "futures_long_oi": 10855,
+      "futures_short_oi": 86939,
+      "futures_oi_change": -516
+    },
+    {
+      "date": "2026-09-24",
+      "margin_balance_billion": 6151.03,
+      "margin_change_billion": 87.36,
+      "foreign_net_billion": -329.65,
+      "futures_net_oi": -77031,
+      "futures_long_oi": 9675,
+      "futures_short_oi": 86706,
+      "futures_oi_change": -947
+    },
+    {
+      "date": "2026-09-29",
+      "margin_balance_billion": 6186.53,
+      "margin_change_billion": 35.5,
+      "foreign_net_billion": -625.83,
+      "futures_net_oi": -79029,
+      "futures_long_oi": 8788,
+      "futures_short_oi": 87817,
+      "futures_oi_change": -1998
+    },
+    {
+      "date": "2026-09-30",
+      "margin_balance_billion": 6222.52,
+      "margin_change_billion": 35.99,
+      "foreign_net_billion": 308.57,
+      "futures_net_oi": -78151,
+      "futures_long_oi": 12351,
+      "futures_short_oi": 90502,
+      "futures_oi_change": 878
+    },
+    {
+      "date": "2026-10-01",
+      "margin_balance_billion": 6298.67,
+      "margin_change_billion": 75.71,
+      "foreign_net_billion": 219.37,
+      "futures_net_oi": -79554,
+      "futures_long_oi": 12373,
+      "futures_short_oi": 91927,
+      "futures_oi_change": -1403
+    },
+    {
+      "date": "2026-10-02",
+      "margin_balance_billion": 6351.04,
+      "margin_change_billion": 52.37,
+      "foreign_net_billion": 26.22,
+      "futures_net_oi": -80304,
+      "futures_long_oi": 11893,
+      "futures_short_oi": 92197,
+      "futures_oi_change": -750
+    },
+    {
+      "date": "2026-10-05",
+      "margin_balance_billion": 6333.52,
+      "margin_change_billion": -17.53,
+      "foreign_net_billion": 718.97,
+      "futures_net_oi": -77004,
+      "futures_long_oi": 14760,
+      "futures_short_oi": 91764,
+      "futures_oi_change": 3300
+    },
+    {
+      "date": "2026-10-06",
+      "margin_balance_billion": 6376.57,
+      "margin_change_billion": 43.05,
+      "foreign_net_billion": -66.57,
+      "futures_net_oi": -79517,
+      "futures_long_oi": 12968,
+      "futures_short_oi": 92485,
+      "futures_oi_change": -2513
+    },
+    {
+      "date": "2026-10-07",
+      "margin_balance_billion": 6400.01,
+      "margin_change_billion": 23.44,
+      "foreign_net_billion": -130.44,
+      "futures_net_oi": -79101,
+      "futures_long_oi": 13545,
+      "futures_short_oi": 92646,
+      "futures_oi_change": 416
+    },
+    {
+      "date": "2026-10-08",
+      "margin_balance_billion": 6464.06,
+      "margin_change_billion": 64.05,
+      "foreign_net_billion": -758.52,
+      "futures_net_oi": -83194,
+      "futures_long_oi": 11389,
+      "futures_short_oi": 94583,
+      "futures_oi_change": -4093
+    },
     {
       "date": "2026-10-12",
       "margin_balance_billion": 6533.3,
@@ -15,7 +2035,7 @@
       "futures_net_oi": -82806,
       "futures_long_oi": 11899,
       "futures_short_oi": 94705,
-      "futures_oi_change": 0
+      "futures_oi_change": 388
     },
     {
       "date": "2026-10-13",

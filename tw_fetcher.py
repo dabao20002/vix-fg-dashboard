@@ -60,6 +60,10 @@ def _parse_num(raw: Any) -> float | None:
         return None
 
 
+SESSION = requests.Session()
+SESSION.headers.update(HEADERS)
+
+
 def _request_with_retry(
     method: str,
     url: str,
@@ -71,10 +75,9 @@ def _request_with_retry(
     last_err: Exception | None = None
     for attempt in range(1, retries + 1):
         try:
-            resp = requests.request(
+            resp = SESSION.request(
                 method,
                 url,
-                headers=HEADERS,
                 data=data,
                 timeout=timeout,
             )
@@ -154,6 +157,20 @@ def fetch_taifex_txf_foreign_oi(
     return result
 
 
+def _get_json_with_retry(url: str, timeout: int = 20, retries: int = 4) -> dict[str, Any]:
+    last_err: Exception | None = None
+    for attempt in range(1, retries + 1):
+        try:
+            resp = SESSION.get(url, timeout=timeout)
+            resp.raise_for_status()
+            if not resp.text or not resp.text.strip():
+                raise ValueError("Empty response body (possible TWSE rate limit)")
+            return resp.json()
+        except Exception as exc:
+            last_err = exc
+            if attempt < retries:
+                time.sleep(2.0 * attempt)
+    raise RuntimeError(f"Failed JSON fetch {url}: {last_err}") from last_err
 def fetch_twse_margin_day(iso_date: str) -> dict[str, Any] | None:
     """
     Fetch TWSE MI_MARGN daily summary for one trading day.
@@ -161,8 +178,7 @@ def fetch_twse_margin_day(iso_date: str) -> dict[str, Any] | None:
     """
     ymd = iso_date.replace("-", "")
     url = f"https://www.twse.com.tw/rwd/zh/marginTrading/MI_MARGN?date={ymd}&selectType=MS&response=json"
-    resp = _request_with_retry("GET", url)
-    payload = resp.json()
+    payload = _get_json_with_retry(url)
     if payload.get("stat") != "OK":
         return None
     tables = payload.get("tables") or []
@@ -196,8 +212,7 @@ def fetch_twse_foreign_net_day(iso_date: str) -> float | None:
     """
     ymd = iso_date.replace("-", "")
     url = f"https://www.twse.com.tw/rwd/zh/fund/BFI82U?type=day&dayDate={ymd}&response=json"
-    resp = _request_with_retry("GET", url)
-    payload = resp.json()
+    payload = _get_json_with_retry(url)
     if payload.get("stat") != "OK":
         return None
 
@@ -230,18 +245,18 @@ def load_existing_tw_history() -> dict[str, dict[str, Any]]:
         return {}
 
 
-def run_fetch(backfill_days: int = 65) -> dict[str, Any]:
+def run_fetch(backfill_days: int = 375, force_backfill: bool = False) -> dict[str, Any]:
     """
     Sync Taiwan market chips data.
-    - First run: backfills recent `backfill_days` calendar days (~45 trading days).
+    - First run (or force_backfill=True): backfills `backfill_days` calendar days (~1 year).
     - Subsequent runs: only fetches newly added or incomplete recent trading days.
     """
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     existing = load_existing_tw_history()
 
     today_tw = datetime.now(TW_TZ).replace(hour=0, minute=0, second=0, microsecond=0)
-    if existing:
-        # Refresh last 10 days window to catch latest trading day & any revisions
+    if existing and not force_backfill and len(existing) >= 200:
+        # Refresh last 14 days window to catch latest trading day & any revisions
         start_dt = today_tw - timedelta(days=14)
     else:
         start_dt = today_tw - timedelta(days=backfill_days)
@@ -261,10 +276,9 @@ def run_fetch(backfill_days: int = 65) -> dict[str, Any]:
             dates_to_fetch.append(d)
 
     # Always re-check the latest date in case intraday/post-close updated
-    if taifex_map:
-        latest_taifex_date = max(taifex_map.keys())
-        if latest_taifex_date not in dates_to_fetch:
-            dates_to_fetch.append(latest_taifex_date)
+    latest_taifex_date = max(taifex_map.keys()) if taifex_map else None
+    if latest_taifex_date and latest_taifex_date not in dates_to_fetch:
+        dates_to_fetch.append(latest_taifex_date)
 
     logger.info("Fetching TWSE MI_MARGN & BFI82U for %d trading days...", len(dates_to_fetch))
     for idx, d in enumerate(sorted(set(dates_to_fetch))):
@@ -273,17 +287,22 @@ def run_fetch(backfill_days: int = 65) -> dict[str, Any]:
 
         margin_info = None
         foreign_net = None
-        try:
-            margin_info = fetch_twse_margin_day(d)
-        except Exception as exc:
-            logger.warning("MI_MARGN failed for %s: %s", d, exc)
+        need_margin = prev_rec.get("margin_balance_billion") is None or d == latest_taifex_date
+        need_foreign = prev_rec.get("foreign_net_billion") is None or d == latest_taifex_date
 
-        time.sleep(0.25)
+        if need_margin:
+            try:
+                margin_info = fetch_twse_margin_day(d)
+            except Exception as exc:
+                logger.warning("MI_MARGN failed for %s: %s", d, exc)
+            if need_foreign:
+                time.sleep(0.45)
 
-        try:
-            foreign_net = fetch_twse_foreign_net_day(d)
-        except Exception as exc:
-            logger.warning("BFI82U failed for %s: %s", d, exc)
+        if need_foreign:
+            try:
+                foreign_net = fetch_twse_foreign_net_day(d)
+            except Exception as exc:
+                logger.warning("BFI82U failed for %s: %s", d, exc)
 
         margin_bal = (
             margin_info["margin_balance_billion"]
@@ -309,8 +328,11 @@ def run_fetch(backfill_days: int = 65) -> dict[str, Any]:
                 "futures_short_oi": oi_info.get("futures_short_oi", prev_rec.get("futures_short_oi")),
             }
 
+        if (idx + 1) % 30 == 0:
+            logger.info("TWSE backfill progress: %d/%d trading days...", idx + 1, len(dates_to_fetch))
+
         if idx < len(dates_to_fetch) - 1:
-            time.sleep(0.25)
+            time.sleep(0.45)
 
     # Also update futures OI on any dates already in existing
     for d, oi_info in taifex_map.items():

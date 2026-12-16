@@ -8,8 +8,8 @@
   "futures_short_oi": 105782,
   "futures_oi_change": -6142,
   "previous_date": "2026-12-15",
-  "total_records": 46,
-  "updated_at": "2026-12-16T15:00:16Z",
+  "total_records": 248,
+  "updated_at": "2026-12-16T15:18:15Z",
   "sources": {
     "margin_balance": "TWSE MI_MARGN",
     "foreign_net": "TWSE BFI82U",

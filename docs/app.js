@@ -26,7 +26,7 @@ const trendVisible = {
 };
 
 // Page 3 (Taiwan Chips) state
-let selectedTwDays = 30;
+let selectedTwDays = CONFIG.defaultRangeDays;
 let twChart = null;
 const twVisible = {
   margin: true,
@@ -969,7 +969,7 @@ function renderTwChart() {
       type: "bar",
       yAxisIndex: 1,
       data: foreignData,
-      barMaxWidth: 10,
+      barMaxWidth: selectedTwDays >= 180 ? 4 : 10,
       z: 2,
     });
   }
@@ -1065,7 +1065,12 @@ function renderTwChart() {
       axisLabel: {
         color: "#94a3b8",
         fontSize: 9.5,
-        formatter: (val) => `${val.slice(5, 7)}/${val.slice(8, 10)}`,
+        formatter: (val) => {
+          if (selectedTwDays >= 365) {
+            return `${val.slice(2, 4)}/${val.slice(5, 7)}`;
+          }
+          return `${val.slice(5, 7)}/${val.slice(8, 10)}`;
+        },
       },
     },
     yAxis: [
@@ -1271,7 +1276,7 @@ function bindEvents() {
     });
   });
 
-  // Page 3: 台股籌碼時間區間 (30D / 90D / 全部)
+  // Page 3: 台股籌碼時間區間 (30D / 90D / 6M / 1Y)
   document.querySelectorAll(".tw-pill").forEach((btn) => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".tw-pill").forEach((b) => b.classList.remove("active"));
