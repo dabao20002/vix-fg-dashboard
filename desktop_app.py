@@ -21,6 +21,7 @@ import requests
 import webview
 
 import fetcher
+import tw_fetcher
 
 ROOT_DIR = Path(__file__).resolve().parent
 DOCS_DIR = ROOT_DIR / "docs"
@@ -49,25 +50,31 @@ def load_config() -> dict[str, Any]:
 
 
 def try_sync_from_cloud(config: dict[str, Any]) -> bool:
-    """Try pulling latest history.json from the shared public URL first."""
+    """Try pulling latest history.json and tw_history.json from the shared public URL."""
     base = (config.get("public_data_base_url") or "").rstrip("/")
     if not base:
         return False
-    try:
-        resp = requests.get(f"{base}/history.json", timeout=8)
-        if resp.ok:
-            payload = resp.json()
-            if payload.get("records"):
-                fetcher.DATA_DIR.mkdir(parents=True, exist_ok=True)
-                fetcher.HISTORY_JSON.write_text(
-                    json.dumps(payload, ensure_ascii=False, indent=2),
-                    encoding="utf-8",
-                )
-                logger.info("Synced %d records from cloud URL: %s", len(payload["records"]), base)
-                return True
-    except Exception as exc:
-        logger.info("Cloud public URL not reachable yet (%s); will use local data.", exc)
-    return False
+    synced_us = False
+    for fname, target in (
+        ("history.json", fetcher.HISTORY_JSON),
+        ("tw_history.json", tw_fetcher.TW_HISTORY_JSON),
+    ):
+        try:
+            resp = requests.get(f"{base}/{fname}", timeout=8)
+            if resp.ok:
+                payload = resp.json()
+                if payload.get("records"):
+                    fetcher.DATA_DIR.mkdir(parents=True, exist_ok=True)
+                    target.write_text(
+                        json.dumps(payload, ensure_ascii=False, indent=2),
+                        encoding="utf-8",
+                    )
+                    logger.info("Synced %d records (%s) from cloud URL.", len(payload["records"]), fname)
+                    if fname == "history.json":
+                        synced_us = True
+        except Exception as exc:
+            logger.info("Cloud %s not reachable yet (%s); will use local data.", fname, exc)
+    return synced_us
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -99,6 +106,10 @@ class DesktopAPI:
     def refresh_now(self) -> dict[str, Any]:
         try:
             latest = fetcher.run_fetch()
+            try:
+                tw_fetcher.run_fetch()
+            except Exception as tw_exc:
+                logger.warning("Taiwan refresh skipped/failed: %s", tw_exc)
             return {
                 "ok": True,
                 "date": latest["date"],

@@ -8,6 +8,7 @@ const CONFIG = {
 
 let allRecords = [];
 let latestMeta = null;
+let twRecords = [];
 let activePage = "scatter";
 
 // Page 1 (Scatter) state
@@ -22,6 +23,15 @@ const trendVisible = {
   vix: true,
   fg: true,
   sp500: true,
+};
+
+// Page 3 (Taiwan Chips) state
+let selectedTwDays = 30;
+let twChart = null;
+const twVisible = {
+  margin: true,
+  foreign: true,
+  futures: true,
 };
 
 // --- 標準分級判定（對齊 CNN 5級 & VIX 4級市場標準） ---
@@ -56,32 +66,39 @@ function showToast(msg, durationMs = 2600) {
   showToast._timer = setTimeout(() => el.classList.add("hidden"), durationMs);
 }
 
-// --- 書籤式分頁切換 ---
+// --- 書籤式分頁切換（情緒座標圖 / 情緒趨勢圖 / 台股籌碼） ---
 function switchPage(page) {
   activePage = page;
-  const isScatter = page === "scatter";
+  const pages = [
+    { key: "scatter", btnId: "tabBtnScatter", panelId: "pageScatter" },
+    { key: "trend", btnId: "tabBtnTrend", panelId: "pageTrend" },
+    { key: "tw", btnId: "tabBtnTw", panelId: "pageTw" },
+  ];
 
-  const btnScatter = document.getElementById("tabBtnScatter");
-  const btnTrend = document.getElementById("tabBtnTrend");
-  const panelScatter = document.getElementById("pageScatter");
-  const panelTrend = document.getElementById("pageTrend");
-
-  btnScatter.classList.toggle("active", isScatter);
-  btnScatter.setAttribute("aria-selected", String(isScatter));
-  btnTrend.classList.toggle("active", !isScatter);
-  btnTrend.setAttribute("aria-selected", String(!isScatter));
-
-  panelScatter.hidden = !isScatter;
-  panelTrend.hidden = isScatter;
+  pages.forEach(({ key, btnId, panelId }) => {
+    const isActive = page === key;
+    const btn = document.getElementById(btnId);
+    const panel = document.getElementById(panelId);
+    if (btn) {
+      btn.classList.toggle("active", isActive);
+      btn.setAttribute("aria-selected", String(isActive));
+    }
+    if (panel) {
+      panel.hidden = !isActive;
+    }
+  });
 
   // 切換至顯示中的頁籤後重繪並調整圖表尺寸
   requestAnimationFrame(() => {
-    if (isScatter) {
+    if (page === "scatter") {
       if (scatterChart) scatterChart.resize();
       renderScatterChart();
-    } else {
+    } else if (page === "trend") {
       renderTrendChart();
       if (trendChart) trendChart.resize();
+    } else if (page === "tw") {
+      renderTwChart();
+      if (twChart) twChart.resize();
     }
   });
 }
@@ -151,10 +168,15 @@ async function loadData(preferCloudFirst = false) {
     renderHistoryList();
     renderTrendSwitchValues();
 
+    // 同步載入台股籌碼資料（TWSE + TAIFEX）
+    await loadTwData(preferCloudFirst);
+
     if (activePage === "scatter") {
       renderScatterChart();
-    } else {
+    } else if (activePage === "trend") {
       renderTrendChart();
+    } else if (activePage === "tw") {
+      renderTwChart();
     }
   } catch (err) {
     console.error(err);
@@ -163,13 +185,49 @@ async function loadData(preferCloudFirst = false) {
   }
 }
 
-function filterRecordsByDays(days) {
-  if (!days || days <= 0 || !allRecords.length) {
-    return allRecords;
+async function loadTwData(preferCloudFirst = false) {
+  try {
+    let twRes = null;
+    if (preferCloudFirst) {
+      try {
+        const resp = await fetch(`${CONFIG.publicDataBaseUrl}/tw_history.json?t=${Date.now()}`, { cache: "no-store" });
+        if (resp.ok) {
+          twRes = { data: await resp.json(), sourceLabel: "雲端公共網址" };
+        }
+      } catch (_) {
+        // fallback below
+      }
+    }
+    if (!twRes) {
+      twRes = await fetchJsonWithFallback("tw_history.json");
+    }
+    twRecords = (twRes.data.records || []).slice().sort((a, b) => a.date.localeCompare(b.date));
+    const tag = document.getElementById("twSourceTag");
+    if (tag && twRecords.length) {
+      const last = twRecords[twRecords.length - 1];
+      tag.textContent = `TWSE·TAIFEX (${last.date})`;
+    }
+    renderTwKPIs();
+    renderTwHistoryList();
+    if (activePage === "tw") {
+      renderTwChart();
+    }
+  } catch (err) {
+    console.warn("Taiwan market data not loaded yet:", err);
   }
-  const lastDate = new Date(allRecords[allRecords.length - 1].date + "T00:00:00Z");
+}
+
+function filterListByDays(list, days) {
+  if (!days || days <= 0 || !list.length) {
+    return list;
+  }
+  const lastDate = new Date(list[list.length - 1].date + "T00:00:00Z");
   const cutoff = new Date(lastDate.getTime() - days * 86400000);
-  return allRecords.filter((r) => new Date(r.date + "T00:00:00Z") >= cutoff);
+  return list.filter((r) => new Date(r.date + "T00:00:00Z") >= cutoff);
+}
+
+function filterRecordsByDays(days) {
+  return filterListByDays(allRecords, days);
 }
 
 // --- 渲染分頁 1：左上 VIX 與右上 CNN F&G 卡片 ---
@@ -795,6 +853,320 @@ function renderTrendChart() {
   trendChart.setOption(option, true);
 }
 
+// --- 渲染分頁 3：台股籌碼（融資餘額 / 外資買賣超 / 外資台指期未平倉） ---
+function renderTwKPIs() {
+  if (!twRecords.length) return;
+  const latest = twRecords[twRecords.length - 1];
+
+  // 1. 每日融資餘額 (億元)
+  const marginValEl = document.getElementById("twValMargin");
+  const marginSubEl = document.getElementById("twSubMargin");
+  if (latest.margin_balance_billion !== null && latest.margin_balance_billion !== undefined) {
+    const bal = Number(latest.margin_balance_billion);
+    const chg = Number(latest.margin_change_billion || 0);
+    marginValEl.textContent = `${formatNumber(bal, 1)}億`;
+    marginSubEl.textContent = `${chg >= 0 ? "+" : ""}${chg.toFixed(1)}億 · ${twVisible.margin ? "ON" : "OFF"}`;
+    marginSubEl.className = `switch-sub ${chg > 0 ? "tw-pos" : chg < 0 ? "tw-neg" : ""}`;
+  } else {
+    marginValEl.textContent = "--";
+    marginSubEl.textContent = "尚無資料";
+  }
+
+  // 2. 外資台股上市買賣超 (億元)
+  const fgValEl = document.getElementById("twValForeign");
+  const fgSubEl = document.getElementById("twSubForeign");
+  if (latest.foreign_net_billion !== null && latest.foreign_net_billion !== undefined) {
+    const net = Number(latest.foreign_net_billion);
+    fgValEl.textContent = `${net >= 0 ? "+" : ""}${net.toFixed(2)}億`;
+    fgValEl.className = `switch-val ${net > 0 ? "tw-pos" : net < 0 ? "tw-neg" : ""}`;
+    const label = net > 0 ? "買超" : net < 0 ? "賣超" : "平盤";
+    fgSubEl.textContent = `${label} · ${twVisible.foreign ? "ON" : "OFF"}`;
+  } else {
+    fgValEl.textContent = "--";
+    fgSubEl.textContent = "尚無資料";
+  }
+
+  // 3. 外資台指期貨未平倉 (淨口數)
+  const futValEl = document.getElementById("twValFutures");
+  const futSubEl = document.getElementById("twSubFutures");
+  if (latest.futures_net_oi !== null && latest.futures_net_oi !== undefined) {
+    const oi = Number(latest.futures_net_oi);
+    const chg = Number(latest.futures_oi_change || 0);
+    futValEl.textContent = `${oi >= 0 ? "+" : ""}${formatNumber(oi, 0)}`;
+    futValEl.className = `switch-val ${oi > 0 ? "tw-pos" : oi < 0 ? "tw-neg" : ""}`;
+    futSubEl.textContent = `${chg >= 0 ? "+" : ""}${formatNumber(chg, 0)}口 · ${twVisible.futures ? "ON" : "OFF"}`;
+  } else {
+    futValEl.textContent = "--";
+    futSubEl.textContent = "尚無資料";
+  }
+}
+
+function renderTwChart() {
+  const container = document.getElementById("twChart");
+  if (!container || document.getElementById("pageTw").hidden) return;
+  if (!twChart) {
+    twChart = echarts.init(container, null, { renderer: "canvas" });
+  }
+
+  const records = filterListByDays(twRecords, selectedTwDays);
+  document.getElementById("twPointCount").textContent = `${records.length} 個交易日`;
+  renderTwKPIs();
+
+  if (!records.length) return;
+
+  const dates = records.map((r) => r.date);
+  const marginData = records.map((r) =>
+    r.margin_balance_billion !== null && r.margin_balance_billion !== undefined
+      ? Number(r.margin_balance_billion)
+      : null
+  );
+  const foreignData = records.map((r) => {
+    if (r.foreign_net_billion === null || r.foreign_net_billion === undefined) return null;
+    const val = Number(r.foreign_net_billion);
+    return {
+      value: val,
+      itemStyle: {
+        color: val >= 0 ? "rgba(239, 68, 68, 0.78)" : "rgba(16, 185, 129, 0.78)",
+        borderRadius: val >= 0 ? [2, 2, 0, 0] : [0, 0, 2, 2],
+      },
+    };
+  });
+  const futuresData = records.map((r) =>
+    r.futures_net_oi !== null && r.futures_net_oi !== undefined
+      ? Number(r.futures_net_oi)
+      : null
+  );
+
+  const showMargin = twVisible.margin;
+  const showForeign = twVisible.foreign;
+  const showFutures = twVisible.futures;
+  const isWide = container.clientWidth >= 430;
+
+  const gridLeft = showMargin ? (isWide ? 44 : 38) : 14;
+  let gridRight = 14;
+  let futuresOffset = 0;
+  if (showForeign && showFutures) {
+    gridRight = isWide ? 88 : 76;
+    futuresOffset = isWide ? 42 : 34;
+  } else if (showFutures) {
+    gridRight = isWide ? 48 : 42;
+  } else if (showForeign) {
+    gridRight = isWide ? 42 : 36;
+  }
+
+  const validMargin = marginData.filter((v) => v !== null);
+  const marginMin = validMargin.length ? Math.floor((Math.min(...validMargin) - 20) / 20) * 20 : 3000;
+  const marginMax = validMargin.length ? Math.ceil((Math.max(...validMargin) + 20) / 20) * 20 : 4500;
+
+  const validFutures = futuresData.filter((v) => v !== null);
+  const futMin = validFutures.length ? Math.floor((Math.min(...validFutures) - 3000) / 5000) * 5000 : -120000;
+  const futMax = validFutures.length ? Math.ceil((Math.max(...validFutures) + 3000) / 5000) * 5000 : 10000;
+
+  const series = [];
+  if (showForeign) {
+    series.push({
+      name: "外資買賣超",
+      type: "bar",
+      yAxisIndex: 1,
+      data: foreignData,
+      barMaxWidth: 10,
+      z: 2,
+    });
+  }
+  if (showMargin) {
+    series.push({
+      name: "融資餘額",
+      type: "line",
+      yAxisIndex: 0,
+      data: marginData,
+      connectNulls: true,
+      showSymbol: false,
+      symbolSize: 5,
+      smooth: 0.15,
+      lineStyle: { color: "#f59e0b", width: 2.2 },
+      itemStyle: { color: "#f59e0b" },
+      z: 4,
+    });
+  }
+  if (showFutures) {
+    series.push({
+      name: "台指期未平倉",
+      type: "line",
+      yAxisIndex: 2,
+      data: futuresData,
+      connectNulls: true,
+      showSymbol: false,
+      symbolSize: 5,
+      smooth: 0.15,
+      lineStyle: { color: "#a78bfa", width: 2.2 },
+      itemStyle: { color: "#a78bfa" },
+      z: 5,
+    });
+  }
+
+  const option = {
+    animationDuration: 360,
+    grid: { top: 28, left: gridLeft, right: gridRight, bottom: 30 },
+    graphic: series.length
+      ? []
+      : [
+          {
+            type: "text",
+            left: "center",
+            top: "middle",
+            style: {
+              text: "請點擊上方開關開啟至少一項指標",
+              fill: "#94a3b8",
+              fontSize: 13,
+              fontWeight: 600,
+            },
+          },
+        ],
+    tooltip: {
+      trigger: "axis",
+      axisPointer: {
+        type: "shadow",
+        shadowStyle: { color: "rgba(148, 163, 184, 0.08)" },
+      },
+      backgroundColor: "rgba(15, 23, 42, 0.96)",
+      borderColor: "rgba(167, 139, 250, 0.45)",
+      borderWidth: 1,
+      textStyle: { color: "#f1f5f9", fontSize: 12 },
+      formatter: (params) => {
+        if (!params || !params.length) return "";
+        const dateStr = params[0].axisValue;
+        const rec = records.find((r) => r.date === dateStr);
+        const rows = params
+          .map((p) => {
+            const rawVal = typeof p.value === "object" && p.value !== null ? p.value.value : p.value;
+            if (rawVal === null || rawVal === undefined) return "";
+            if (p.seriesName === "融資餘額") {
+              const chg = rec && rec.margin_change_billion !== null ? Number(rec.margin_change_billion) : null;
+              const chgStr = chg !== null ? ` (${chg >= 0 ? "+" : ""}${chg.toFixed(1)}億)` : "";
+              return `<div><span style="color:#f59e0b">●</span> 融資餘額：<b>${formatNumber(rawVal, 2)} 億</b><span style="color:#94a3b8">${chgStr}</span></div>`;
+            }
+            if (p.seriesName === "外資買賣超") {
+              const c = Number(rawVal) >= 0 ? "#f87171" : "#34d399";
+              return `<div><span style="color:${c}">■</span> 外資買賣超：<b style="color:${c}">${Number(rawVal) >= 0 ? "+" : ""}${Number(rawVal).toFixed(2)} 億</b></div>`;
+            }
+            const c = Number(rawVal) >= 0 ? "#f87171" : "#34d399";
+            return `<div><span style="color:#a78bfa">●</span> 台指期未平倉：<b style="color:${c}">${Number(rawVal) >= 0 ? "+" : ""}${formatNumber(rawVal, 0)} 口</b></div>`;
+          })
+          .filter(Boolean)
+          .join("");
+        return `<div style="font-weight:700;margin-bottom:4px;color:#e2e8f0">${dateStr}</div>${rows}`;
+      },
+    },
+    xAxis: {
+      type: "category",
+      data: dates,
+      axisLine: { lineStyle: { color: "rgba(148,163,184,0.35)" } },
+      axisTick: { show: false },
+      axisLabel: {
+        color: "#94a3b8",
+        fontSize: 9.5,
+        formatter: (val) => `${val.slice(5, 7)}/${val.slice(8, 10)}`,
+      },
+    },
+    yAxis: [
+      {
+        // 0: 融資餘額 (億元, Left)
+        type: "value",
+        name: showMargin ? "融資(億)" : "",
+        nameGap: 10,
+        nameTextStyle: { color: "#f59e0b", fontSize: 9, fontWeight: 700, align: "left" },
+        position: "left",
+        min: marginMin,
+        max: marginMax,
+        splitNumber: 4,
+        show: showMargin,
+        axisLine: { show: showMargin, lineStyle: { color: "rgba(245, 158, 11, 0.45)" } },
+        axisLabel: { color: "#fcd34d", fontSize: 9, margin: 4, formatter: (v) => `${Math.round(v)}` },
+        splitLine: { show: true, lineStyle: { color: "rgba(148, 163, 184, 0.12)", type: "dashed" } },
+      },
+      {
+        // 1: 外資買賣超 (億元, Right inner)
+        type: "value",
+        name: showForeign ? "外資(億)" : "",
+        nameGap: 10,
+        nameTextStyle: { color: "#f87171", fontSize: 9, fontWeight: 700, align: "center" },
+        position: "right",
+        offset: 0,
+        splitNumber: 4,
+        show: showForeign,
+        axisLine: { show: showForeign, lineStyle: { color: "rgba(248, 113, 113, 0.45)" } },
+        axisLabel: { color: "#fca5a5", fontSize: 9, margin: 4, formatter: (v) => `${Math.round(v)}` },
+        splitLine: { show: !showMargin, lineStyle: { color: "rgba(148, 163, 184, 0.12)", type: "dashed" } },
+      },
+      {
+        // 2: 外資台指期未平倉 (口, Right outer)
+        type: "value",
+        name: showFutures ? "期貨(口)" : "",
+        nameGap: 10,
+        nameTextStyle: { color: "#a78bfa", fontSize: 9, fontWeight: 700, align: "left" },
+        position: "right",
+        offset: futuresOffset,
+        min: futMin,
+        max: futMax,
+        splitNumber: 4,
+        show: showFutures,
+        axisLine: { show: showFutures, lineStyle: { color: "rgba(167, 139, 250, 0.48)" } },
+        axisLabel: {
+          color: "#c4b5fd",
+          fontSize: 9,
+          margin: 4,
+          formatter: (v) => `${(v / 1000).toFixed(0)}k`,
+        },
+        splitLine: { show: !showMargin && !showForeign, lineStyle: { color: "rgba(148, 163, 184, 0.12)", type: "dashed" } },
+      },
+    ],
+    series,
+  };
+
+  twChart.setOption(option, true);
+}
+
+function renderTwHistoryList() {
+  const listEl = document.getElementById("twHistoryList");
+  if (!listEl) return;
+  const recent = twRecords.slice(-20).reverse();
+  if (!recent.length) {
+    listEl.innerHTML = `<div class="empty-state">尚無台股資料</div>`;
+    return;
+  }
+
+  listEl.innerHTML = recent
+    .map((r) => {
+      const mBal =
+        r.margin_balance_billion !== null && r.margin_balance_billion !== undefined
+          ? `${formatNumber(r.margin_balance_billion, 1)}`
+          : "--";
+      const fgNet =
+        r.foreign_net_billion !== null && r.foreign_net_billion !== undefined
+          ? Number(r.foreign_net_billion)
+          : null;
+      const fgStr = fgNet !== null ? `${fgNet >= 0 ? "+" : ""}${fgNet.toFixed(1)}` : "--";
+      const fgCls = fgNet !== null ? (fgNet > 0 ? "tw-pos" : fgNet < 0 ? "tw-neg" : "") : "";
+
+      const futOi =
+        r.futures_net_oi !== null && r.futures_net_oi !== undefined
+          ? Number(r.futures_net_oi)
+          : null;
+      const futStr = futOi !== null ? `${futOi >= 0 ? "+" : ""}${formatNumber(futOi, 0)}` : "--";
+      const futCls = futOi !== null ? (futOi > 0 ? "tw-pos" : futOi < 0 ? "tw-neg" : "") : "";
+
+      return `
+        <div class="tw-history-row">
+          <span class="history-date">${r.date.slice(5)}</span>
+          <span>${mBal}</span>
+          <span class="${fgCls}"><b>${fgStr}</b></span>
+          <span class="${futCls}"><b>${futStr}</b></span>
+        </div>
+      `;
+    })
+    .join("");
+}
+
 // --- 渲染分頁 1：底部近期每日紀錄清單 ---
 function renderHistoryList() {
   const listEl = document.getElementById("historyList");
@@ -889,7 +1261,7 @@ function bindEvents() {
   });
 
   // Page 2: VIX / F&G / S&P 500 各自 ON/OFF 開關
-  document.querySelectorAll(".series-toggle").forEach((btn) => {
+  document.querySelectorAll(".series-toggle[data-series]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const key = btn.dataset.series;
       trendVisible[key] = !trendVisible[key];
@@ -899,15 +1271,39 @@ function bindEvents() {
     });
   });
 
+  // Page 3: 台股籌碼時間區間 (30D / 90D / 全部)
+  document.querySelectorAll(".tw-pill").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tw-pill").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedTwDays = Number(btn.dataset.days);
+      renderTwChart();
+    });
+  });
+
+  // Page 3: 台股籌碼三項指標 ON/OFF 開關
+  document.querySelectorAll(".tw-toggle[data-tw-series]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.twSeries;
+      twVisible[key] = !twVisible[key];
+      btn.classList.toggle("active", twVisible[key]);
+      btn.setAttribute("aria-pressed", String(twVisible[key]));
+      renderTwChart();
+    });
+  });
+
   const handleViewportChange = () => {
     clearTimeout(handleViewportChange._timer);
     handleViewportChange._timer = setTimeout(() => {
       if (activePage === "scatter") {
         if (scatterChart) scatterChart.resize();
         renderScatterChart();
-      } else {
+      } else if (activePage === "trend") {
         if (trendChart) trendChart.resize();
         renderTrendChart();
+      } else if (activePage === "tw") {
+        if (twChart) twChart.resize();
+        renderTwChart();
       }
     }, 120);
   };

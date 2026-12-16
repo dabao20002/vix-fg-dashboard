@@ -1,8 +1,10 @@
-name: Daily VIX & CNN F&G Fetch
+name: Daily US & Taiwan Market Fetch
 
 on:
   schedule:
-    # 週一至週五 UTC 21:30 執行（台北時間隔日 05:30，涵蓋美股冬/夏令收盤）
+    # 台股盤後：週一至週五 UTC 08:30（台北時間 16:30，證交所與期交所資料公布後）
+    - cron: "30 8 * * 1-5"
+    # 美股盤後：週一至週五 UTC 21:30（台北時間隔日 05:30，美股收盤後）
     - cron: "30 21 * * 1-5"
   workflow_dispatch:
 
@@ -24,17 +26,20 @@ jobs:
       - name: Install requests
         run: pip install requests
 
-      - name: Fetch latest VIX & CNN Fear & Greed
+      - name: Fetch latest US VIX, CNN F&G & S&P 500
         run: python fetcher.py
+
+      - name: Fetch latest TWSE & TAIFEX Taiwan market data
+        run: python tw_fetcher.py
 
       - name: Commit updated public JSON data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/data/history.json docs/data/latest.json docs/data/history.csv
+          git add docs/data/history.json docs/data/latest.json docs/data/history.csv docs/data/tw_history.json docs/data/tw_latest.json docs/data/tw_history.csv
           if git diff --staged --quiet; then
             echo "No new market data changes to commit."
           else
-            git commit -m "chore(data): update VIX & CNN F&G ($(date -u +'%Y-%m-%d'))"
+            git commit -m "chore(data): update US & TW market data ($(date -u +'%Y-%m-%d'))"
             git push
           fi

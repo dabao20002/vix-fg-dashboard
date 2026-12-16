@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-16",
+  "margin_balance_billion": 4196.47,
+  "margin_change_billion": 16.01,
+  "foreign_net_billion": 0.56,
+  "futures_net_oi": -99571,
+  "futures_long_oi": 6211,
+  "futures_short_oi": 105782,
+  "futures_oi_change": -6142,
+  "previous_date": "2026-12-15",
+  "total_records": 46,
+  "updated_at": "2026-12-16T15:00:16Z",
+  "sources": {
+    "margin_balance": "TWSE MI_MARGN",
+    "foreign_net": "TWSE BFI82U",
+    "futures_oi": "TAIFEX TXF"
+  }
+}

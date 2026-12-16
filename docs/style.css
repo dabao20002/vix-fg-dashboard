@@ -119,11 +119,11 @@ body {
   to { transform: rotate(360deg); }
 }
 
-/* 書籤式分頁切換列 */
+/* 書籤式分頁切換列（3 分頁） */
 .bookmark-tabs {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
   padding: 0 2px;
   border-bottom: 1px solid rgba(56, 189, 248, 0.25);
 }
@@ -133,19 +133,20 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  padding: 9px 10px 8px;
+  gap: 5px;
+  padding: 9px 6px 8px;
   border: 1px solid var(--border);
   border-bottom: none;
   border-radius: 12px 12px 0 0;
   background: rgba(15, 23, 42, 0.58);
   color: var(--muted);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.2px;
+  letter-spacing: 0.1px;
   cursor: pointer;
   transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
   margin-bottom: -1px;
+  white-space: nowrap;
 }
 
 .bookmark-tab:hover {
@@ -252,6 +253,74 @@ body {
 .swatch-vix { background: #f87171; }
 .swatch-fg { background: #38bdf8; }
 .swatch-sp500 { background: #facc15; }
+.swatch-margin { background: #f59e0b; }
+.swatch-foreign { background: linear-gradient(90deg, #ef4444 50%, #10b981 50%); }
+.swatch-futures { background: #a78bfa; }
+
+.tw-toggle[data-tw-series="margin"].active {
+  border-color: rgba(245, 158, 11, 0.55);
+}
+
+.tw-toggle[data-tw-series="foreign"].active {
+  border-color: rgba(239, 68, 68, 0.52);
+}
+
+.tw-toggle[data-tw-series="futures"].active {
+  border-color: rgba(167, 139, 250, 0.58);
+}
+
+.tw-toggle[data-tw-series="margin"].active .switch-pill { background: #d97706; }
+.tw-toggle[data-tw-series="foreign"].active .switch-pill { background: #ef4444; }
+.tw-toggle[data-tw-series="futures"].active .switch-pill { background: #8b5cf6; }
+
+/* 台股漲跌色慣例：買超/增/淨多 = 紅、賣超/減/淨空 = 綠 */
+.tw-pos { color: #f87171 !important; }
+.tw-neg { color: #34d399 !important; }
+
+.tw-range-pills {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.tw-range-pills .pill {
+  padding: 7px 0;
+  font-size: 12px;
+  text-align: center;
+}
+
+.tw-table-head {
+  display: grid;
+  grid-template-columns: 78px 1fr 1fr 1fr;
+  gap: 4px;
+  padding: 0 8px 5px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--dim);
+  text-align: right;
+}
+
+.tw-table-head span:first-child {
+  text-align: left;
+}
+
+.tw-history-row {
+  display: grid;
+  grid-template-columns: 78px 1fr 1fr 1fr;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.62);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.tw-history-row .history-date {
+  text-align: left;
+}
 
 .switch-pill {
   position: relative;
@@ -1036,6 +1105,89 @@ body {
   #pageTrend .summary-item {
     padding: 4px 6px;
     font-size: 10px;
+  }
+
+  /* 分頁 3（台股籌碼）：左欄三指標開關 + 近期明細 / 右欄寬版台股籌碼趨勢圖 */
+  #pageTw:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(220px, 33%) 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "twswitches twchart"
+      "twhistory twchart";
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  #pageTw .tw-switches {
+    grid-area: twswitches;
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  #pageTw .series-toggle {
+    padding: 6px 8px;
+    border-radius: 10px;
+    gap: 2px;
+  }
+
+  #pageTw .switch-val {
+    font-size: 14px;
+  }
+
+  #pageTw .switch-sub {
+    font-size: 9.5px;
+  }
+
+  #pageTw .tw-chart-card {
+    grid-area: twchart;
+    padding: 8px 10px 7px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  #pageTw .trend-canvas {
+    height: clamp(205px, calc(100dvh - 150px), 330px);
+  }
+
+  #pageTw .tw-range-pills .pill {
+    padding: 5px 0;
+    font-size: 11px;
+  }
+
+  #pageTw .tw-history-card {
+    grid-area: twhistory;
+    padding: 6px 8px;
+    border-radius: 11px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  #pageTw .tw-history-card .history-header {
+    margin-bottom: 4px;
+  }
+
+  #pageTw .tw-history-card .history-title {
+    font-size: 11px;
+  }
+
+  #pageTw .tw-table-head {
+    grid-template-columns: 60px 1fr 1fr 1fr;
+    padding: 0 4px 3px;
+    font-size: 9px;
+  }
+
+  #pageTw .tw-history-list {
+    max-height: clamp(80px, calc(100dvh - 285px), 175px);
+    gap: 3px;
+  }
+
+  #pageTw .tw-history-row {
+    grid-template-columns: 60px 1fr 1fr 1fr;
+    padding: 3.5px 4px;
+    font-size: 9.5px;
   }
 
   .app-footer {

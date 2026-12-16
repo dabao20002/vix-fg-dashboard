@@ -52,7 +52,18 @@
           data-page="trend"
         >
           <span class="tab-dot"></span>
-          <span>市場情緒趨勢圖</span>
+          <span>情緒趨勢圖</span>
+        </button>
+        <button
+          class="bookmark-tab"
+          id="tabBtnTw"
+          role="tab"
+          aria-selected="false"
+          aria-controls="pageTw"
+          data-page="tw"
+        >
+          <span class="tab-dot"></span>
+          <span>台股籌碼</span>
         </button>
       </nav>
     </div>
@@ -234,9 +245,80 @@
       </section>
     </main>
 
+    <!-- ==================== 分頁 3：台股籌碼（證交所 / 期交所） ==================== -->
+    <main id="pageTw" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnTw" hidden>
+      <!-- 三項指標卡片兼 ON/OFF 圖表開關 -->
+      <section class="series-switches tw-switches" aria-label="台股籌碼指標與顯示開關">
+        <button class="series-toggle tw-toggle active" id="toggleTwMargin" data-tw-series="margin" aria-pressed="true">
+          <div class="switch-top">
+            <span class="series-name"><i class="line-swatch swatch-margin"></i>融資餘額</span>
+            <span class="switch-pill"><i class="switch-knob"></i></span>
+          </div>
+          <div class="switch-val" id="twValMargin">--</div>
+          <div class="switch-sub" id="twSubMargin">--</div>
+        </button>
+
+        <button class="series-toggle tw-toggle active" id="toggleTwForeign" data-tw-series="foreign" aria-pressed="true">
+          <div class="switch-top">
+            <span class="series-name"><i class="line-swatch swatch-foreign"></i>外資買賣超</span>
+            <span class="switch-pill"><i class="switch-knob"></i></span>
+          </div>
+          <div class="switch-val" id="twValForeign">--</div>
+          <div class="switch-sub" id="twSubForeign">--</div>
+        </button>
+
+        <button class="series-toggle tw-toggle active" id="toggleTwFutures" data-tw-series="futures" aria-pressed="true">
+          <div class="switch-top">
+            <span class="series-name"><i class="line-swatch swatch-futures"></i>台指期未平倉</span>
+            <span class="switch-pill"><i class="switch-knob"></i></span>
+          </div>
+          <div class="switch-val" id="twValFutures">--</div>
+          <div class="switch-sub" id="twSubFutures">--</div>
+        </button>
+      </section>
+
+      <!-- 台股籌碼趨勢圖 -->
+      <section class="chart-card tw-chart-card" aria-label="台股籌碼趨勢圖">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title">台股籌碼趨勢圖</h2>
+            <p class="chart-subtitle">TWSE 上市融資・外資買賣超 &nbsp;·&nbsp; TAIFEX 外資台指期未平倉</p>
+          </div>
+          <span class="point-count" id="twPointCount">-- 日</span>
+        </div>
+
+        <div id="twChart" class="chart-canvas trend-canvas"></div>
+
+        <div class="controls-bar trend-controls-bar">
+          <div class="range-pills tw-range-pills" role="group" aria-label="台股趨勢區間">
+            <button class="pill tw-pill active" data-days="30">30D</button>
+            <button class="pill tw-pill" data-days="90">90D</button>
+            <button class="pill tw-pill" data-days="0">全部</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 近期每日台股籌碼明細 -->
+      <section class="history-card tw-history-card" aria-label="近期台股籌碼紀錄">
+        <div class="history-header">
+          <h3 class="history-title">近期台股籌碼明細</h3>
+          <span class="history-hint" id="twSourceTag">TWSE · TAIFEX</span>
+        </div>
+        <div class="tw-table-head">
+          <span>日期</span>
+          <span>融資(億)</span>
+          <span>外資(億)</span>
+          <span>期貨淨口數</span>
+        </div>
+        <div class="history-list tw-history-list" id="twHistoryList">
+          <div class="empty-state">讀取中...</div>
+        </div>
+      </section>
+    </main>
+
     <!-- 底部資訊列 -->
     <footer class="app-footer">
-      <span>每日美股收盤後自動更新 · <a href="./data/latest.json" target="_blank" rel="noopener">公開 JSON</a></span>
+      <span>每日收盤後自動更新 · <a href="./data/latest.json" target="_blank" rel="noopener">美股 JSON</a> · <a href="./data/tw_latest.json" target="_blank" rel="noopener">台股 JSON</a></span>
     </footer>
 
     <!-- 狀態提示條 -->
