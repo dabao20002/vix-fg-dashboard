@@ -97,31 +97,69 @@ def _us_eastern_date_from_ts(ts_seconds: float) -> str:
     return datetime.fromtimestamp(ts_seconds, tz=est).strftime("%Y-%m-%d")
 
 
-def fetch_vix_yahoo() -> dict[str, float]:
-    """Fetch up to 2 years of daily VIX close values from Yahoo Finance."""
-    url = "https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?range=2y&interval=1d"
+def fetch_yahoo_series(symbol: str, label: str) -> dict[str, float]:
+    """Fetch up to 2 years of daily close values from Yahoo Finance."""
+    encoded = symbol.replace("^", "%5E")
+    url = f"https://query1.finance.yahoo.com/v8/finance/chart/{encoded}?range=2y&interval=1d"
     resp = request_with_retry(url, headers=BROWSER_HEADERS)
     payload = resp.json()
     result = payload["chart"]["result"][0]
     timestamps = result.get("timestamp") or []
     closes = result["indicators"]["quote"][0].get("close") or []
 
-    vix_map: dict[str, float] = {}
+    series_map: dict[str, float] = {}
     for ts, close in zip(timestamps, closes):
         if ts is None or close is None:
             continue
         date_str = _us_eastern_date_from_ts(float(ts))
-        vix_map[date_str] = round(float(close), 2)
+        series_map[date_str] = round(float(close), 2)
 
     meta = result.get("meta") or {}
     market_price = meta.get("regularMarketPrice")
     market_time = meta.get("regularMarketTime")
     if market_price is not None and market_time is not None:
         latest_date = _us_eastern_date_from_ts(float(market_time))
-        vix_map[latest_date] = round(float(market_price), 2)
+        series_map[latest_date] = round(float(market_price), 2)
 
-    logger.info("Fetched %d VIX daily records from Yahoo Finance.", len(vix_map))
-    return vix_map
+    logger.info("Fetched %d %s daily records from Yahoo Finance.", len(series_map), label)
+    return series_map
+
+
+def fetch_vix_yahoo() -> dict[str, float]:
+    return fetch_yahoo_series("^VIX", "VIX")
+
+
+def fetch_sp500_stooq() -> dict[str, float]:
+    """Fallback: Fetch S&P 500 historical daily CSV from Stooq."""
+    url = "https://stooq.com/q/d/l/?s=%5Espx&i=d"
+    resp = request_with_retry(url, headers=BROWSER_HEADERS)
+    reader = csv.DictReader(io.StringIO(resp.text))
+    sp_map: dict[str, float] = {}
+    for row in reader:
+        raw_date = (row.get("Date") or "").strip()
+        raw_close = (row.get("Close") or "").strip()
+        if not raw_date or not raw_close:
+            continue
+        try:
+            sp_map[raw_date] = round(float(raw_close), 2)
+        except ValueError:
+            continue
+    logger.info("Fetched %d S&P 500 daily records from Stooq CSV.", len(sp_map))
+    return sp_map
+
+
+def fetch_sp500() -> tuple[dict[str, float], str]:
+    try:
+        data = fetch_yahoo_series("^GSPC", "S&P 500")
+        if data:
+            return data, "yahoo_finance"
+    except Exception as exc:
+        logger.warning("Yahoo Finance S&P 500 failed, falling back to Stooq CSV: %s", exc)
+
+    data = fetch_sp500_stooq()
+    if not data:
+        raise RuntimeError("Both Yahoo Finance and Stooq S&P 500 sources returned no data.")
+    return data, "stooq_csv"
 
 
 def fetch_vix_cboe() -> dict[str, float]:
@@ -234,16 +272,26 @@ def run_fetch() -> dict[str, Any]:
     existing = load_existing_history()
     vix_map, vix_source = fetch_vix()
     fg_map, fg_source = fetch_cnn_fear_greed()
+    sp500_map, sp500_source = fetch_sp500()
+
+    # Backfill sp500 onto any older preserved records where available
+    for date_str, rec in existing.items():
+        if date_str in sp500_map:
+            rec["sp500"] = sp500_map[date_str]
+        elif "sp500" not in rec:
+            rec["sp500"] = None
 
     # Merge aligned dates where both VIX and F&G are available
     common_dates = sorted(set(vix_map.keys()) & set(fg_map.keys()))
     for date_str in common_dates:
         fg_info = fg_map[date_str]
+        prev_sp500 = (existing.get(date_str) or {}).get("sp500")
         existing[date_str] = {
             "date": date_str,
             "vix": vix_map[date_str],
             "fg_score": fg_info["fg_score"],
             "fg_rating": fg_info["fg_rating"],
+            "sp500": sp500_map.get(date_str, prev_sp500),
         }
 
     # If the very latest VIX date and F&G date differ by 1 day (e.g. market holiday / timing offset),
@@ -259,6 +307,7 @@ def run_fetch() -> dict[str, Any]:
         "sources": {
             "vix": vix_source,
             "fg": fg_source,
+            "sp500": sp500_source,
         },
         "count": len(merged_records),
         "records": merged_records,
@@ -269,6 +318,12 @@ def run_fetch() -> dict[str, Any]:
 
     vix_val = float(latest_rec["vix"])
     fg_val = float(latest_rec["fg_score"])
+    sp500_val = float(latest_rec["sp500"]) if latest_rec.get("sp500") is not None else None
+    prev_sp500_val = (
+        float(prev_rec["sp500"])
+        if prev_rec and prev_rec.get("sp500") is not None
+        else None
+    )
 
     vix_change = round(vix_val - float(prev_rec["vix"]), 2) if prev_rec else 0.0
     vix_change_pct = (
@@ -277,6 +332,16 @@ def run_fetch() -> dict[str, Any]:
         else 0.0
     )
     fg_change = round(fg_val - float(prev_rec["fg_score"]), 2) if prev_rec else 0.0
+    sp500_change = (
+        round(sp500_val - prev_sp500_val, 2)
+        if sp500_val is not None and prev_sp500_val is not None
+        else 0.0
+    )
+    sp500_change_pct = (
+        round((sp500_change / prev_sp500_val) * 100.0, 2)
+        if sp500_val is not None and prev_sp500_val not in (None, 0)
+        else 0.0
+    )
 
     latest_payload = {
         "date": latest_rec["date"],
@@ -288,12 +353,16 @@ def run_fetch() -> dict[str, Any]:
         "fg_change": fg_change,
         "fg_rating": latest_rec["fg_rating"],
         "fg_zone": classify_fg(fg_val),
+        "sp500": sp500_val,
+        "sp500_change": sp500_change,
+        "sp500_change_pct": sp500_change_pct,
         "previous_date": prev_rec["date"] if prev_rec else None,
         "total_records": len(merged_records),
         "updated_at": now_iso,
         "sources": {
             "vix": vix_source,
             "fg": fg_source,
+            "sp500": sp500_source,
         },
     }
 
@@ -307,17 +376,18 @@ def run_fetch() -> dict[str, Any]:
     )
 
     with HISTORY_CSV.open("w", encoding="utf-8", newline="") as fh:
-        writer = csv.DictWriter(fh, fieldnames=["date", "vix", "fg_score", "fg_rating"])
+        writer = csv.DictWriter(fh, fieldnames=["date", "vix", "fg_score", "fg_rating", "sp500"])
         writer.writeheader()
         writer.writerows(merged_records)
 
     logger.info(
-        "Saved %d records. Latest (%s): VIX=%.2f, F&G=%.2f (%s)",
+        "Saved %d records. Latest (%s): VIX=%.2f, F&G=%.2f (%s), S&P500=%s",
         len(merged_records),
         latest_rec["date"],
         vix_val,
         fg_val,
         latest_rec["fg_rating"],
+        f"{sp500_val:.2f}" if sp500_val is not None else "N/A",
     )
     return latest_payload
 

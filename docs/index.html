@@ -29,101 +29,208 @@
       </div>
     </header>
 
-    <!-- 上半部：左上 VIX / 右上 CNN F&G 並排卡片 -->
-    <section class="kpi-grid" aria-label="核心指標卡片">
-      <!-- 左上：VIX Index -->
-      <article class="kpi-card" id="vixCard">
-        <div class="kpi-header">
-          <span class="kpi-label">VIX 指數</span>
-          <span class="kpi-code">CBOE</span>
-        </div>
-        <div class="kpi-value-row">
-          <span class="kpi-value" id="vixValue">--</span>
-        </div>
-        <div class="kpi-delta" id="vixDelta">--</div>
-        <div class="kpi-meter">
-          <div class="meter-track vix-track">
-            <div class="meter-thumb" id="vixThumb" style="left: 0%"></div>
+    <!-- 書籤式頁面切換列 -->
+    <nav class="bookmark-tabs" role="tablist" aria-label="儀表板分頁">
+      <button
+        class="bookmark-tab active"
+        id="tabBtnScatter"
+        role="tab"
+        aria-selected="true"
+        aria-controls="pageScatter"
+        data-page="scatter"
+      >
+        <span class="tab-dot"></span>
+        <span>情緒座標圖</span>
+      </button>
+      <button
+        class="bookmark-tab"
+        id="tabBtnTrend"
+        role="tab"
+        aria-selected="false"
+        aria-controls="pageTrend"
+        data-page="trend"
+      >
+        <span class="tab-dot"></span>
+        <span>市場情緒趨勢圖</span>
+      </button>
+    </nav>
+
+    <!-- ==================== 分頁 1：情緒座標圖 ==================== -->
+    <main id="pageScatter" class="tab-panel active" role="tabpanel" aria-labelledby="tabBtnScatter">
+      <!-- 上半部：左上 VIX / 右上 CNN F&G 並排卡片 -->
+      <section class="kpi-grid" aria-label="核心指標卡片">
+        <!-- 左上：VIX Index -->
+        <article class="kpi-card" id="vixCard">
+          <div class="kpi-header">
+            <span class="kpi-label">VIX 指數</span>
+            <span class="kpi-code">CBOE</span>
           </div>
-          <div class="meter-scale">
-            <span>10</span><span>15</span><span>20</span><span>30</span><span>45</span>
+          <div class="kpi-value-row">
+            <span class="kpi-value" id="vixValue">--</span>
+          </div>
+          <div class="kpi-delta" id="vixDelta">--</div>
+          <div class="kpi-meter">
+            <div class="meter-track vix-track">
+              <div class="meter-thumb" id="vixThumb" style="left: 0%"></div>
+            </div>
+            <div class="meter-scale">
+              <span>10</span><span>15</span><span>20</span><span>30</span><span>45</span>
+            </div>
+          </div>
+          <div class="kpi-badge-row">
+            <span class="zone-badge" id="vixBadge">--</span>
+          </div>
+        </article>
+
+        <!-- 右上：CNN Fear & Greed Index -->
+        <article class="kpi-card" id="fgCard">
+          <div class="kpi-header">
+            <span class="kpi-label">CNN F&amp;G</span>
+            <span class="kpi-code">0-100</span>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-value" id="fgValue">--</span>
+          </div>
+          <div class="kpi-delta" id="fgDelta">--</div>
+          <div class="kpi-meter">
+            <div class="meter-track fg-track">
+              <div class="meter-thumb" id="fgThumb" style="left: 50%"></div>
+            </div>
+            <div class="meter-scale">
+              <span>0</span><span>25</span><span>45</span><span>55</span><span>75</span><span>100</span>
+            </div>
+          </div>
+          <div class="kpi-badge-row">
+            <span class="zone-badge" id="fgBadge">--</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- 中間主視覺：標準多區間市場情緒座標圖 -->
+      <section class="chart-card" aria-label="情緒座標圖">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title">情緒座標分佈圖</h2>
+            <p class="chart-subtitle">X: CNN F&amp;G (5級標準) &nbsp;·&nbsp; Y: VIX (4級標準)</p>
+          </div>
+          <span class="point-count" id="pointCount">-- 點</span>
+        </div>
+
+        <div id="scatterChart" class="chart-canvas"></div>
+
+        <!-- 圖例說明 -->
+        <div class="chart-legend">
+          <span class="legend-item"><i class="dot dot-panic"></i>左上：極度恐慌</span>
+          <span class="legend-item"><i class="dot dot-neutral"></i>中：正常中性</span>
+          <span class="legend-item"><i class="dot dot-calm"></i>右下：極度樂觀</span>
+          <span class="legend-item"><i class="dot dot-today"></i>今日位置</span>
+        </div>
+
+        <!-- 時間區間與軌跡控制列 -->
+        <div class="controls-bar">
+          <div class="range-pills" role="group" aria-label="座標圖時間區間">
+            <button class="pill scatter-pill" data-days="30">30D</button>
+            <button class="pill scatter-pill active" data-days="90">90D</button>
+            <button class="pill scatter-pill" data-days="180">6M</button>
+            <button class="pill scatter-pill" data-days="365">1Y</button>
+            <button class="pill scatter-pill" data-days="0">全部</button>
+          </div>
+          <label class="toggle-chip">
+            <input type="checkbox" id="trailToggle" checked />
+            <span>14日軌跡</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- 底部：近期每日紀錄 -->
+      <section class="history-card" aria-label="近期紀錄">
+        <div class="history-header">
+          <h3 class="history-title">近期每日紀錄</h3>
+          <span class="history-hint" id="sourceTag">--</span>
+        </div>
+        <div class="history-list" id="historyList">
+          <div class="empty-state">讀取中...</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== 分頁 2：市場情緒趨勢圖 ==================== -->
+    <main id="pageTrend" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnTrend" hidden>
+      <!-- 三條線各自 ON/OFF 開關卡片（含最新數值） -->
+      <section class="series-switches" aria-label="線條顯示開關">
+        <button class="series-toggle active" id="toggleVix" data-series="vix" aria-pressed="true">
+          <div class="switch-top">
+            <span class="series-name"><i class="line-swatch swatch-vix"></i>VIX</span>
+            <span class="switch-pill"><i class="switch-knob"></i></span>
+          </div>
+          <div class="switch-val" id="trendValVix">--</div>
+          <div class="switch-sub" id="trendSubVix">ON</div>
+        </button>
+
+        <button class="series-toggle active" id="toggleFg" data-series="fg" aria-pressed="true">
+          <div class="switch-top">
+            <span class="series-name"><i class="line-swatch swatch-fg"></i>F&amp;G</span>
+            <span class="switch-pill"><i class="switch-knob"></i></span>
+          </div>
+          <div class="switch-val" id="trendValFg">--</div>
+          <div class="switch-sub" id="trendSubFg">ON</div>
+        </button>
+
+        <button class="series-toggle active" id="toggleSp500" data-series="sp500" aria-pressed="true">
+          <div class="switch-top">
+            <span class="series-name"><i class="line-swatch swatch-sp500"></i>S&amp;P 500</span>
+            <span class="switch-pill"><i class="switch-knob"></i></span>
+          </div>
+          <div class="switch-val" id="trendValSp500">--</div>
+          <div class="switch-sub" id="trendSubSp500">ON</div>
+        </button>
+      </section>
+
+      <!-- 主趨勢折線圖卡片 -->
+      <section class="chart-card trend-chart-card" aria-label="市場情緒趨勢圖">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title">市場情緒趨勢圖</h2>
+            <p class="chart-subtitle">X: 日期 &nbsp;·&nbsp; Y: VIX / F&amp;G / S&amp;P 500</p>
+          </div>
+          <span class="point-count" id="trendPointCount">-- 日</span>
+        </div>
+
+        <div id="trendChart" class="chart-canvas trend-canvas"></div>
+
+        <!-- 日期長度切換按鈕：30D / 90D / 6M / 1Y -->
+        <div class="controls-bar trend-controls-bar">
+          <div class="range-pills trend-range-pills" role="group" aria-label="趨勢圖時間區間">
+            <button class="pill trend-pill" data-days="30">30D</button>
+            <button class="pill trend-pill active" data-days="90">90D</button>
+            <button class="pill trend-pill" data-days="180">6M</button>
+            <button class="pill trend-pill" data-days="365">1Y</button>
           </div>
         </div>
-        <div class="kpi-badge-row">
-          <span class="zone-badge" id="vixBadge">--</span>
-        </div>
-      </article>
+      </section>
 
-      <!-- 右上：CNN Fear & Greed Index -->
-      <article class="kpi-card" id="fgCard">
-        <div class="kpi-header">
-          <span class="kpi-label">CNN F&amp;G</span>
-          <span class="kpi-code">0-100</span>
+      <!-- 區間高低點摘要 -->
+      <section class="summary-card" aria-label="區間高低摘要">
+        <div class="history-header">
+          <h3 class="history-title">所選區間高低摘要</h3>
+          <span class="history-hint" id="trendDateRange">--</span>
         </div>
-        <div class="kpi-value-row">
-          <span class="kpi-value" id="fgValue">--</span>
-        </div>
-        <div class="kpi-delta" id="fgDelta">--</div>
-        <div class="kpi-meter">
-          <div class="meter-track fg-track">
-            <div class="meter-thumb" id="fgThumb" style="left: 50%"></div>
+        <div class="summary-grid" id="trendSummaryGrid">
+          <div class="summary-item">
+            <span class="summary-label"><i class="line-swatch swatch-vix"></i>VIX 區間</span>
+            <span class="summary-range" id="sumVix">--</span>
           </div>
-          <div class="meter-scale">
-            <span>0</span><span>25</span><span>45</span><span>55</span><span>75</span><span>100</span>
+          <div class="summary-item">
+            <span class="summary-label"><i class="line-swatch swatch-fg"></i>F&amp;G 區間</span>
+            <span class="summary-range" id="sumFg">--</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label"><i class="line-swatch swatch-sp500"></i>S&amp;P 500 區間</span>
+            <span class="summary-range" id="sumSp500">--</span>
           </div>
         </div>
-        <div class="kpi-badge-row">
-          <span class="zone-badge" id="fgBadge">--</span>
-        </div>
-      </article>
-    </section>
-
-    <!-- 中間主視覺：標準多區間市場情緒座標圖 -->
-    <section class="chart-card" aria-label="情緒座標圖">
-      <div class="chart-header">
-        <div>
-          <h2 class="chart-title">情緒座標分佈圖</h2>
-          <p class="chart-subtitle">X: CNN F&amp;G (5級標準) &nbsp;·&nbsp; Y: VIX (4級標準)</p>
-        </div>
-        <span class="point-count" id="pointCount">-- 點</span>
-      </div>
-
-      <div id="scatterChart" class="chart-canvas"></div>
-
-      <!-- 圖例說明 -->
-      <div class="chart-legend">
-        <span class="legend-item"><i class="dot dot-panic"></i>左上：極度恐慌</span>
-        <span class="legend-item"><i class="dot dot-neutral"></i>中：正常中性</span>
-        <span class="legend-item"><i class="dot dot-calm"></i>右下：極度樂觀</span>
-        <span class="legend-item"><i class="dot dot-today"></i>今日位置</span>
-      </div>
-
-      <!-- 時間區間與軌跡控制列 -->
-      <div class="controls-bar">
-        <div class="range-pills" role="group" aria-label="時間區間">
-          <button class="pill" data-days="30">30D</button>
-          <button class="pill active" data-days="90">90D</button>
-          <button class="pill" data-days="180">6M</button>
-          <button class="pill" data-days="365">1Y</button>
-          <button class="pill" data-days="0">全部</button>
-        </div>
-        <label class="toggle-chip">
-          <input type="checkbox" id="trailToggle" checked />
-          <span>14日軌跡</span>
-        </label>
-      </div>
-    </section>
-
-    <!-- 底部：近期每日紀錄 -->
-    <section class="history-card" aria-label="近期紀錄">
-      <div class="history-header">
-        <h3 class="history-title">近期每日紀錄</h3>
-        <span class="history-hint" id="sourceTag">--</span>
-      </div>
-      <div class="history-list" id="historyList">
-        <div class="empty-state">讀取中...</div>
-      </div>
-    </section>
+      </section>
+    </main>
 
     <!-- 底部資訊列 -->
     <footer class="app-footer">
