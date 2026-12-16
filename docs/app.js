@@ -578,22 +578,23 @@ function renderTrendChart() {
     r.sp500 !== null && r.sp500 !== undefined ? Number(r.sp500) : null
   );
 
-  // 動態計算邊距：依目前開啟的 Y 軸數量自動調整，手機直立螢幕零重疊
+  // 動態計算邊距：依目前開啟的 Y 軸數量與橫/直螢幕寬度自動調整，確保零重疊
   const showFg = trendVisible.fg;
   const showVix = trendVisible.vix;
   const showSp = trendVisible.sp500;
+  const isWide = container.clientWidth >= 430;
 
-  const gridLeft = showFg ? 34 : 12;
+  const gridLeft = showFg ? (isWide ? 38 : 34) : 12;
   let gridRight = 14;
   let spAxisOffset = 0;
   if (showVix && showSp) {
-    gridRight = 74;
-    spAxisOffset = 34;
+    gridRight = isWide ? 86 : 74;
+    spAxisOffset = isWide ? 40 : 34;
   } else if (showSp) {
-    gridRight = 44;
+    gridRight = isWide ? 48 : 44;
     spAxisOffset = 0;
   } else if (showVix) {
-    gridRight = 34;
+    gridRight = isWide ? 38 : 34;
   }
 
   // VIX 與 S&P 500 合理範圍
@@ -898,10 +899,32 @@ function bindEvents() {
     });
   });
 
-  window.addEventListener("resize", () => {
-    if (scatterChart) scatterChart.resize();
-    if (trendChart) trendChart.resize();
+  const handleViewportChange = () => {
+    clearTimeout(handleViewportChange._timer);
+    handleViewportChange._timer = setTimeout(() => {
+      if (activePage === "scatter") {
+        if (scatterChart) scatterChart.resize();
+        renderScatterChart();
+      } else {
+        if (trendChart) trendChart.resize();
+        renderTrendChart();
+      }
+    }, 120);
+  };
+
+  window.addEventListener("resize", handleViewportChange);
+  window.addEventListener("orientationchange", () => {
+    setTimeout(handleViewportChange, 180);
   });
+
+  if (window.matchMedia) {
+    const landscapeQuery = window.matchMedia("(orientation: landscape) and (max-height: 560px)");
+    if (landscapeQuery.addEventListener) {
+      landscapeQuery.addEventListener("change", handleViewportChange);
+    } else if (landscapeQuery.addListener) {
+      landscapeQuery.addListener(handleViewportChange);
+    }
+  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {

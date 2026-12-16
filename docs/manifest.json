@@ -4,7 +4,7 @@
   "description": "每日自動追蹤 VIX 恐慌指數與 CNN Fear & Greed Index 的跨平台情緒座標儀表板",
   "start_url": "./index.html",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#0b1120",
   "theme_color": "#0b1120",
   "icons": [

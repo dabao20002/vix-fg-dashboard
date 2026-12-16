@@ -43,7 +43,7 @@ body {
   gap: 10px;
 }
 
-@media (min-width: 600px) {
+@media (min-width: 600px) and (min-height: 561px) {
   body {
     background:
       radial-gradient(circle at 20% 15%, rgba(239, 68, 68, 0.08), transparent 40%),
@@ -60,6 +60,12 @@ body {
     padding: 16px 14px 22px;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
   }
+}
+
+.header-chrome {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 /* 頂部列 */
@@ -744,4 +750,296 @@ body {
 .toast.hidden {
   opacity: 0;
   pointer-events: none;
+}
+
+/* ==========================================================================
+   橫向手機排版 (Mobile Landscape Mode)
+   當手機旋轉成橫向時，自動切換為滿版雙欄橫向佈局（含安全區邊距）
+   ========================================================================== */
+@media (orientation: landscape) and (max-height: 560px) {
+  body {
+    background: var(--bg);
+    padding: 0;
+  }
+
+  .app-shell {
+    max-width: 100%;
+    width: 100%;
+    min-height: 100dvh;
+    padding:
+      6px
+      max(12px, env(safe-area-inset-right))
+      8px
+      max(12px, env(safe-area-inset-left));
+    gap: 8px;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* 頂部列 + 書籤頁籤整合為緊湊單列，把垂直空間留給圖表 */
+  .header-chrome {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+  }
+
+  .top-bar {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0;
+    gap: 8px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .brand-title {
+    font-size: 14.5px;
+    white-space: nowrap;
+  }
+
+  .brand-sub {
+    font-size: 10.5px;
+    margin-top: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .icon-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+
+  .bookmark-tabs {
+    flex: 0 0 auto;
+    display: flex;
+    gap: 6px;
+    padding: 0;
+    border-bottom: none;
+  }
+
+  .bookmark-tab {
+    padding: 6px 12px;
+    border-radius: 9px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+
+  .bookmark-tab.active {
+    border-color: rgba(56, 189, 248, 0.55);
+  }
+
+  /* 分頁 1（情緒座標圖）：左欄 KPI 雙卡 + 近期紀錄 / 右欄寬版情緒座標圖 */
+  #pageScatter:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(250px, 37%) 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "kpi chart"
+      "history chart";
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  #pageScatter .kpi-grid {
+    grid-area: kpi;
+    gap: 6px;
+  }
+
+  #pageScatter .kpi-card {
+    padding: 7px 8px;
+    border-radius: 11px;
+    gap: 3px;
+  }
+
+  #pageScatter .kpi-label {
+    font-size: 10.5px;
+  }
+
+  #pageScatter .kpi-code {
+    display: none;
+  }
+
+  #pageScatter .kpi-value {
+    font-size: 21px;
+  }
+
+  #pageScatter .kpi-delta {
+    font-size: 10px;
+  }
+
+  #pageScatter .meter-scale {
+    font-size: 8px;
+  }
+
+  #pageScatter .zone-badge {
+    font-size: 9.5px;
+    padding: 1.5px 6px;
+  }
+
+  #pageScatter .chart-card {
+    grid-area: chart;
+    padding: 8px 10px 7px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  #pageScatter .chart-header {
+    padding: 0 2px 2px;
+  }
+
+  #pageScatter .chart-title {
+    font-size: 13px;
+  }
+
+  #pageScatter .chart-subtitle {
+    font-size: 9.5px;
+  }
+
+  #pageScatter .chart-canvas {
+    height: clamp(195px, calc(100dvh - 165px), 320px);
+  }
+
+  #pageScatter .chart-legend {
+    padding: 2px 2px 4px;
+    gap: 4px 10px;
+    font-size: 9.5px;
+  }
+
+  #pageScatter .controls-bar {
+    padding-top: 5px;
+  }
+
+  #pageScatter .pill {
+    padding: 4px 7px;
+    font-size: 10.5px;
+  }
+
+  #pageScatter .history-card {
+    grid-area: history;
+    padding: 7px 8px;
+    border-radius: 11px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  #pageScatter .history-header {
+    margin-bottom: 5px;
+  }
+
+  #pageScatter .history-title {
+    font-size: 11.5px;
+  }
+
+  #pageScatter .history-list {
+    max-height: clamp(95px, calc(100dvh - 255px), 210px);
+    gap: 4px;
+  }
+
+  #pageScatter .history-row {
+    grid-template-columns: 74px 1fr 1fr;
+    padding: 4px 6px;
+    font-size: 10.5px;
+    gap: 4px;
+  }
+
+  #pageScatter .mini-tag {
+    display: none;
+  }
+
+  /* 分頁 2（市場情緒趨勢圖）：左欄三指標開關 + 摘要 / 右欄寬版趨勢折線圖 */
+  #pageTrend:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(195px, 29%) 1fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "switches trend"
+      "summary trend";
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  #pageTrend .series-switches {
+    grid-area: switches;
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+
+  #pageTrend .series-toggle {
+    padding: 6px 8px;
+    border-radius: 10px;
+    gap: 2px;
+  }
+
+  #pageTrend .switch-val {
+    font-size: 14px;
+  }
+
+  #pageTrend .switch-sub {
+    font-size: 9.5px;
+  }
+
+  #pageTrend .trend-chart-card {
+    grid-area: trend;
+    padding: 8px 10px 7px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  #pageTrend .trend-canvas {
+    height: clamp(205px, calc(100dvh - 150px), 330px);
+  }
+
+  #pageTrend .trend-range-pills .pill {
+    padding: 5px 0;
+    font-size: 11px;
+  }
+
+  #pageTrend .summary-card {
+    grid-area: summary;
+    padding: 7px 8px;
+    border-radius: 11px;
+  }
+
+  #pageTrend .summary-card .history-header {
+    margin-bottom: 4px;
+  }
+
+  #pageTrend .summary-card .history-title {
+    font-size: 11px;
+  }
+
+  #pageTrend .summary-card .history-hint {
+    display: none;
+  }
+
+  #pageTrend .summary-grid {
+    gap: 4px;
+  }
+
+  #pageTrend .summary-item {
+    padding: 4px 6px;
+    font-size: 10px;
+  }
+
+  .app-footer {
+    font-size: 9.5px;
+    padding: 0;
+  }
 }
