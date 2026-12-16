@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16T14:14:15Z",
+  "updated_at": "2026-12-16T22:06:38Z",
   "sources": {
     "vix": "yahoo_finance",
     "fg": "cnn_dataviz",
@@ -1935,16 +1935,16 @@
     {
       "date": "2026-12-15",
       "vix": 25.4,
-      "fg_score": 23.86,
+      "fg_score": 24.03,
       "fg_rating": "extreme fear",
       "sp500": 6893.46
     },
     {
       "date": "2026-12-16",
-      "vix": 24.27,
-      "fg_score": 23.86,
+      "vix": 23.77,
+      "fg_score": 22.57,
       "fg_rating": "extreme fear",
-      "sp500": null
+      "sp500": 6974.08
     }
   ]
 }
