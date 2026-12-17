@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-16T22:06:38Z",
+  "updated_at": "2026-12-17T09:18:23Z",
   "sources": {
     "vix": "yahoo_finance",
     "fg": "cnn_dataviz",
     "sp500": "yahoo_finance"
   },
-  "count": 277,
+  "count": 278,
   "records": [
     {
       "date": "2025-11-10",
@@ -1945,6 +1945,13 @@
       "fg_score": 22.57,
       "fg_rating": "extreme fear",
       "sp500": 6974.08
+    },
+    {
+      "date": "2026-12-17",
+      "vix": 22.38,
+      "fg_score": 22.57,
+      "fg_rating": "extreme fear",
+      "sp500": null
     }
   ]
 }
