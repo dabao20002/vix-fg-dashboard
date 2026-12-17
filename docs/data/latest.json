@@ -1,27 +1,27 @@
 {
   "date": "2026-12-17",
-  "vix": 22.38,
-  "vix_change": -1.39,
-  "vix_change_pct": -5.85,
+  "vix": 20.38,
+  "vix_change": -3.39,
+  "vix_change_pct": -14.26,
   "vix_zone": {
     "key": "elevated",
     "en": "Elevated",
     "zh": "偏高・警戒"
   },
-  "fg_score": 22.57,
-  "fg_change": 0.0,
-  "fg_rating": "extreme fear",
+  "fg_score": 32.0,
+  "fg_change": 3.8,
+  "fg_rating": "fear",
   "fg_zone": {
-    "key": "extreme_fear",
-    "en": "Extreme Fear",
-    "zh": "極度恐慌"
+    "key": "fear",
+    "en": "Fear",
+    "zh": "恐慌"
   },
-  "sp500": null,
-  "sp500_change": 0.0,
-  "sp500_change_pct": 0.0,
+  "sp500": 7196.6,
+  "sp500_change": 222.52,
+  "sp500_change_pct": 3.19,
   "previous_date": "2026-12-16",
   "total_records": 278,
-  "updated_at": "2026-12-17T09:18:23Z",
+  "updated_at": "2026-12-17T22:01:38Z",
   "sources": {
     "vix": "yahoo_finance",
     "fg": "cnn_dataviz",
