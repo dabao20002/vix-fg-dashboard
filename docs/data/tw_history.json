@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-17T22:01:39Z",
+  "updated_at": "2026-12-18T09:16:15Z",
   "sources": {
     "margin_balance": "TWSE MI_MARGN",
     "foreign_net": "TWSE BFI82U",
     "futures_oi": "TAIFEX TXF"
   },
-  "count": 249,
+  "count": 250,
   "records": [
     {
       "date": "2025-12-08",
@@ -2489,13 +2489,23 @@
     },
     {
       "date": "2026-12-17",
-      "margin_balance_billion": null,
-      "margin_change_billion": null,
+      "margin_balance_billion": 4245.27,
+      "margin_change_billion": 48.79,
       "foreign_net_billion": -96.22,
       "futures_net_oi": -101935,
       "futures_long_oi": 4781,
       "futures_short_oi": 106716,
       "futures_oi_change": -2364
+    },
+    {
+      "date": "2026-12-18",
+      "margin_balance_billion": null,
+      "margin_change_billion": null,
+      "foreign_net_billion": 207.71,
+      "futures_net_oi": -104631,
+      "futures_long_oi": 3820,
+      "futures_short_oi": 108451,
+      "futures_oi_change": -2696
     }
   ]
 }
