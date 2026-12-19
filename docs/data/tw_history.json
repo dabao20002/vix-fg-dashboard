@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T21:59:20Z",
+  "updated_at": "2026-12-19T01:50:58Z",
   "sources": {
     "margin_balance": "TWSE MI_MARGN",
     "foreign_net": "TWSE BFI82U",
@@ -2499,8 +2499,8 @@
     },
     {
       "date": "2026-12-18",
-      "margin_balance_billion": null,
-      "margin_change_billion": null,
+      "margin_balance_billion": 4219.64,
+      "margin_change_billion": -25.62,
       "foreign_net_billion": 207.71,
       "futures_net_oi": -104631,
       "futures_long_oi": 3820,

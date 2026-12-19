@@ -858,14 +858,19 @@ function renderTwKPIs() {
   if (!twRecords.length) return;
   const latest = twRecords[twRecords.length - 1];
 
-  // 1. 每日融資餘額 (億元)
+  // 1. 每日融資餘額 (億元) — 若當日尚未公布（16:30~21:00），改顯示最近一筆並標註日期
   const marginValEl = document.getElementById("twValMargin");
   const marginSubEl = document.getElementById("twSubMargin");
-  if (latest.margin_balance_billion !== null && latest.margin_balance_billion !== undefined) {
-    const bal = Number(latest.margin_balance_billion);
-    const chg = Number(latest.margin_change_billion || 0);
+  const latestMarginRec = [...twRecords]
+    .reverse()
+    .find((r) => r.margin_balance_billion !== null && r.margin_balance_billion !== undefined);
+  if (latestMarginRec) {
+    const bal = Number(latestMarginRec.margin_balance_billion);
+    const chg = Number(latestMarginRec.margin_change_billion || 0);
+    const isLagging = latestMarginRec.date !== latest.date;
     marginValEl.textContent = `${formatNumber(bal, 1)}億`;
-    marginSubEl.textContent = `${chg >= 0 ? "+" : ""}${chg.toFixed(1)}億 · ${twVisible.margin ? "ON" : "OFF"}`;
+    const dateNote = isLagging ? ` (${latestMarginRec.date.slice(5)})` : "";
+    marginSubEl.textContent = `${chg >= 0 ? "+" : ""}${chg.toFixed(1)}億${dateNote} · ${twVisible.margin ? "ON" : "OFF"}`;
     marginSubEl.className = `switch-sub ${chg > 0 ? "tw-pos" : chg < 0 ? "tw-neg" : ""}`;
   } else {
     marginValEl.textContent = "--";

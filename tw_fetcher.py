@@ -181,6 +181,10 @@ def fetch_twse_margin_day(iso_date: str) -> dict[str, Any] | None:
     payload = _get_json_with_retry(url)
     if payload.get("stat") != "OK":
         return None
+    resp_date = str(payload.get("date") or "").strip()
+    if resp_date and resp_date != ymd:
+        logger.warning("MI_MARGN date mismatch: requested %s, got %s; ignoring.", ymd, resp_date)
+        return None
     tables = payload.get("tables") or []
     if not tables:
         return None
@@ -214,6 +218,10 @@ def fetch_twse_foreign_net_day(iso_date: str) -> float | None:
     url = f"https://www.twse.com.tw/rwd/zh/fund/BFI82U?type=day&dayDate={ymd}&response=json"
     payload = _get_json_with_retry(url)
     if payload.get("stat") != "OK":
+        return None
+    resp_date = str(payload.get("date") or "").strip()
+    if resp_date and resp_date != ymd:
+        logger.warning("BFI82U date mismatch: requested %s, got %s; ignoring.", ymd, resp_date)
         return None
 
     total_twd = 0.0
@@ -263,9 +271,12 @@ def run_fetch(backfill_days: int = 375, force_backfill: bool = False) -> dict[st
 
     taifex_map = fetch_taifex_txf_foreign_oi(start_dt, today_tw)
 
-    # Determine trading dates needing TWSE fetches
+    # Determine trading dates needing TWSE fetches:
+    # Check BOTH newly fetched TAIFEX trading days AND any existing records still missing margin/foreign
+    # (e.g. MI_MARGN is published after ~21:00 Taipei time, later than 16:30 BFI82U/TAIFEX).
+    candidate_dates = sorted(set(taifex_map.keys()) | set(existing.keys()))
     dates_to_fetch: list[str] = []
-    for d in sorted(taifex_map.keys()):
+    for d in candidate_dates:
         rec = existing.get(d)
         needs_twse = (
             rec is None
@@ -275,10 +286,10 @@ def run_fetch(backfill_days: int = 375, force_backfill: bool = False) -> dict[st
         if needs_twse:
             dates_to_fetch.append(d)
 
-    # Always re-check the latest date in case intraday/post-close updated
-    latest_taifex_date = max(taifex_map.keys()) if taifex_map else None
-    if latest_taifex_date and latest_taifex_date not in dates_to_fetch:
-        dates_to_fetch.append(latest_taifex_date)
+    # Always re-check the latest known date in case post-close TWSE data was updated
+    latest_known_date = max(candidate_dates) if candidate_dates else None
+    if latest_known_date and latest_known_date not in dates_to_fetch:
+        dates_to_fetch.append(latest_known_date)
 
     logger.info("Fetching TWSE MI_MARGN & BFI82U for %d trading days...", len(dates_to_fetch))
     for idx, d in enumerate(sorted(set(dates_to_fetch))):
@@ -287,8 +298,8 @@ def run_fetch(backfill_days: int = 375, force_backfill: bool = False) -> dict[st
 
         margin_info = None
         foreign_net = None
-        need_margin = prev_rec.get("margin_balance_billion") is None or d == latest_taifex_date
-        need_foreign = prev_rec.get("foreign_net_billion") is None or d == latest_taifex_date
+        need_margin = prev_rec.get("margin_balance_billion") is None or d == latest_known_date
+        need_foreign = prev_rec.get("foreign_net_billion") is None or d == latest_known_date
 
         if need_margin:
             try:
