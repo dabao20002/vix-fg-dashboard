@@ -29,14 +29,43 @@ jobs:
         with:
           gradle-version: "8.7"
 
-      - name: Build Android APK
+      - name: Build Android Release APK
         working-directory: android-app
-        run: gradle assembleDebug --no-daemon
+        run: gradle assembleRelease --no-daemon
 
-      - name: Rename APK for release
+      - name: Sign & verify Release APK (V1+V2+V3)
         run: |
           mkdir -p out
-          cp android-app/app/build/outputs/apk/debug/app-debug.apk out/vix-fg-dashboard.apk
+          BUILD_TOOLS_DIR=$(ls -d "$ANDROID_HOME/build-tools/"* | sort -V | tail -n 1)
+          echo "Using build-tools: $BUILD_TOOLS_DIR"
+
+          keytool -genkeypair -v \
+            -keystore out/release.jks \
+            -alias vixfg \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -storepass vixfgpass2026 \
+            -keypass vixfgpass2026 \
+            -dname "CN=VixFgDashboard, OU=Mobile, O=dabao20002, L=Taipei, ST=Taiwan, C=TW"
+
+          "$BUILD_TOOLS_DIR/zipalign" -v -p 4 \
+            android-app/app/build/outputs/apk/release/app-release-unsigned.apk \
+            out/aligned.apk
+
+          "$BUILD_TOOLS_DIR/apksigner" sign \
+            --ks out/release.jks \
+            --ks-key-alias vixfg \
+            --ks-pass pass:vixfgpass2026 \
+            --key-pass pass:vixfgpass2026 \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --out out/vix-fg-dashboard.apk \
+            out/aligned.apk
+
+          "$BUILD_TOOLS_DIR/apksigner" verify --verbose out/vix-fg-dashboard.apk
+          "$BUILD_TOOLS_DIR/aapt2" dump badging out/vix-fg-dashboard.apk
           ls -lh out/vix-fg-dashboard.apk
 
       - name: Upload APK artifact
@@ -54,5 +83,5 @@ jobs:
           else
             gh release create apk-latest out/vix-fg-dashboard.apk \
               --title "市場情緒儀表板 Android APK (最新版)" \
-              --notes "直接下載安裝 vix-fg-dashboard.apk，即可於 Android 手機全螢幕執行 https://dabao20002.github.io/vix-fg-dashboard/（支援直立與橫向自動切換、美股情緒座標圖/趨勢圖與台股籌碼）。"
+              --notes "直接下載安裝 vix-fg-dashboard.apk（v1.0.1 正式簽章版），即可於 Android 手機全螢幕執行 https://dabao20002.github.io/vix-fg-dashboard/。"
           fi
