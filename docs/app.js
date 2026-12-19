@@ -1324,12 +1324,21 @@ function bindEvents() {
   });
 
   if (window.matchMedia) {
-    const landscapeQuery = window.matchMedia("(orientation: landscape) and (max-height: 560px)");
+    const landscapeQuery = window.matchMedia(
+      "(orientation: landscape) and (max-height: 560px), (orientation: landscape) and (pointer: coarse), (orientation: landscape) and (hover: none), (orientation: landscape) and (max-width: 1024px) and (max-height: 860px)"
+    );
     if (landscapeQuery.addEventListener) {
       landscapeQuery.addEventListener("change", handleViewportChange);
     } else if (landscapeQuery.addListener) {
       landscapeQuery.addListener(handleViewportChange);
     }
+  }
+
+  // 針對三星摺疊機展開/收合或任意容器寬高變化即時重繪圖表
+  if (typeof ResizeObserver !== "undefined") {
+    const ro = new ResizeObserver(() => handleViewportChange());
+    const shell = document.querySelector(".app-shell");
+    if (shell) ro.observe(shell);
   }
 }
 

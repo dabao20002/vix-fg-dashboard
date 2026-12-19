@@ -32,10 +32,10 @@ body {
   overflow-x: hidden;
 }
 
-/* 直立手機排版容器：手機端滿版、筆電端置中呈現精緻行動卡片外觀 */
+/* 直立手機／摺疊機排版容器：行動裝置滿版，桌機筆電寬螢幕置中呈現行動卡片外觀 */
 .app-shell {
   width: 100%;
-  max-width: 440px;
+  max-width: 100%;
   margin: 0 auto;
   padding: 12px 12px 24px;
   display: flex;
@@ -43,7 +43,7 @@ body {
   gap: 10px;
 }
 
-@media (min-width: 600px) and (min-height: 561px) {
+@media (min-width: 1025px) and (min-height: 561px) and (hover: hover) {
   body {
     background:
       radial-gradient(circle at 20% 15%, rgba(239, 68, 68, 0.08), transparent 40%),
@@ -53,7 +53,7 @@ body {
   }
 
   .app-shell {
-    max-width: 452px;
+    max-width: 460px;
     background: var(--bg);
     border: 1px solid rgba(148, 163, 184, 0.16);
     border-radius: 24px;
@@ -822,10 +822,13 @@ body {
 }
 
 /* ==========================================================================
-   橫向手機排版 (Mobile Landscape Mode)
-   當手機旋轉成橫向時，自動切換為滿版雙欄橫向佈局（含安全區邊距）
+   橫向手機／摺疊機排版 (Mobile & Foldable Landscape Mode)
+   支援一般手機橫向、三星 Z Fold 展開／摺疊橫向與平板觸控橫向
    ========================================================================== */
-@media (orientation: landscape) and (max-height: 560px) {
+@media (orientation: landscape) and (max-height: 560px),
+       (orientation: landscape) and (pointer: coarse),
+       (orientation: landscape) and (hover: none),
+       (orientation: landscape) and (max-width: 1024px) and (max-height: 860px) {
   body {
     background: var(--bg);
     padding: 0;
@@ -980,7 +983,7 @@ body {
   }
 
   #pageScatter .chart-canvas {
-    height: clamp(195px, calc(100dvh - 165px), 320px);
+    height: clamp(195px, calc(100dvh - 165px), 560px);
   }
 
   #pageScatter .chart-legend {
@@ -1016,7 +1019,7 @@ body {
   }
 
   #pageScatter .history-list {
-    max-height: clamp(95px, calc(100dvh - 255px), 210px);
+    max-height: clamp(95px, calc(100dvh - 255px), 440px);
     gap: 4px;
   }
 
@@ -1072,7 +1075,7 @@ body {
   }
 
   #pageTrend .trend-canvas {
-    height: clamp(205px, calc(100dvh - 150px), 330px);
+    height: clamp(205px, calc(100dvh - 150px), 560px);
   }
 
   #pageTrend .trend-range-pills .pill {
@@ -1148,7 +1151,7 @@ body {
   }
 
   #pageTw .trend-canvas {
-    height: clamp(205px, calc(100dvh - 150px), 330px);
+    height: clamp(205px, calc(100dvh - 150px), 560px);
   }
 
   #pageTw .tw-range-pills .pill {
@@ -1180,7 +1183,7 @@ body {
   }
 
   #pageTw .tw-history-list {
-    max-height: clamp(80px, calc(100dvh - 285px), 175px);
+    max-height: clamp(80px, calc(100dvh - 285px), 420px);
     gap: 3px;
   }
 
