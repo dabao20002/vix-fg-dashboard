@@ -4,3 +4,7 @@ __pycache__/
 venv/
 .DS_Store
 Thumbs.db
+android-app/.gradle/
+android-app/app/build/
+android-app/local.properties
+dist/
