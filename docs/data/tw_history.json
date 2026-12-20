@@ -1,9 +1,10 @@
 {
-  "updated_at": "2026-12-19T01:50:58Z",
+  "updated_at": "2026-12-20T09:33:08Z",
   "sources": {
     "margin_balance": "TWSE MI_MARGN",
     "foreign_net": "TWSE BFI82U",
-    "futures_oi": "TAIFEX TXF"
+    "futures_oi": "TAIFEX TXF",
+    "taiex": "yahoo_finance"
   },
   "count": 250,
   "records": [
@@ -15,7 +16,10 @@
       "futures_net_oi": -27463,
       "futures_long_oi": 22295,
       "futures_short_oi": 49758,
-      "futures_oi_change": 0
+      "futures_oi_change": 0,
+      "taiex": 28303.78,
+      "taiex_change": 0.0,
+      "taiex_change_pct": 0.0
     },
     {
       "date": "2025-12-09",
@@ -25,7 +29,10 @@
       "futures_net_oi": -31427,
       "futures_long_oi": 20194,
       "futures_short_oi": 51621,
-      "futures_oi_change": -3964
+      "futures_oi_change": -3964,
+      "taiex": 28182.6,
+      "taiex_change": -121.18,
+      "taiex_change_pct": -0.43
     },
     {
       "date": "2025-12-10",
@@ -35,7 +42,10 @@
       "futures_net_oi": -28629,
       "futures_long_oi": 21765,
       "futures_short_oi": 50394,
-      "futures_oi_change": 2798
+      "futures_oi_change": 2798,
+      "taiex": 28400.73,
+      "taiex_change": 218.13,
+      "taiex_change_pct": 0.77
     },
     {
       "date": "2025-12-11",
@@ -45,7 +55,10 @@
       "futures_net_oi": -31008,
       "futures_long_oi": 21050,
       "futures_short_oi": 52058,
-      "futures_oi_change": -2379
+      "futures_oi_change": -2379,
+      "taiex": 28024.75,
+      "taiex_change": -375.98,
+      "taiex_change_pct": -1.32
     },
     {
       "date": "2025-12-12",
@@ -55,7 +68,10 @@
       "futures_net_oi": -29032,
       "futures_long_oi": 22121,
       "futures_short_oi": 51153,
-      "futures_oi_change": 1976
+      "futures_oi_change": 1976,
+      "taiex": 28198.02,
+      "taiex_change": 173.27,
+      "taiex_change_pct": 0.62
     },
     {
       "date": "2025-12-15",
@@ -65,7 +81,10 @@
       "futures_net_oi": -33686,
       "futures_long_oi": 20312,
       "futures_short_oi": 53998,
-      "futures_oi_change": -4654
+      "futures_oi_change": -4654,
+      "taiex": 27866.94,
+      "taiex_change": -331.08,
+      "taiex_change_pct": -1.17
     },
     {
       "date": "2025-12-16",
@@ -75,7 +94,10 @@
       "futures_net_oi": -34213,
       "futures_long_oi": 17364,
       "futures_short_oi": 51577,
-      "futures_oi_change": -527
+      "futures_oi_change": -527,
+      "taiex": 27536.66,
+      "taiex_change": -330.28,
+      "taiex_change_pct": -1.19
     },
     {
       "date": "2025-12-17",
@@ -85,7 +107,10 @@
       "futures_net_oi": -29032,
       "futures_long_oi": 16177,
       "futures_short_oi": 45209,
-      "futures_oi_change": 5181
+      "futures_oi_change": 5181,
+      "taiex": 27525.17,
+      "taiex_change": -11.49,
+      "taiex_change_pct": -0.04
     },
     {
       "date": "2025-12-18",
@@ -95,7 +120,10 @@
       "futures_net_oi": -28731,
       "futures_long_oi": 16867,
       "futures_short_oi": 45598,
-      "futures_oi_change": 301
+      "futures_oi_change": 301,
+      "taiex": 27468.53,
+      "taiex_change": -56.64,
+      "taiex_change_pct": -0.21
     },
     {
       "date": "2025-12-19",
@@ -105,7 +133,10 @@
       "futures_net_oi": -24428,
       "futures_long_oi": 20240,
       "futures_short_oi": 44668,
-      "futures_oi_change": 4303
+      "futures_oi_change": 4303,
+      "taiex": 27696.35,
+      "taiex_change": 227.82,
+      "taiex_change_pct": 0.83
     },
     {
       "date": "2025-12-22",
@@ -115,7 +146,10 @@
       "futures_net_oi": -25852,
       "futures_long_oi": 20106,
       "futures_short_oi": 45958,
-      "futures_oi_change": -1424
+      "futures_oi_change": -1424,
+      "taiex": 28149.64,
+      "taiex_change": 453.29,
+      "taiex_change_pct": 1.64
     },
     {
       "date": "2025-12-23",
@@ -125,7 +159,10 @@
       "futures_net_oi": -25441,
       "futures_long_oi": 20004,
       "futures_short_oi": 45445,
-      "futures_oi_change": 411
+      "futures_oi_change": 411,
+      "taiex": 28310.47,
+      "taiex_change": 160.83,
+      "taiex_change_pct": 0.57
     },
     {
       "date": "2025-12-24",
@@ -135,7 +172,10 @@
       "futures_net_oi": -24484,
       "futures_long_oi": 21338,
       "futures_short_oi": 45822,
-      "futures_oi_change": 957
+      "futures_oi_change": 957,
+      "taiex": 28371.98,
+      "taiex_change": 61.51,
+      "taiex_change_pct": 0.22
     },
     {
       "date": "2025-12-26",
@@ -145,7 +185,10 @@
       "futures_net_oi": -23476,
       "futures_long_oi": 22479,
       "futures_short_oi": 45955,
-      "futures_oi_change": 1008
+      "futures_oi_change": 1008,
+      "taiex": 28556.02,
+      "taiex_change": 184.04,
+      "taiex_change_pct": 0.65
     },
     {
       "date": "2025-12-29",
@@ -155,7 +198,10 @@
       "futures_net_oi": -22173,
       "futures_long_oi": 24408,
       "futures_short_oi": 46581,
-      "futures_oi_change": 1303
+      "futures_oi_change": 1303,
+      "taiex": 28810.89,
+      "taiex_change": 254.87,
+      "taiex_change_pct": 0.89
     },
     {
       "date": "2025-12-30",
@@ -165,7 +211,10 @@
       "futures_net_oi": -26259,
       "futures_long_oi": 21047,
       "futures_short_oi": 47306,
-      "futures_oi_change": -4086
+      "futures_oi_change": -4086,
+      "taiex": 28707.13,
+      "taiex_change": -103.76,
+      "taiex_change_pct": -0.36
     },
     {
       "date": "2025-12-31",
@@ -175,7 +224,10 @@
       "futures_net_oi": -25059,
       "futures_long_oi": 20994,
       "futures_short_oi": 46053,
-      "futures_oi_change": 1200
+      "futures_oi_change": 1200,
+      "taiex": 28963.6,
+      "taiex_change": 256.47,
+      "taiex_change_pct": 0.89
     },
     {
       "date": "2026-01-02",
@@ -185,7 +237,10 @@
       "futures_net_oi": -23154,
       "futures_long_oi": 23061,
       "futures_short_oi": 46215,
-      "futures_oi_change": 1905
+      "futures_oi_change": 1905,
+      "taiex": 29349.81,
+      "taiex_change": 386.21,
+      "taiex_change_pct": 1.33
     },
     {
       "date": "2026-01-05",
@@ -195,7 +250,10 @@
       "futures_net_oi": -25101,
       "futures_long_oi": 23747,
       "futures_short_oi": 48848,
-      "futures_oi_change": -1947
+      "futures_oi_change": -1947,
+      "taiex": 30105.04,
+      "taiex_change": 755.23,
+      "taiex_change_pct": 2.57
     },
     {
       "date": "2026-01-06",
@@ -205,7 +263,10 @@
       "futures_net_oi": -29520,
       "futures_long_oi": 21970,
       "futures_short_oi": 51490,
-      "futures_oi_change": -4419
+      "futures_oi_change": -4419,
+      "taiex": 30576.3,
+      "taiex_change": 471.26,
+      "taiex_change_pct": 1.57
     },
     {
       "date": "2026-01-07",
@@ -215,7 +276,10 @@
       "futures_net_oi": -29422,
       "futures_long_oi": 22073,
       "futures_short_oi": 51495,
-      "futures_oi_change": 98
+      "futures_oi_change": 98,
+      "taiex": 30435.47,
+      "taiex_change": -140.83,
+      "taiex_change_pct": -0.46
     },
     {
       "date": "2026-01-08",
@@ -225,7 +289,10 @@
       "futures_net_oi": -26047,
       "futures_long_oi": 22422,
       "futures_short_oi": 48469,
-      "futures_oi_change": 3375
+      "futures_oi_change": 3375,
+      "taiex": 30360.55,
+      "taiex_change": -74.92,
+      "taiex_change_pct": -0.25
     },
     {
       "date": "2026-01-09",
@@ -235,7 +302,10 @@
       "futures_net_oi": -26583,
       "futures_long_oi": 22795,
       "futures_short_oi": 49378,
-      "futures_oi_change": -536
+      "futures_oi_change": -536,
+      "taiex": 30288.96,
+      "taiex_change": -71.59,
+      "taiex_change_pct": -0.24
     },
     {
       "date": "2026-01-12",
@@ -245,7 +315,10 @@
       "futures_net_oi": -26892,
       "futures_long_oi": 23261,
       "futures_short_oi": 50153,
-      "futures_oi_change": -309
+      "futures_oi_change": -309,
+      "taiex": 30567.29,
+      "taiex_change": 278.33,
+      "taiex_change_pct": 0.92
     },
     {
       "date": "2026-01-13",
@@ -255,7 +328,10 @@
       "futures_net_oi": -30117,
       "futures_long_oi": 23109,
       "futures_short_oi": 53226,
-      "futures_oi_change": -3225
+      "futures_oi_change": -3225,
+      "taiex": 30707.22,
+      "taiex_change": 139.93,
+      "taiex_change_pct": 0.46
     },
     {
       "date": "2026-01-14",
@@ -265,7 +341,10 @@
       "futures_net_oi": -33957,
       "futures_long_oi": 23313,
       "futures_short_oi": 57270,
-      "futures_oi_change": -3840
+      "futures_oi_change": -3840,
+      "taiex": 30941.78,
+      "taiex_change": 234.56,
+      "taiex_change_pct": 0.76
     },
     {
       "date": "2026-01-15",
@@ -275,7 +354,10 @@
       "futures_net_oi": -35130,
       "futures_long_oi": 23635,
       "futures_short_oi": 58765,
-      "futures_oi_change": -1173
+      "futures_oi_change": -1173,
+      "taiex": 30810.58,
+      "taiex_change": -131.2,
+      "taiex_change_pct": -0.42
     },
     {
       "date": "2026-01-16",
@@ -285,7 +367,10 @@
       "futures_net_oi": -33249,
       "futures_long_oi": 26095,
       "futures_short_oi": 59344,
-      "futures_oi_change": 1881
+      "futures_oi_change": 1881,
+      "taiex": 31408.7,
+      "taiex_change": 598.12,
+      "taiex_change_pct": 1.94
     },
     {
       "date": "2026-01-19",
@@ -295,7 +380,10 @@
       "futures_net_oi": -33726,
       "futures_long_oi": 22781,
       "futures_short_oi": 56507,
-      "futures_oi_change": -477
+      "futures_oi_change": -477,
+      "taiex": 31639.29,
+      "taiex_change": 230.59,
+      "taiex_change_pct": 0.73
     },
     {
       "date": "2026-01-20",
@@ -305,7 +393,10 @@
       "futures_net_oi": -32675,
       "futures_long_oi": 21969,
       "futures_short_oi": 54644,
-      "futures_oi_change": 1051
+      "futures_oi_change": 1051,
+      "taiex": 31759.99,
+      "taiex_change": 120.7,
+      "taiex_change_pct": 0.38
     },
     {
       "date": "2026-01-21",
@@ -315,7 +406,10 @@
       "futures_net_oi": -24473,
       "futures_long_oi": 20490,
       "futures_short_oi": 44963,
-      "futures_oi_change": 8202
+      "futures_oi_change": 8202,
+      "taiex": 31246.37,
+      "taiex_change": -513.62,
+      "taiex_change_pct": -1.62
     },
     {
       "date": "2026-01-22",
@@ -325,7 +419,10 @@
       "futures_net_oi": -24293,
       "futures_long_oi": 20380,
       "futures_short_oi": 44673,
-      "futures_oi_change": 180
+      "futures_oi_change": 180,
+      "taiex": 31746.08,
+      "taiex_change": 499.71,
+      "taiex_change_pct": 1.6
     },
     {
       "date": "2026-01-23",
@@ -335,7 +432,10 @@
       "futures_net_oi": -22666,
       "futures_long_oi": 21267,
       "futures_short_oi": 43933,
-      "futures_oi_change": 1627
+      "futures_oi_change": 1627,
+      "taiex": 31961.51,
+      "taiex_change": 215.43,
+      "taiex_change_pct": 0.68
     },
     {
       "date": "2026-01-26",
@@ -345,7 +445,10 @@
       "futures_net_oi": -26527,
       "futures_long_oi": 17833,
       "futures_short_oi": 44360,
-      "futures_oi_change": -3861
+      "futures_oi_change": -3861,
+      "taiex": 32064.52,
+      "taiex_change": 103.01,
+      "taiex_change_pct": 0.32
     },
     {
       "date": "2026-01-27",
@@ -355,7 +458,10 @@
       "futures_net_oi": -25318,
       "futures_long_oi": 19233,
       "futures_short_oi": 44551,
-      "futures_oi_change": 1209
+      "futures_oi_change": 1209,
+      "taiex": 32317.92,
+      "taiex_change": 253.4,
+      "taiex_change_pct": 0.79
     },
     {
       "date": "2026-01-28",
@@ -365,7 +471,10 @@
       "futures_net_oi": -27932,
       "futures_long_oi": 18558,
       "futures_short_oi": 46490,
-      "futures_oi_change": -2614
+      "futures_oi_change": -2614,
+      "taiex": 32803.82,
+      "taiex_change": 485.9,
+      "taiex_change_pct": 1.5
     },
     {
       "date": "2026-01-29",
@@ -375,7 +484,10 @@
       "futures_net_oi": -32702,
       "futures_long_oi": 17591,
       "futures_short_oi": 50293,
-      "futures_oi_change": -4770
+      "futures_oi_change": -4770,
+      "taiex": 32536.27,
+      "taiex_change": -267.55,
+      "taiex_change_pct": -0.82
     },
     {
       "date": "2026-01-30",
@@ -385,7 +497,10 @@
       "futures_net_oi": -32670,
       "futures_long_oi": 17509,
       "futures_short_oi": 50179,
-      "futures_oi_change": 32
+      "futures_oi_change": 32,
+      "taiex": 32063.75,
+      "taiex_change": -472.52,
+      "taiex_change_pct": -1.45
     },
     {
       "date": "2026-02-02",
@@ -395,7 +510,10 @@
       "futures_net_oi": -27673,
       "futures_long_oi": 21490,
       "futures_short_oi": 49163,
-      "futures_oi_change": 4997
+      "futures_oi_change": 4997,
+      "taiex": 31624.03,
+      "taiex_change": -439.72,
+      "taiex_change_pct": -1.37
     },
     {
       "date": "2026-02-03",
@@ -405,7 +523,10 @@
       "futures_net_oi": -26496,
       "futures_long_oi": 22831,
       "futures_short_oi": 49327,
-      "futures_oi_change": 1177
+      "futures_oi_change": 1177,
+      "taiex": 32195.36,
+      "taiex_change": 571.33,
+      "taiex_change_pct": 1.81
     },
     {
       "date": "2026-02-04",
@@ -415,7 +536,10 @@
       "futures_net_oi": -25699,
       "futures_long_oi": 22837,
       "futures_short_oi": 48536,
-      "futures_oi_change": 797
+      "futures_oi_change": 797,
+      "taiex": 32289.81,
+      "taiex_change": 94.45,
+      "taiex_change_pct": 0.29
     },
     {
       "date": "2026-02-05",
@@ -425,7 +549,10 @@
       "futures_net_oi": -26743,
       "futures_long_oi": 23294,
       "futures_short_oi": 50037,
-      "futures_oi_change": -1044
+      "futures_oi_change": -1044,
+      "taiex": 31801.27,
+      "taiex_change": -488.54,
+      "taiex_change_pct": -1.51
     },
     {
       "date": "2026-02-06",
@@ -435,7 +562,10 @@
       "futures_net_oi": -25102,
       "futures_long_oi": 22080,
       "futures_short_oi": 47182,
-      "futures_oi_change": 1641
+      "futures_oi_change": 1641,
+      "taiex": 31782.92,
+      "taiex_change": -18.35,
+      "taiex_change_pct": -0.06
     },
     {
       "date": "2026-02-09",
@@ -445,7 +575,10 @@
       "futures_net_oi": -23585,
       "futures_long_oi": 24970,
       "futures_short_oi": 48555,
-      "futures_oi_change": 1517
+      "futures_oi_change": 1517,
+      "taiex": 32404.62,
+      "taiex_change": 621.7,
+      "taiex_change_pct": 1.96
     },
     {
       "date": "2026-02-10",
@@ -455,7 +588,10 @@
       "futures_net_oi": -24884,
       "futures_long_oi": 29343,
       "futures_short_oi": 54227,
-      "futures_oi_change": -1299
+      "futures_oi_change": -1299,
+      "taiex": 33072.97,
+      "taiex_change": 668.35,
+      "taiex_change_pct": 2.06
     },
     {
       "date": "2026-02-11",
@@ -465,7 +601,10 @@
       "futures_net_oi": -27665,
       "futures_long_oi": 29426,
       "futures_short_oi": 57091,
-      "futures_oi_change": -2781
+      "futures_oi_change": -2781,
+      "taiex": 33605.71,
+      "taiex_change": 532.74,
+      "taiex_change_pct": 1.61
     },
     {
       "date": "2026-02-23",
@@ -475,7 +614,10 @@
       "futures_net_oi": -30852,
       "futures_long_oi": 20336,
       "futures_short_oi": 51188,
-      "futures_oi_change": -3187
+      "futures_oi_change": -3187,
+      "taiex": 33773.26,
+      "taiex_change": 167.55,
+      "taiex_change_pct": 0.5
     },
     {
       "date": "2026-02-24",
@@ -485,7 +627,10 @@
       "futures_net_oi": -29372,
       "futures_long_oi": 23438,
       "futures_short_oi": 52810,
-      "futures_oi_change": 1480
+      "futures_oi_change": 1480,
+      "taiex": 34700.82,
+      "taiex_change": 927.56,
+      "taiex_change_pct": 2.75
     },
     {
       "date": "2026-02-25",
@@ -495,7 +640,10 @@
       "futures_net_oi": -35753,
       "futures_long_oi": 22000,
       "futures_short_oi": 57753,
-      "futures_oi_change": -6381
+      "futures_oi_change": -6381,
+      "taiex": 35413.07,
+      "taiex_change": 712.25,
+      "taiex_change_pct": 2.05
     },
     {
       "date": "2026-02-26",
@@ -505,7 +653,10 @@
       "futures_net_oi": -36168,
       "futures_long_oi": 21917,
       "futures_short_oi": 58085,
-      "futures_oi_change": -415
+      "futures_oi_change": -415,
+      "taiex": 35414.49,
+      "taiex_change": 1.42,
+      "taiex_change_pct": 0.0
     },
     {
       "date": "2026-03-02",
@@ -515,7 +666,10 @@
       "futures_net_oi": -41274,
       "futures_long_oi": 18093,
       "futures_short_oi": 59367,
-      "futures_oi_change": -5106
+      "futures_oi_change": -5106,
+      "taiex": 35095.09,
+      "taiex_change": -319.4,
+      "taiex_change_pct": -0.9
     },
     {
       "date": "2026-03-03",
@@ -525,7 +679,10 @@
       "futures_net_oi": -40421,
       "futures_long_oi": 19351,
       "futures_short_oi": 59772,
-      "futures_oi_change": 853
+      "futures_oi_change": 853,
+      "taiex": 34323.65,
+      "taiex_change": -771.44,
+      "taiex_change_pct": -2.2
     },
     {
       "date": "2026-03-04",
@@ -535,7 +692,10 @@
       "futures_net_oi": -41633,
       "futures_long_oi": 19134,
       "futures_short_oi": 60767,
-      "futures_oi_change": -1212
+      "futures_oi_change": -1212,
+      "taiex": 32828.88,
+      "taiex_change": -1494.77,
+      "taiex_change_pct": -4.35
     },
     {
       "date": "2026-03-05",
@@ -545,7 +705,10 @@
       "futures_net_oi": -41134,
       "futures_long_oi": 15797,
       "futures_short_oi": 56931,
-      "futures_oi_change": 499
+      "futures_oi_change": 499,
+      "taiex": 33672.94,
+      "taiex_change": 844.06,
+      "taiex_change_pct": 2.57
     },
     {
       "date": "2026-03-06",
@@ -555,7 +718,10 @@
       "futures_net_oi": -38930,
       "futures_long_oi": 16819,
       "futures_short_oi": 55749,
-      "futures_oi_change": 2204
+      "futures_oi_change": 2204,
+      "taiex": 33599.54,
+      "taiex_change": -73.4,
+      "taiex_change_pct": -0.22
     },
     {
       "date": "2026-03-09",
@@ -565,7 +731,10 @@
       "futures_net_oi": -40462,
       "futures_long_oi": 13164,
       "futures_short_oi": 53626,
-      "futures_oi_change": -1532
+      "futures_oi_change": -1532,
+      "taiex": 32110.42,
+      "taiex_change": -1489.12,
+      "taiex_change_pct": -4.43
     },
     {
       "date": "2026-03-10",
@@ -575,7 +744,10 @@
       "futures_net_oi": -36856,
       "futures_long_oi": 14595,
       "futures_short_oi": 51451,
-      "futures_oi_change": 3606
+      "futures_oi_change": 3606,
+      "taiex": 32771.87,
+      "taiex_change": 661.45,
+      "taiex_change_pct": 2.06
     },
     {
       "date": "2026-03-11",
@@ -585,7 +757,10 @@
       "futures_net_oi": -40958,
       "futures_long_oi": 14944,
       "futures_short_oi": 55902,
-      "futures_oi_change": -4102
+      "futures_oi_change": -4102,
+      "taiex": 34114.19,
+      "taiex_change": 1342.32,
+      "taiex_change_pct": 4.1
     },
     {
       "date": "2026-03-12",
@@ -595,7 +770,10 @@
       "futures_net_oi": -43064,
       "futures_long_oi": 12194,
       "futures_short_oi": 55258,
-      "futures_oi_change": -2106
+      "futures_oi_change": -2106,
+      "taiex": 33581.86,
+      "taiex_change": -532.33,
+      "taiex_change_pct": -1.56
     },
     {
       "date": "2026-03-13",
@@ -605,7 +783,10 @@
       "futures_net_oi": -40347,
       "futures_long_oi": 12916,
       "futures_short_oi": 53263,
-      "futures_oi_change": 2717
+      "futures_oi_change": 2717,
+      "taiex": 33400.32,
+      "taiex_change": -181.54,
+      "taiex_change_pct": -0.54
     },
     {
       "date": "2026-03-16",
@@ -615,7 +796,10 @@
       "futures_net_oi": -38512,
       "futures_long_oi": 13733,
       "futures_short_oi": 52245,
-      "futures_oi_change": 1835
+      "futures_oi_change": 1835,
+      "taiex": 33342.51,
+      "taiex_change": -57.81,
+      "taiex_change_pct": -0.17
     },
     {
       "date": "2026-03-17",
@@ -625,7 +809,10 @@
       "futures_net_oi": -36158,
       "futures_long_oi": 16754,
       "futures_short_oi": 52912,
-      "futures_oi_change": 2354
+      "futures_oi_change": 2354,
+      "taiex": 33836.57,
+      "taiex_change": 494.06,
+      "taiex_change_pct": 1.48
     },
     {
       "date": "2026-03-18",
@@ -635,7 +822,10 @@
       "futures_net_oi": -34549,
       "futures_long_oi": 13055,
       "futures_short_oi": 47604,
-      "futures_oi_change": 1609
+      "futures_oi_change": 1609,
+      "taiex": 34348.58,
+      "taiex_change": 512.01,
+      "taiex_change_pct": 1.51
     },
     {
       "date": "2026-03-19",
@@ -645,7 +835,10 @@
       "futures_net_oi": -40825,
       "futures_long_oi": 9789,
       "futures_short_oi": 50614,
-      "futures_oi_change": -6276
+      "futures_oi_change": -6276,
+      "taiex": 33689.68,
+      "taiex_change": -658.9,
+      "taiex_change_pct": -1.92
     },
     {
       "date": "2026-03-20",
@@ -655,7 +848,10 @@
       "futures_net_oi": -36366,
       "futures_long_oi": 10562,
       "futures_short_oi": 46928,
-      "futures_oi_change": 4459
+      "futures_oi_change": 4459,
+      "taiex": 33543.88,
+      "taiex_change": -145.8,
+      "taiex_change_pct": -0.43
     },
     {
       "date": "2026-03-23",
@@ -665,7 +861,10 @@
       "futures_net_oi": -37717,
       "futures_long_oi": 8931,
       "futures_short_oi": 46648,
-      "futures_oi_change": -1351
+      "futures_oi_change": -1351,
+      "taiex": 32722.5,
+      "taiex_change": -821.38,
+      "taiex_change_pct": -2.45
     },
     {
       "date": "2026-03-24",
@@ -675,7 +874,10 @@
       "futures_net_oi": -34108,
       "futures_long_oi": 10873,
       "futures_short_oi": 44981,
-      "futures_oi_change": 3609
+      "futures_oi_change": 3609,
+      "taiex": 32612.24,
+      "taiex_change": -110.26,
+      "taiex_change_pct": -0.34
     },
     {
       "date": "2026-03-25",
@@ -685,7 +887,10 @@
       "futures_net_oi": -35947,
       "futures_long_oi": 9961,
       "futures_short_oi": 45908,
-      "futures_oi_change": -1839
+      "futures_oi_change": -1839,
+      "taiex": 33439.11,
+      "taiex_change": 826.87,
+      "taiex_change_pct": 2.54
     },
     {
       "date": "2026-03-26",
@@ -695,7 +900,10 @@
       "futures_net_oi": -37065,
       "futures_long_oi": 10102,
       "futures_short_oi": 47167,
-      "futures_oi_change": -1118
+      "futures_oi_change": -1118,
+      "taiex": 33337.62,
+      "taiex_change": -101.49,
+      "taiex_change_pct": -0.3
     },
     {
       "date": "2026-03-27",
@@ -705,7 +913,10 @@
       "futures_net_oi": -39919,
       "futures_long_oi": 8029,
       "futures_short_oi": 47948,
-      "futures_oi_change": -2854
+      "futures_oi_change": -2854,
+      "taiex": 33112.59,
+      "taiex_change": -225.03,
+      "taiex_change_pct": -0.68
     },
     {
       "date": "2026-03-30",
@@ -715,7 +926,10 @@
       "futures_net_oi": -37282,
       "futures_long_oi": 8986,
       "futures_short_oi": 46268,
-      "futures_oi_change": 2637
+      "futures_oi_change": 2637,
+      "taiex": 32518.16,
+      "taiex_change": -594.43,
+      "taiex_change_pct": -1.8
     },
     {
       "date": "2026-03-31",
@@ -725,7 +939,10 @@
       "futures_net_oi": -37214,
       "futures_long_oi": 10045,
       "futures_short_oi": 47259,
-      "futures_oi_change": 68
+      "futures_oi_change": 68,
+      "taiex": 31722.99,
+      "taiex_change": -795.17,
+      "taiex_change_pct": -2.45
     },
     {
       "date": "2026-04-01",
@@ -735,7 +952,10 @@
       "futures_net_oi": -31373,
       "futures_long_oi": 14923,
       "futures_short_oi": 46296,
-      "futures_oi_change": 5841
+      "futures_oi_change": 5841,
+      "taiex": 33174.82,
+      "taiex_change": 1451.83,
+      "taiex_change_pct": 4.58
     },
     {
       "date": "2026-04-02",
@@ -745,7 +965,10 @@
       "futures_net_oi": -34855,
       "futures_long_oi": 11742,
       "futures_short_oi": 46597,
-      "futures_oi_change": -3482
+      "futures_oi_change": -3482,
+      "taiex": 32572.43,
+      "taiex_change": -602.39,
+      "taiex_change_pct": -1.82
     },
     {
       "date": "2026-04-07",
@@ -755,7 +978,10 @@
       "futures_net_oi": -31350,
       "futures_long_oi": 14038,
       "futures_short_oi": 45388,
-      "futures_oi_change": 3505
+      "futures_oi_change": 3505,
+      "taiex": 33229.82,
+      "taiex_change": 657.39,
+      "taiex_change_pct": 2.02
     },
     {
       "date": "2026-04-08",
@@ -765,7 +991,10 @@
       "futures_net_oi": -32478,
       "futures_long_oi": 14559,
       "futures_short_oi": 47037,
-      "futures_oi_change": -1128
+      "futures_oi_change": -1128,
+      "taiex": 34761.38,
+      "taiex_change": 1531.56,
+      "taiex_change_pct": 4.61
     },
     {
       "date": "2026-04-09",
@@ -775,7 +1004,10 @@
       "futures_net_oi": -33399,
       "futures_long_oi": 13893,
       "futures_short_oi": 47292,
-      "futures_oi_change": -921
+      "futures_oi_change": -921,
+      "taiex": 34861.16,
+      "taiex_change": 99.78,
+      "taiex_change_pct": 0.29
     },
     {
       "date": "2026-04-10",
@@ -785,7 +1017,10 @@
       "futures_net_oi": -34403,
       "futures_long_oi": 13115,
       "futures_short_oi": 47518,
-      "futures_oi_change": -1004
+      "futures_oi_change": -1004,
+      "taiex": 35417.83,
+      "taiex_change": 556.67,
+      "taiex_change_pct": 1.6
     },
     {
       "date": "2026-04-13",
@@ -795,7 +1030,10 @@
       "futures_net_oi": -35996,
       "futures_long_oi": 15086,
       "futures_short_oi": 51082,
-      "futures_oi_change": -1593
+      "futures_oi_change": -1593,
+      "taiex": 35457.29,
+      "taiex_change": 39.46,
+      "taiex_change_pct": 0.11
     },
     {
       "date": "2026-04-14",
@@ -805,7 +1043,10 @@
       "futures_net_oi": -36664,
       "futures_long_oi": 16327,
       "futures_short_oi": 52991,
-      "futures_oi_change": -668
+      "futures_oi_change": -668,
+      "taiex": 36296.12,
+      "taiex_change": 838.83,
+      "taiex_change_pct": 2.37
     },
     {
       "date": "2026-04-15",
@@ -815,7 +1056,10 @@
       "futures_net_oi": -36783,
       "futures_long_oi": 16346,
       "futures_short_oi": 53129,
-      "futures_oi_change": -119
+      "futures_oi_change": -119,
+      "taiex": 36722.14,
+      "taiex_change": 426.02,
+      "taiex_change_pct": 1.17
     },
     {
       "date": "2026-04-16",
@@ -825,7 +1069,10 @@
       "futures_net_oi": -39683,
       "futures_long_oi": 16924,
       "futures_short_oi": 56607,
-      "futures_oi_change": -2900
+      "futures_oi_change": -2900,
+      "taiex": 37132.02,
+      "taiex_change": 409.88,
+      "taiex_change_pct": 1.12
     },
     {
       "date": "2026-04-17",
@@ -835,7 +1082,10 @@
       "futures_net_oi": -41151,
       "futures_long_oi": 18245,
       "futures_short_oi": 59396,
-      "futures_oi_change": -1468
+      "futures_oi_change": -1468,
+      "taiex": 36804.34,
+      "taiex_change": -327.68,
+      "taiex_change_pct": -0.88
     },
     {
       "date": "2026-04-20",
@@ -845,7 +1095,10 @@
       "futures_net_oi": -42618,
       "futures_long_oi": 18280,
       "futures_short_oi": 60898,
-      "futures_oi_change": -1467
+      "futures_oi_change": -1467,
+      "taiex": 36958.8,
+      "taiex_change": 154.46,
+      "taiex_change_pct": 0.42
     },
     {
       "date": "2026-04-21",
@@ -855,7 +1108,10 @@
       "futures_net_oi": -41295,
       "futures_long_oi": 20082,
       "futures_short_oi": 61377,
-      "futures_oi_change": 1323
+      "futures_oi_change": 1323,
+      "taiex": 37605.11,
+      "taiex_change": 646.31,
+      "taiex_change_pct": 1.75
     },
     {
       "date": "2026-04-22",
@@ -865,7 +1121,10 @@
       "futures_net_oi": -42555,
       "futures_long_oi": 19557,
       "futures_short_oi": 62112,
-      "futures_oi_change": -1260
+      "futures_oi_change": -1260,
+      "taiex": 37878.47,
+      "taiex_change": 273.36,
+      "taiex_change_pct": 0.73
     },
     {
       "date": "2026-04-23",
@@ -875,7 +1134,10 @@
       "futures_net_oi": -44027,
       "futures_long_oi": 18185,
       "futures_short_oi": 62212,
-      "futures_oi_change": -1472
+      "futures_oi_change": -1472,
+      "taiex": 37714.15,
+      "taiex_change": -164.32,
+      "taiex_change_pct": -0.43
     },
     {
       "date": "2026-04-24",
@@ -885,7 +1147,10 @@
       "futures_net_oi": -40633,
       "futures_long_oi": 20056,
       "futures_short_oi": 60689,
-      "futures_oi_change": 3394
+      "futures_oi_change": 3394,
+      "taiex": 38932.4,
+      "taiex_change": 1218.25,
+      "taiex_change_pct": 3.23
     },
     {
       "date": "2026-04-27",
@@ -895,7 +1160,10 @@
       "futures_net_oi": -44223,
       "futures_long_oi": 18523,
       "futures_short_oi": 62746,
-      "futures_oi_change": -3590
+      "futures_oi_change": -3590,
+      "taiex": 39616.63,
+      "taiex_change": 684.23,
+      "taiex_change_pct": 1.76
     },
     {
       "date": "2026-04-28",
@@ -905,7 +1173,10 @@
       "futures_net_oi": -45869,
       "futures_long_oi": 17922,
       "futures_short_oi": 63791,
-      "futures_oi_change": -1646
+      "futures_oi_change": -1646,
+      "taiex": 39521.73,
+      "taiex_change": -94.9,
+      "taiex_change_pct": -0.24
     },
     {
       "date": "2026-04-29",
@@ -915,7 +1186,10 @@
       "futures_net_oi": -47074,
       "futures_long_oi": 18063,
       "futures_short_oi": 65137,
-      "futures_oi_change": -1205
+      "futures_oi_change": -1205,
+      "taiex": 39303.5,
+      "taiex_change": -218.23,
+      "taiex_change_pct": -0.55
     },
     {
       "date": "2026-04-30",
@@ -925,7 +1199,10 @@
       "futures_net_oi": -44044,
       "futures_long_oi": 19569,
       "futures_short_oi": 63613,
-      "futures_oi_change": 3030
+      "futures_oi_change": 3030,
+      "taiex": 38926.63,
+      "taiex_change": -376.87,
+      "taiex_change_pct": -0.96
     },
     {
       "date": "2026-05-04",
@@ -935,7 +1212,10 @@
       "futures_net_oi": -43504,
       "futures_long_oi": 21596,
       "futures_short_oi": 65100,
-      "futures_oi_change": 540
+      "futures_oi_change": 540,
+      "taiex": 40705.14,
+      "taiex_change": 1778.51,
+      "taiex_change_pct": 4.57
     },
     {
       "date": "2026-05-05",
@@ -945,7 +1225,10 @@
       "futures_net_oi": -48687,
       "futures_long_oi": 20156,
       "futures_short_oi": 68843,
-      "futures_oi_change": -5183
+      "futures_oi_change": -5183,
+      "taiex": 40769.29,
+      "taiex_change": 64.15,
+      "taiex_change_pct": 0.16
     },
     {
       "date": "2026-05-06",
@@ -955,7 +1238,10 @@
       "futures_net_oi": -50967,
       "futures_long_oi": 19078,
       "futures_short_oi": 70045,
-      "futures_oi_change": -2280
+      "futures_oi_change": -2280,
+      "taiex": 41138.85,
+      "taiex_change": 369.56,
+      "taiex_change_pct": 0.91
     },
     {
       "date": "2026-05-07",
@@ -965,7 +1251,10 @@
       "futures_net_oi": -51132,
       "futures_long_oi": 20333,
       "futures_short_oi": 71465,
-      "futures_oi_change": -165
+      "futures_oi_change": -165,
+      "taiex": 41933.78,
+      "taiex_change": 794.93,
+      "taiex_change_pct": 1.93
     },
     {
       "date": "2026-05-08",
@@ -975,7 +1264,10 @@
       "futures_net_oi": -54530,
       "futures_long_oi": 20593,
       "futures_short_oi": 75123,
-      "futures_oi_change": -3398
+      "futures_oi_change": -3398,
+      "taiex": 41603.94,
+      "taiex_change": -329.84,
+      "taiex_change_pct": -0.79
     },
     {
       "date": "2026-05-11",
@@ -985,7 +1277,10 @@
       "futures_net_oi": -54225,
       "futures_long_oi": 21382,
       "futures_short_oi": 75607,
-      "futures_oi_change": 305
+      "futures_oi_change": 305,
+      "taiex": 41790.06,
+      "taiex_change": 186.12,
+      "taiex_change_pct": 0.45
     },
     {
       "date": "2026-05-12",
@@ -995,7 +1290,10 @@
       "futures_net_oi": -53072,
       "futures_long_oi": 22285,
       "futures_short_oi": 75357,
-      "futures_oi_change": 1153
+      "futures_oi_change": 1153,
+      "taiex": 41898.32,
+      "taiex_change": 108.26,
+      "taiex_change_pct": 0.26
     },
     {
       "date": "2026-05-13",
@@ -1005,7 +1303,10 @@
       "futures_net_oi": -52760,
       "futures_long_oi": 22098,
       "futures_short_oi": 74858,
-      "futures_oi_change": 312
+      "futures_oi_change": 312,
+      "taiex": 41374.5,
+      "taiex_change": -523.82,
+      "taiex_change_pct": -1.25
     },
     {
       "date": "2026-05-14",
@@ -1015,7 +1316,10 @@
       "futures_net_oi": -51068,
       "futures_long_oi": 22401,
       "futures_short_oi": 73469,
-      "futures_oi_change": 1692
+      "futures_oi_change": 1692,
+      "taiex": 41751.75,
+      "taiex_change": 377.25,
+      "taiex_change_pct": 0.91
     },
     {
       "date": "2026-05-15",
@@ -1025,7 +1329,10 @@
       "futures_net_oi": -50963,
       "futures_long_oi": 20970,
       "futures_short_oi": 71933,
-      "futures_oi_change": 105
+      "futures_oi_change": 105,
+      "taiex": 41172.36,
+      "taiex_change": -579.39,
+      "taiex_change_pct": -1.39
     },
     {
       "date": "2026-05-18",
@@ -1035,7 +1342,10 @@
       "futures_net_oi": -44996,
       "futures_long_oi": 21791,
       "futures_short_oi": 66787,
-      "futures_oi_change": 5967
+      "futures_oi_change": 5967,
+      "taiex": 40891.82,
+      "taiex_change": -280.54,
+      "taiex_change_pct": -0.68
     },
     {
       "date": "2026-05-19",
@@ -1045,7 +1355,10 @@
       "futures_net_oi": -45376,
       "futures_long_oi": 21448,
       "futures_short_oi": 66824,
-      "futures_oi_change": -380
+      "futures_oi_change": -380,
+      "taiex": 40175.56,
+      "taiex_change": -716.26,
+      "taiex_change_pct": -1.75
     },
     {
       "date": "2026-05-20",
@@ -1055,7 +1368,10 @@
       "futures_net_oi": -42744,
       "futures_long_oi": 18699,
       "futures_short_oi": 61443,
-      "futures_oi_change": 2632
+      "futures_oi_change": 2632,
+      "taiex": 40020.82,
+      "taiex_change": -154.74,
+      "taiex_change_pct": -0.39
     },
     {
       "date": "2026-05-21",
@@ -1065,7 +1381,10 @@
       "futures_net_oi": -44454,
       "futures_long_oi": 17834,
       "futures_short_oi": 62288,
-      "futures_oi_change": -1710
+      "futures_oi_change": -1710,
+      "taiex": 41368.21,
+      "taiex_change": 1347.39,
+      "taiex_change_pct": 3.37
     },
     {
       "date": "2026-05-22",
@@ -1075,7 +1394,10 @@
       "futures_net_oi": -46483,
       "futures_long_oi": 16747,
       "futures_short_oi": 63230,
-      "futures_oi_change": -2029
+      "futures_oi_change": -2029,
+      "taiex": 42267.97,
+      "taiex_change": 899.76,
+      "taiex_change_pct": 2.18
     },
     {
       "date": "2026-05-25",
@@ -1085,7 +1407,10 @@
       "futures_net_oi": -51458,
       "futures_long_oi": 16232,
       "futures_short_oi": 67690,
-      "futures_oi_change": -4975
+      "futures_oi_change": -4975,
+      "taiex": 43644.4,
+      "taiex_change": 1376.43,
+      "taiex_change_pct": 3.26
     },
     {
       "date": "2026-05-26",
@@ -1095,7 +1420,10 @@
       "futures_net_oi": -54391,
       "futures_long_oi": 15813,
       "futures_short_oi": 70204,
-      "futures_oi_change": -2933
+      "futures_oi_change": -2933,
+      "taiex": 43525.37,
+      "taiex_change": -119.03,
+      "taiex_change_pct": -0.27
     },
     {
       "date": "2026-05-27",
@@ -1105,7 +1433,10 @@
       "futures_net_oi": -56302,
       "futures_long_oi": 15979,
       "futures_short_oi": 72281,
-      "futures_oi_change": -1911
+      "futures_oi_change": -1911,
+      "taiex": 44256.8,
+      "taiex_change": 731.43,
+      "taiex_change_pct": 1.68
     },
     {
       "date": "2026-05-28",
@@ -1115,7 +1446,10 @@
       "futures_net_oi": -58196,
       "futures_long_oi": 16585,
       "futures_short_oi": 74781,
-      "futures_oi_change": -1894
+      "futures_oi_change": -1894,
+      "taiex": 43636.44,
+      "taiex_change": -620.36,
+      "taiex_change_pct": -1.4
     },
     {
       "date": "2026-05-29",
@@ -1125,7 +1459,10 @@
       "futures_net_oi": -60650,
       "futures_long_oi": 15766,
       "futures_short_oi": 76416,
-      "futures_oi_change": -2454
+      "futures_oi_change": -2454,
+      "taiex": 44732.94,
+      "taiex_change": 1096.5,
+      "taiex_change_pct": 2.51
     },
     {
       "date": "2026-06-01",
@@ -1135,7 +1472,10 @@
       "futures_net_oi": -64673,
       "futures_long_oi": 16134,
       "futures_short_oi": 80807,
-      "futures_oi_change": -4023
+      "futures_oi_change": -4023,
+      "taiex": 45337.91,
+      "taiex_change": 604.97,
+      "taiex_change_pct": 1.35
     },
     {
       "date": "2026-06-02",
@@ -1145,7 +1485,10 @@
       "futures_net_oi": -67018,
       "futures_long_oi": 15432,
       "futures_short_oi": 82450,
-      "futures_oi_change": -2345
+      "futures_oi_change": -2345,
+      "taiex": 45557.31,
+      "taiex_change": 219.4,
+      "taiex_change_pct": 0.48
     },
     {
       "date": "2026-06-03",
@@ -1155,7 +1498,10 @@
       "futures_net_oi": -66772,
       "futures_long_oi": 15473,
       "futures_short_oi": 82245,
-      "futures_oi_change": 246
+      "futures_oi_change": 246,
+      "taiex": 46459.16,
+      "taiex_change": 901.85,
+      "taiex_change_pct": 1.98
     },
     {
       "date": "2026-06-04",
@@ -1165,7 +1511,10 @@
       "futures_net_oi": -69476,
       "futures_long_oi": 15138,
       "futures_short_oi": 84614,
-      "futures_oi_change": -2704
+      "futures_oi_change": -2704,
+      "taiex": 45677.46,
+      "taiex_change": -781.7,
+      "taiex_change_pct": -1.68
     },
     {
       "date": "2026-06-05",
@@ -1175,7 +1524,10 @@
       "futures_net_oi": -69146,
       "futures_long_oi": 12857,
       "futures_short_oi": 82003,
-      "futures_oi_change": 330
+      "futures_oi_change": 330,
+      "taiex": 45070.94,
+      "taiex_change": -606.52,
+      "taiex_change_pct": -1.33
     },
     {
       "date": "2026-06-08",
@@ -1185,7 +1537,10 @@
       "futures_net_oi": -65501,
       "futures_long_oi": 11990,
       "futures_short_oi": 77491,
-      "futures_oi_change": 3645
+      "futures_oi_change": 3645,
+      "taiex": 43502.78,
+      "taiex_change": -1568.16,
+      "taiex_change_pct": -3.48
     },
     {
       "date": "2026-06-09",
@@ -1195,7 +1550,10 @@
       "futures_net_oi": -61871,
       "futures_long_oi": 9344,
       "futures_short_oi": 71215,
-      "futures_oi_change": 3630
+      "futures_oi_change": 3630,
+      "taiex": 44704.44,
+      "taiex_change": 1201.66,
+      "taiex_change_pct": 2.76
     },
     {
       "date": "2026-06-10",
@@ -1205,7 +1563,10 @@
       "futures_net_oi": -61949,
       "futures_long_oi": 9129,
       "futures_short_oi": 71078,
-      "futures_oi_change": -78
+      "futures_oi_change": -78,
+      "taiex": 43225.54,
+      "taiex_change": -1478.9,
+      "taiex_change_pct": -3.31
     },
     {
       "date": "2026-06-11",
@@ -1215,7 +1576,10 @@
       "futures_net_oi": -63168,
       "futures_long_oi": 8969,
       "futures_short_oi": 72137,
-      "futures_oi_change": -1219
+      "futures_oi_change": -1219,
+      "taiex": 43149.46,
+      "taiex_change": -76.08,
+      "taiex_change_pct": -0.18
     },
     {
       "date": "2026-06-12",
@@ -1225,7 +1589,10 @@
       "futures_net_oi": -65039,
       "futures_long_oi": 9318,
       "futures_short_oi": 74357,
-      "futures_oi_change": -1871
+      "futures_oi_change": -1871,
+      "taiex": 44169.04,
+      "taiex_change": 1019.58,
+      "taiex_change_pct": 2.36
     },
     {
       "date": "2026-06-15",
@@ -1235,7 +1602,10 @@
       "futures_net_oi": -66734,
       "futures_long_oi": 12920,
       "futures_short_oi": 79654,
-      "futures_oi_change": -1695
+      "futures_oi_change": -1695,
+      "taiex": 45396.99,
+      "taiex_change": 1227.95,
+      "taiex_change_pct": 2.78
     },
     {
       "date": "2026-06-16",
@@ -1245,7 +1615,10 @@
       "futures_net_oi": -69847,
       "futures_long_oi": 11803,
       "futures_short_oi": 81650,
-      "futures_oi_change": -3113
+      "futures_oi_change": -3113,
+      "taiex": 45809.19,
+      "taiex_change": 412.2,
+      "taiex_change_pct": 0.91
     },
     {
       "date": "2026-06-17",
@@ -1255,7 +1628,10 @@
       "futures_net_oi": -67394,
       "futures_long_oi": 9996,
       "futures_short_oi": 77390,
-      "futures_oi_change": 2453
+      "futures_oi_change": 2453,
+      "taiex": 45877.39,
+      "taiex_change": 68.2,
+      "taiex_change_pct": 0.15
     },
     {
       "date": "2026-06-18",
@@ -1265,7 +1641,10 @@
       "futures_net_oi": -68337,
       "futures_long_oi": 10085,
       "futures_short_oi": 78422,
-      "futures_oi_change": -943
+      "futures_oi_change": -943,
+      "taiex": 46465.2,
+      "taiex_change": 587.81,
+      "taiex_change_pct": 1.28
     },
     {
       "date": "2026-06-22",
@@ -1275,7 +1654,10 @@
       "futures_net_oi": -70290,
       "futures_long_oi": 11004,
       "futures_short_oi": 81294,
-      "futures_oi_change": -1953
+      "futures_oi_change": -1953,
+      "taiex": 47741.51,
+      "taiex_change": 1276.31,
+      "taiex_change_pct": 2.75
     },
     {
       "date": "2026-06-23",
@@ -1285,7 +1667,10 @@
       "futures_net_oi": -76502,
       "futures_long_oi": 10506,
       "futures_short_oi": 87008,
-      "futures_oi_change": -6212
+      "futures_oi_change": -6212,
+      "taiex": 47100.65,
+      "taiex_change": -640.86,
+      "taiex_change_pct": -1.34
     },
     {
       "date": "2026-06-24",
@@ -1295,7 +1680,10 @@
       "futures_net_oi": -83605,
       "futures_long_oi": 7263,
       "futures_short_oi": 90868,
-      "futures_oi_change": -7103
+      "futures_oi_change": -7103,
+      "taiex": 46043.6,
+      "taiex_change": -1057.05,
+      "taiex_change_pct": -2.24
     },
     {
       "date": "2026-06-25",
@@ -1305,7 +1693,10 @@
       "futures_net_oi": -81051,
       "futures_long_oi": 6034,
       "futures_short_oi": 87085,
-      "futures_oi_change": 2554
+      "futures_oi_change": 2554,
+      "taiex": 46255.26,
+      "taiex_change": 211.66,
+      "taiex_change_pct": 0.46
     },
     {
       "date": "2026-06-26",
@@ -1315,7 +1706,10 @@
       "futures_net_oi": -76391,
       "futures_long_oi": 7493,
       "futures_short_oi": 83884,
-      "futures_oi_change": 4660
+      "futures_oi_change": 4660,
+      "taiex": 44571.76,
+      "taiex_change": -1683.5,
+      "taiex_change_pct": -3.64
     },
     {
       "date": "2026-06-29",
@@ -1325,7 +1719,10 @@
       "futures_net_oi": -76627,
       "futures_long_oi": 7494,
       "futures_short_oi": 84121,
-      "futures_oi_change": -236
+      "futures_oi_change": -236,
+      "taiex": 44999.9,
+      "taiex_change": 428.14,
+      "taiex_change_pct": 0.96
     },
     {
       "date": "2026-06-30",
@@ -1335,7 +1732,10 @@
       "futures_net_oi": -83063,
       "futures_long_oi": 5391,
       "futures_short_oi": 88454,
-      "futures_oi_change": -6436
+      "futures_oi_change": -6436,
+      "taiex": 46125.91,
+      "taiex_change": 1126.01,
+      "taiex_change_pct": 2.5
     },
     {
       "date": "2026-07-01",
@@ -1345,7 +1745,10 @@
       "futures_net_oi": -84168,
       "futures_long_oi": 5526,
       "futures_short_oi": 89694,
-      "futures_oi_change": -1105
+      "futures_oi_change": -1105,
+      "taiex": 47018.99,
+      "taiex_change": 893.08,
+      "taiex_change_pct": 1.94
     },
     {
       "date": "2026-07-02",
@@ -1355,7 +1758,10 @@
       "futures_net_oi": -84487,
       "futures_long_oi": 4770,
       "futures_short_oi": 89257,
-      "futures_oi_change": -319
+      "futures_oi_change": -319,
+      "taiex": 46744.16,
+      "taiex_change": -274.83,
+      "taiex_change_pct": -0.58
     },
     {
       "date": "2026-07-03",
@@ -1365,7 +1771,10 @@
       "futures_net_oi": -81052,
       "futures_long_oi": 6178,
       "futures_short_oi": 87230,
-      "futures_oi_change": 3435
+      "futures_oi_change": 3435,
+      "taiex": 46780.62,
+      "taiex_change": 36.46,
+      "taiex_change_pct": 0.08
     },
     {
       "date": "2026-07-06",
@@ -1375,7 +1784,10 @@
       "futures_net_oi": -80087,
       "futures_long_oi": 6297,
       "futures_short_oi": 86384,
-      "futures_oi_change": 965
+      "futures_oi_change": 965,
+      "taiex": 46556.39,
+      "taiex_change": -224.23,
+      "taiex_change_pct": -0.48
     },
     {
       "date": "2026-07-07",
@@ -1385,7 +1797,10 @@
       "futures_net_oi": -80042,
       "futures_long_oi": 6562,
       "futures_short_oi": 86604,
-      "futures_oi_change": 45
+      "futures_oi_change": 45,
+      "taiex": 45479.11,
+      "taiex_change": -1077.28,
+      "taiex_change_pct": -2.31
     },
     {
       "date": "2026-07-08",
@@ -1395,7 +1810,10 @@
       "futures_net_oi": -81268,
       "futures_long_oi": 5632,
       "futures_short_oi": 86900,
-      "futures_oi_change": -1226
+      "futures_oi_change": -1226,
+      "taiex": 45734.41,
+      "taiex_change": 255.3,
+      "taiex_change_pct": 0.56
     },
     {
       "date": "2026-07-09",
@@ -1405,7 +1823,10 @@
       "futures_net_oi": -80730,
       "futures_long_oi": 6562,
       "futures_short_oi": 87292,
-      "futures_oi_change": 538
+      "futures_oi_change": 538,
+      "taiex": 45354.61,
+      "taiex_change": -379.8,
+      "taiex_change_pct": -0.83
     },
     {
       "date": "2026-07-13",
@@ -1415,7 +1836,10 @@
       "futures_net_oi": -81066,
       "futures_long_oi": 10564,
       "futures_short_oi": 91630,
-      "futures_oi_change": -336
+      "futures_oi_change": -336,
+      "taiex": 45380.52,
+      "taiex_change": 25.91,
+      "taiex_change_pct": 0.06
     },
     {
       "date": "2026-07-14",
@@ -1425,7 +1849,10 @@
       "futures_net_oi": -83390,
       "futures_long_oi": 10732,
       "futures_short_oi": 94122,
-      "futures_oi_change": -2324
+      "futures_oi_change": -2324,
+      "taiex": 44737.95,
+      "taiex_change": -642.57,
+      "taiex_change_pct": -1.42
     },
     {
       "date": "2026-07-15",
@@ -1435,7 +1862,10 @@
       "futures_net_oi": -79557,
       "futures_long_oi": 7319,
       "futures_short_oi": 86876,
-      "futures_oi_change": 3833
+      "futures_oi_change": 3833,
+      "taiex": 45631.59,
+      "taiex_change": 893.64,
+      "taiex_change_pct": 2.0
     },
     {
       "date": "2026-07-16",
@@ -1445,7 +1875,10 @@
       "futures_net_oi": -84453,
       "futures_long_oi": 5895,
       "futures_short_oi": 90348,
-      "futures_oi_change": -4896
+      "futures_oi_change": -4896,
+      "taiex": 45624.98,
+      "taiex_change": -6.61,
+      "taiex_change_pct": -0.01
     },
     {
       "date": "2026-07-17",
@@ -1455,7 +1888,10 @@
       "futures_net_oi": -86189,
       "futures_long_oi": 6867,
       "futures_short_oi": 93056,
-      "futures_oi_change": -1736
+      "futures_oi_change": -1736,
+      "taiex": 42671.27,
+      "taiex_change": -2953.71,
+      "taiex_change_pct": -6.47
     },
     {
       "date": "2026-07-20",
@@ -1465,7 +1901,10 @@
       "futures_net_oi": -78337,
       "futures_long_oi": 10496,
       "futures_short_oi": 88833,
-      "futures_oi_change": 7852
+      "futures_oi_change": 7852,
+      "taiex": 42449.7,
+      "taiex_change": -221.57,
+      "taiex_change_pct": -0.52
     },
     {
       "date": "2026-07-21",
@@ -1475,7 +1914,10 @@
       "futures_net_oi": -78490,
       "futures_long_oi": 9379,
       "futures_short_oi": 87869,
-      "futures_oi_change": -153
+      "futures_oi_change": -153,
+      "taiex": 44232.87,
+      "taiex_change": 1783.17,
+      "taiex_change_pct": 4.2
     },
     {
       "date": "2026-07-22",
@@ -1485,7 +1927,10 @@
       "futures_net_oi": -76595,
       "futures_long_oi": 8455,
       "futures_short_oi": 85050,
-      "futures_oi_change": 1895
+      "futures_oi_change": 1895,
+      "taiex": 44825.78,
+      "taiex_change": 592.91,
+      "taiex_change_pct": 1.34
     },
     {
       "date": "2026-07-23",
@@ -1495,7 +1940,10 @@
       "futures_net_oi": -75198,
       "futures_long_oi": 8155,
       "futures_short_oi": 83353,
-      "futures_oi_change": 1397
+      "futures_oi_change": 1397,
+      "taiex": 44850.81,
+      "taiex_change": 25.03,
+      "taiex_change_pct": 0.06
     },
     {
       "date": "2026-07-24",
@@ -1505,7 +1953,10 @@
       "futures_net_oi": -76260,
       "futures_long_oi": 7107,
       "futures_short_oi": 83367,
-      "futures_oi_change": -1062
+      "futures_oi_change": -1062,
+      "taiex": 43654.84,
+      "taiex_change": -1195.97,
+      "taiex_change_pct": -2.67
     },
     {
       "date": "2026-07-27",
@@ -1515,7 +1966,10 @@
       "futures_net_oi": -78699,
       "futures_long_oi": 6870,
       "futures_short_oi": 85569,
-      "futures_oi_change": -2439
+      "futures_oi_change": -2439,
+      "taiex": 43634.19,
+      "taiex_change": -20.65,
+      "taiex_change_pct": -0.05
     },
     {
       "date": "2026-07-28",
@@ -1525,7 +1979,10 @@
       "futures_net_oi": -82255,
       "futures_long_oi": 7401,
       "futures_short_oi": 89656,
-      "futures_oi_change": -3556
+      "futures_oi_change": -3556,
+      "taiex": 41603.36,
+      "taiex_change": -2030.83,
+      "taiex_change_pct": -4.65
     },
     {
       "date": "2026-07-29",
@@ -1535,7 +1992,10 @@
       "futures_net_oi": -82785,
       "futures_long_oi": 11982,
       "futures_short_oi": 94767,
-      "futures_oi_change": -530
+      "futures_oi_change": -530,
+      "taiex": 40039.18,
+      "taiex_change": -1564.18,
+      "taiex_change_pct": -3.76
     },
     {
       "date": "2026-07-30",
@@ -1545,7 +2005,10 @@
       "futures_net_oi": -81017,
       "futures_long_oi": 13822,
       "futures_short_oi": 94839,
-      "futures_oi_change": 1768
+      "futures_oi_change": 1768,
+      "taiex": 39933.3,
+      "taiex_change": -105.88,
+      "taiex_change_pct": -0.26
     },
     {
       "date": "2026-07-31",
@@ -1555,7 +2018,10 @@
       "futures_net_oi": -82515,
       "futures_long_oi": 12704,
       "futures_short_oi": 95219,
-      "futures_oi_change": -1498
+      "futures_oi_change": -1498,
+      "taiex": 43119.75,
+      "taiex_change": 3186.45,
+      "taiex_change_pct": 7.98
     },
     {
       "date": "2026-08-03",
@@ -1565,7 +2031,10 @@
       "futures_net_oi": -90038,
       "futures_long_oi": 9876,
       "futures_short_oi": 99914,
-      "futures_oi_change": -7523
+      "futures_oi_change": -7523,
+      "taiex": 43386.41,
+      "taiex_change": 266.66,
+      "taiex_change_pct": 0.62
     },
     {
       "date": "2026-08-04",
@@ -1575,7 +2044,10 @@
       "futures_net_oi": -87858,
       "futures_long_oi": 8626,
       "futures_short_oi": 96484,
-      "futures_oi_change": 2180
+      "futures_oi_change": 2180,
+      "taiex": 43360.66,
+      "taiex_change": -25.75,
+      "taiex_change_pct": -0.06
     },
     {
       "date": "2026-08-05",
@@ -1585,7 +2057,10 @@
       "futures_net_oi": -87199,
       "futures_long_oi": 9180,
       "futures_short_oi": 96379,
-      "futures_oi_change": 659
+      "futures_oi_change": 659,
+      "taiex": 44611.6,
+      "taiex_change": 1250.94,
+      "taiex_change_pct": 2.88
     },
     {
       "date": "2026-08-06",
@@ -1595,7 +2070,10 @@
       "futures_net_oi": -89383,
       "futures_long_oi": 8953,
       "futures_short_oi": 98336,
-      "futures_oi_change": -2184
+      "futures_oi_change": -2184,
+      "taiex": 44396.7,
+      "taiex_change": -214.9,
+      "taiex_change_pct": -0.48
     },
     {
       "date": "2026-08-07",
@@ -1605,7 +2083,10 @@
       "futures_net_oi": -87911,
       "futures_long_oi": 8321,
       "futures_short_oi": 96232,
-      "futures_oi_change": 1472
+      "futures_oi_change": 1472,
+      "taiex": 44225.91,
+      "taiex_change": -170.79,
+      "taiex_change_pct": -0.38
     },
     {
       "date": "2026-08-10",
@@ -1615,7 +2096,10 @@
       "futures_net_oi": -89201,
       "futures_long_oi": 9346,
       "futures_short_oi": 98547,
-      "futures_oi_change": -1290
+      "futures_oi_change": -1290,
+      "taiex": 44928.76,
+      "taiex_change": 702.85,
+      "taiex_change_pct": 1.59
     },
     {
       "date": "2026-08-11",
@@ -1625,7 +2109,10 @@
       "futures_net_oi": -88924,
       "futures_long_oi": 9385,
       "futures_short_oi": 98309,
-      "futures_oi_change": 277
+      "futures_oi_change": 277,
+      "taiex": 45120.72,
+      "taiex_change": 191.96,
+      "taiex_change_pct": 0.43
     },
     {
       "date": "2026-08-12",
@@ -1635,7 +2122,10 @@
       "futures_net_oi": -86633,
       "futures_long_oi": 10937,
       "futures_short_oi": 97570,
-      "futures_oi_change": 2291
+      "futures_oi_change": 2291,
+      "taiex": 45518.07,
+      "taiex_change": 397.35,
+      "taiex_change_pct": 0.88
     },
     {
       "date": "2026-08-13",
@@ -1645,7 +2135,10 @@
       "futures_net_oi": -86249,
       "futures_long_oi": 12073,
       "futures_short_oi": 98322,
-      "futures_oi_change": 384
+      "futures_oi_change": 384,
+      "taiex": 46021.48,
+      "taiex_change": 503.41,
+      "taiex_change_pct": 1.11
     },
     {
       "date": "2026-08-14",
@@ -1655,7 +2148,10 @@
       "futures_net_oi": -85179,
       "futures_long_oi": 12934,
       "futures_short_oi": 98113,
-      "futures_oi_change": 1070
+      "futures_oi_change": 1070,
+      "taiex": 45811.01,
+      "taiex_change": -210.47,
+      "taiex_change_pct": -0.46
     },
     {
       "date": "2026-08-17",
@@ -1665,7 +2161,10 @@
       "futures_net_oi": -83474,
       "futures_long_oi": 14587,
       "futures_short_oi": 98061,
-      "futures_oi_change": 1705
+      "futures_oi_change": 1705,
+      "taiex": 45857.27,
+      "taiex_change": 46.26,
+      "taiex_change_pct": 0.1
     },
     {
       "date": "2026-08-18",
@@ -1675,7 +2174,10 @@
       "futures_net_oi": -83078,
       "futures_long_oi": 16996,
       "futures_short_oi": 100074,
-      "futures_oi_change": 396
+      "futures_oi_change": 396,
+      "taiex": 45308.68,
+      "taiex_change": -548.59,
+      "taiex_change_pct": -1.2
     },
     {
       "date": "2026-08-19",
@@ -1685,7 +2187,10 @@
       "futures_net_oi": -81501,
       "futures_long_oi": 6692,
       "futures_short_oi": 88193,
-      "futures_oi_change": 1577
+      "futures_oi_change": 1577,
+      "taiex": 44719.35,
+      "taiex_change": -589.33,
+      "taiex_change_pct": -1.3
     },
     {
       "date": "2026-08-20",
@@ -1695,7 +2200,10 @@
       "futures_net_oi": -82423,
       "futures_long_oi": 6959,
       "futures_short_oi": 89382,
-      "futures_oi_change": -922
+      "futures_oi_change": -922,
+      "taiex": 44933.74,
+      "taiex_change": 214.39,
+      "taiex_change_pct": 0.48
     },
     {
       "date": "2026-08-21",
@@ -1705,7 +2213,10 @@
       "futures_net_oi": -82594,
       "futures_long_oi": 6735,
       "futures_short_oi": 89329,
-      "futures_oi_change": -171
+      "futures_oi_change": -171,
+      "taiex": 45224.29,
+      "taiex_change": 290.55,
+      "taiex_change_pct": 0.65
     },
     {
       "date": "2026-08-24",
@@ -1715,7 +2226,10 @@
       "futures_net_oi": -82529,
       "futures_long_oi": 6842,
       "futures_short_oi": 89371,
-      "futures_oi_change": 65
+      "futures_oi_change": 65,
+      "taiex": 44762.32,
+      "taiex_change": -461.97,
+      "taiex_change_pct": -1.02
     },
     {
       "date": "2026-08-25",
@@ -1725,7 +2239,10 @@
       "futures_net_oi": -85380,
       "futures_long_oi": 5030,
       "futures_short_oi": 90410,
-      "futures_oi_change": -2851
+      "futures_oi_change": -2851,
+      "taiex": 45169.46,
+      "taiex_change": 407.14,
+      "taiex_change_pct": 0.91
     },
     {
       "date": "2026-08-26",
@@ -1735,7 +2252,10 @@
       "futures_net_oi": -83654,
       "futures_long_oi": 8657,
       "futures_short_oi": 92311,
-      "futures_oi_change": 1726
+      "futures_oi_change": 1726,
+      "taiex": 45832.62,
+      "taiex_change": 663.16,
+      "taiex_change_pct": 1.47
     },
     {
       "date": "2026-08-27",
@@ -1745,7 +2265,10 @@
       "futures_net_oi": -84836,
       "futures_long_oi": 6963,
       "futures_short_oi": 91799,
-      "futures_oi_change": -1182
+      "futures_oi_change": -1182,
+      "taiex": 45975.22,
+      "taiex_change": 142.6,
+      "taiex_change_pct": 0.31
     },
     {
       "date": "2026-08-28",
@@ -1755,7 +2278,10 @@
       "futures_net_oi": -83655,
       "futures_long_oi": 8732,
       "futures_short_oi": 92387,
-      "futures_oi_change": 1181
+      "futures_oi_change": 1181,
+      "taiex": 46331.45,
+      "taiex_change": 356.23,
+      "taiex_change_pct": 0.77
     },
     {
       "date": "2026-08-31",
@@ -1765,7 +2291,10 @@
       "futures_net_oi": -82970,
       "futures_long_oi": 8105,
       "futures_short_oi": 91075,
-      "futures_oi_change": 685
+      "futures_oi_change": 685,
+      "taiex": 46128.47,
+      "taiex_change": -202.98,
+      "taiex_change_pct": -0.44
     },
     {
       "date": "2026-09-01",
@@ -1775,7 +2304,10 @@
       "futures_net_oi": -78706,
       "futures_long_oi": 9797,
       "futures_short_oi": 88503,
-      "futures_oi_change": 4264
+      "futures_oi_change": 4264,
+      "taiex": 46948.72,
+      "taiex_change": 820.25,
+      "taiex_change_pct": 1.78
     },
     {
       "date": "2026-09-02",
@@ -1785,7 +2317,10 @@
       "futures_net_oi": -85329,
       "futures_long_oi": 6686,
       "futures_short_oi": 92015,
-      "futures_oi_change": -6623
+      "futures_oi_change": -6623,
+      "taiex": 46164.72,
+      "taiex_change": -784.0,
+      "taiex_change_pct": -1.67
     },
     {
       "date": "2026-09-03",
@@ -1795,7 +2330,10 @@
       "futures_net_oi": -81575,
       "futures_long_oi": 7604,
       "futures_short_oi": 89179,
-      "futures_oi_change": 3754
+      "futures_oi_change": 3754,
+      "taiex": 45857.66,
+      "taiex_change": -307.06,
+      "taiex_change_pct": -0.67
     },
     {
       "date": "2026-09-04",
@@ -1805,7 +2343,10 @@
       "futures_net_oi": -82389,
       "futures_long_oi": 8153,
       "futures_short_oi": 90542,
-      "futures_oi_change": -814
+      "futures_oi_change": -814,
+      "taiex": 46551.13,
+      "taiex_change": 693.47,
+      "taiex_change_pct": 1.51
     },
     {
       "date": "2026-09-07",
@@ -1815,7 +2356,10 @@
       "futures_net_oi": -79399,
       "futures_long_oi": 10793,
       "futures_short_oi": 90192,
-      "futures_oi_change": 2990
+      "futures_oi_change": 2990,
+      "taiex": 47326.27,
+      "taiex_change": 775.14,
+      "taiex_change_pct": 1.67
     },
     {
       "date": "2026-09-08",
@@ -1825,7 +2369,10 @@
       "futures_net_oi": -82262,
       "futures_long_oi": 10316,
       "futures_short_oi": 92578,
-      "futures_oi_change": -2863
+      "futures_oi_change": -2863,
+      "taiex": 47105.78,
+      "taiex_change": -220.49,
+      "taiex_change_pct": -0.47
     },
     {
       "date": "2026-09-09",
@@ -1835,7 +2382,10 @@
       "futures_net_oi": -81066,
       "futures_long_oi": 10526,
       "futures_short_oi": 91592,
-      "futures_oi_change": 1196
+      "futures_oi_change": 1196,
+      "taiex": 47183.36,
+      "taiex_change": 77.58,
+      "taiex_change_pct": 0.16
     },
     {
       "date": "2026-09-10",
@@ -1845,7 +2395,10 @@
       "futures_net_oi": -83918,
       "futures_long_oi": 8264,
       "futures_short_oi": 92182,
-      "futures_oi_change": -2852
+      "futures_oi_change": -2852,
+      "taiex": 46940.49,
+      "taiex_change": -242.87,
+      "taiex_change_pct": -0.51
     },
     {
       "date": "2026-09-11",
@@ -1855,7 +2408,10 @@
       "futures_net_oi": -85067,
       "futures_long_oi": 8242,
       "futures_short_oi": 93309,
-      "futures_oi_change": -1149
+      "futures_oi_change": -1149,
+      "taiex": 46184.85,
+      "taiex_change": -755.64,
+      "taiex_change_pct": -1.61
     },
     {
       "date": "2026-09-14",
@@ -1865,7 +2421,10 @@
       "futures_net_oi": -82658,
       "futures_long_oi": 9490,
       "futures_short_oi": 92148,
-      "futures_oi_change": 2409
+      "futures_oi_change": 2409,
+      "taiex": 45862.52,
+      "taiex_change": -322.33,
+      "taiex_change_pct": -0.7
     },
     {
       "date": "2026-09-15",
@@ -1875,7 +2434,10 @@
       "futures_net_oi": -83223,
       "futures_long_oi": 10863,
       "futures_short_oi": 94086,
-      "futures_oi_change": -565
+      "futures_oi_change": -565,
+      "taiex": 45511.49,
+      "taiex_change": -351.03,
+      "taiex_change_pct": -0.77
     },
     {
       "date": "2026-09-16",
@@ -1885,7 +2447,10 @@
       "futures_net_oi": -76351,
       "futures_long_oi": 7805,
       "futures_short_oi": 84156,
-      "futures_oi_change": 6872
+      "futures_oi_change": 6872,
+      "taiex": 45848.9,
+      "taiex_change": 337.41,
+      "taiex_change_pct": 0.74
     },
     {
       "date": "2026-09-17",
@@ -1895,7 +2460,10 @@
       "futures_net_oi": -78674,
       "futures_long_oi": 8161,
       "futures_short_oi": 86835,
-      "futures_oi_change": -2323
+      "futures_oi_change": -2323,
+      "taiex": 46288.0,
+      "taiex_change": 439.1,
+      "taiex_change_pct": 0.96
     },
     {
       "date": "2026-09-18",
@@ -1905,7 +2473,10 @@
       "futures_net_oi": -76110,
       "futures_long_oi": 10323,
       "futures_short_oi": 86433,
-      "futures_oi_change": 2564
+      "futures_oi_change": 2564,
+      "taiex": 47180.75,
+      "taiex_change": 892.75,
+      "taiex_change_pct": 1.93
     },
     {
       "date": "2026-09-21",
@@ -1915,7 +2486,10 @@
       "futures_net_oi": -74081,
       "futures_long_oi": 10318,
       "futures_short_oi": 84399,
-      "futures_oi_change": 2029
+      "futures_oi_change": 2029,
+      "taiex": 47718.84,
+      "taiex_change": 538.09,
+      "taiex_change_pct": 1.14
     },
     {
       "date": "2026-09-22",
@@ -1925,7 +2499,10 @@
       "futures_net_oi": -75568,
       "futures_long_oi": 10740,
       "futures_short_oi": 86308,
-      "futures_oi_change": -1487
+      "futures_oi_change": -1487,
+      "taiex": 47800.17,
+      "taiex_change": 81.33,
+      "taiex_change_pct": 0.17
     },
     {
       "date": "2026-09-23",
@@ -1935,7 +2512,10 @@
       "futures_net_oi": -76084,
       "futures_long_oi": 10855,
       "futures_short_oi": 86939,
-      "futures_oi_change": -516
+      "futures_oi_change": -516,
+      "taiex": 48157.29,
+      "taiex_change": 357.12,
+      "taiex_change_pct": 0.75
     },
     {
       "date": "2026-09-24",
@@ -1945,7 +2525,10 @@
       "futures_net_oi": -77031,
       "futures_long_oi": 9675,
       "futures_short_oi": 86706,
-      "futures_oi_change": -947
+      "futures_oi_change": -947,
+      "taiex": 48024.6,
+      "taiex_change": -132.69,
+      "taiex_change_pct": -0.28
     },
     {
       "date": "2026-09-29",
@@ -1955,7 +2538,10 @@
       "futures_net_oi": -79029,
       "futures_long_oi": 8788,
       "futures_short_oi": 87817,
-      "futures_oi_change": -1998
+      "futures_oi_change": -1998,
+      "taiex": 47631.96,
+      "taiex_change": -392.64,
+      "taiex_change_pct": -0.82
     },
     {
       "date": "2026-09-30",
@@ -1965,7 +2551,10 @@
       "futures_net_oi": -78151,
       "futures_long_oi": 12351,
       "futures_short_oi": 90502,
-      "futures_oi_change": 878
+      "futures_oi_change": 878,
+      "taiex": 47940.13,
+      "taiex_change": 308.17,
+      "taiex_change_pct": 0.65
     },
     {
       "date": "2026-10-01",
@@ -1975,7 +2564,10 @@
       "futures_net_oi": -79554,
       "futures_long_oi": 12373,
       "futures_short_oi": 91927,
-      "futures_oi_change": -1403
+      "futures_oi_change": -1403,
+      "taiex": 48353.49,
+      "taiex_change": 413.36,
+      "taiex_change_pct": 0.86
     },
     {
       "date": "2026-10-02",
@@ -1985,7 +2577,10 @@
       "futures_net_oi": -80304,
       "futures_long_oi": 11893,
       "futures_short_oi": 92197,
-      "futures_oi_change": -750
+      "futures_oi_change": -750,
+      "taiex": 48475.74,
+      "taiex_change": 122.25,
+      "taiex_change_pct": 0.25
     },
     {
       "date": "2026-10-05",
@@ -1995,7 +2590,10 @@
       "futures_net_oi": -77004,
       "futures_long_oi": 14760,
       "futures_short_oi": 91764,
-      "futures_oi_change": 3300
+      "futures_oi_change": 3300,
+      "taiex": 49712.04,
+      "taiex_change": 1236.3,
+      "taiex_change_pct": 2.55
     },
     {
       "date": "2026-10-06",
@@ -2005,7 +2603,10 @@
       "futures_net_oi": -79517,
       "futures_long_oi": 12968,
       "futures_short_oi": 92485,
-      "futures_oi_change": -2513
+      "futures_oi_change": -2513,
+      "taiex": 49822.55,
+      "taiex_change": 110.51,
+      "taiex_change_pct": 0.22
     },
     {
       "date": "2026-10-07",
@@ -2015,7 +2616,10 @@
       "futures_net_oi": -79101,
       "futures_long_oi": 13545,
       "futures_short_oi": 92646,
-      "futures_oi_change": 416
+      "futures_oi_change": 416,
+      "taiex": 49806.37,
+      "taiex_change": -16.18,
+      "taiex_change_pct": -0.03
     },
     {
       "date": "2026-10-08",
@@ -2025,7 +2629,10 @@
       "futures_net_oi": -83194,
       "futures_long_oi": 11389,
       "futures_short_oi": 94583,
-      "futures_oi_change": -4093
+      "futures_oi_change": -4093,
+      "taiex": 49313.44,
+      "taiex_change": -492.93,
+      "taiex_change_pct": -0.99
     },
     {
       "date": "2026-10-12",
@@ -2035,7 +2642,10 @@
       "futures_net_oi": -82806,
       "futures_long_oi": 11899,
       "futures_short_oi": 94705,
-      "futures_oi_change": 388
+      "futures_oi_change": 388,
+      "taiex": 49301.96,
+      "taiex_change": -11.48,
+      "taiex_change_pct": -0.02
     },
     {
       "date": "2026-10-13",
@@ -2045,7 +2655,10 @@
       "futures_net_oi": -87239,
       "futures_long_oi": 10640,
       "futures_short_oi": 97879,
-      "futures_oi_change": -4433
+      "futures_oi_change": -4433,
+      "taiex": 48341.31,
+      "taiex_change": -960.65,
+      "taiex_change_pct": -1.95
     },
     {
       "date": "2026-10-14",
@@ -2055,7 +2668,10 @@
       "futures_net_oi": -86814,
       "futures_long_oi": 11352,
       "futures_short_oi": 98166,
-      "futures_oi_change": 425
+      "futures_oi_change": 425,
+      "taiex": 48625.83,
+      "taiex_change": 284.52,
+      "taiex_change_pct": 0.59
     },
     {
       "date": "2026-10-15",
@@ -2065,7 +2681,10 @@
       "futures_net_oi": -97582,
       "futures_long_oi": 9171,
       "futures_short_oi": 106753,
-      "futures_oi_change": -10768
+      "futures_oi_change": -10768,
+      "taiex": 46969.87,
+      "taiex_change": -1655.96,
+      "taiex_change_pct": -3.41
     },
     {
       "date": "2026-10-16",
@@ -2075,7 +2694,10 @@
       "futures_net_oi": -93675,
       "futures_long_oi": 9812,
       "futures_short_oi": 103487,
-      "futures_oi_change": 3907
+      "futures_oi_change": 3907,
+      "taiex": 47111.26,
+      "taiex_change": 141.39,
+      "taiex_change_pct": 0.3
     },
     {
       "date": "2026-10-19",
@@ -2085,7 +2707,10 @@
       "futures_net_oi": -91145,
       "futures_long_oi": 11962,
       "futures_short_oi": 103107,
-      "futures_oi_change": 2530
+      "futures_oi_change": 2530,
+      "taiex": 46822.08,
+      "taiex_change": -289.18,
+      "taiex_change_pct": -0.61
     },
     {
       "date": "2026-10-20",
@@ -2095,7 +2720,10 @@
       "futures_net_oi": -89748,
       "futures_long_oi": 11524,
       "futures_short_oi": 101272,
-      "futures_oi_change": 1397
+      "futures_oi_change": 1397,
+      "taiex": 46292.93,
+      "taiex_change": -529.15,
+      "taiex_change_pct": -1.13
     },
     {
       "date": "2026-10-21",
@@ -2105,7 +2733,10 @@
       "futures_net_oi": -86072,
       "futures_long_oi": 9410,
       "futures_short_oi": 95482,
-      "futures_oi_change": 3676
+      "futures_oi_change": 3676,
+      "taiex": 46887.77,
+      "taiex_change": 594.84,
+      "taiex_change_pct": 1.28
     },
     {
       "date": "2026-10-22",
@@ -2115,7 +2746,10 @@
       "futures_net_oi": -87297,
       "futures_long_oi": 8126,
       "futures_short_oi": 95423,
-      "futures_oi_change": -1225
+      "futures_oi_change": -1225,
+      "taiex": 46041.43,
+      "taiex_change": -846.34,
+      "taiex_change_pct": -1.81
     },
     {
       "date": "2026-10-27",
@@ -2125,7 +2759,10 @@
       "futures_net_oi": -86043,
       "futures_long_oi": 9755,
       "futures_short_oi": 95798,
-      "futures_oi_change": 1254
+      "futures_oi_change": 1254,
+      "taiex": 46096.23,
+      "taiex_change": 54.8,
+      "taiex_change_pct": 0.12
     },
     {
       "date": "2026-10-28",
@@ -2135,7 +2772,10 @@
       "futures_net_oi": -84917,
       "futures_long_oi": 10510,
       "futures_short_oi": 95427,
-      "futures_oi_change": 1126
+      "futures_oi_change": 1126,
+      "taiex": 47035.58,
+      "taiex_change": 939.35,
+      "taiex_change_pct": 2.04
     },
     {
       "date": "2026-10-29",
@@ -2145,7 +2785,10 @@
       "futures_net_oi": -89522,
       "futures_long_oi": 8362,
       "futures_short_oi": 97884,
-      "futures_oi_change": -4605
+      "futures_oi_change": -4605,
+      "taiex": 46368.33,
+      "taiex_change": -667.25,
+      "taiex_change_pct": -1.42
     },
     {
       "date": "2026-10-30",
@@ -2155,7 +2798,10 @@
       "futures_net_oi": -92241,
       "futures_long_oi": 6528,
       "futures_short_oi": 98769,
-      "futures_oi_change": -2719
+      "futures_oi_change": -2719,
+      "taiex": 45211.83,
+      "taiex_change": -1156.5,
+      "taiex_change_pct": -2.49
     },
     {
       "date": "2026-11-02",
@@ -2165,7 +2811,10 @@
       "futures_net_oi": -89379,
       "futures_long_oi": 8952,
       "futures_short_oi": 98331,
-      "futures_oi_change": 2862
+      "futures_oi_change": 2862,
+      "taiex": 44920.14,
+      "taiex_change": -291.69,
+      "taiex_change_pct": -0.65
     },
     {
       "date": "2026-11-03",
@@ -2175,7 +2824,10 @@
       "futures_net_oi": -91812,
       "futures_long_oi": 10506,
       "futures_short_oi": 102318,
-      "futures_oi_change": -2433
+      "futures_oi_change": -2433,
+      "taiex": 43307.54,
+      "taiex_change": -1612.6,
+      "taiex_change_pct": -3.59
     },
     {
       "date": "2026-11-04",
@@ -2185,7 +2837,10 @@
       "futures_net_oi": -93647,
       "futures_long_oi": 11103,
       "futures_short_oi": 104750,
-      "futures_oi_change": -1835
+      "futures_oi_change": -1835,
+      "taiex": 42948.91,
+      "taiex_change": -358.63,
+      "taiex_change_pct": -0.83
     },
     {
       "date": "2026-11-05",
@@ -2195,7 +2850,10 @@
       "futures_net_oi": -95651,
       "futures_long_oi": 13388,
       "futures_short_oi": 109039,
-      "futures_oi_change": -2004
+      "futures_oi_change": -2004,
+      "taiex": 41574.72,
+      "taiex_change": -1374.19,
+      "taiex_change_pct": -3.2
     },
     {
       "date": "2026-11-06",
@@ -2205,7 +2863,10 @@
       "futures_net_oi": -99930,
       "futures_long_oi": 15873,
       "futures_short_oi": 115803,
-      "futures_oi_change": -4279
+      "futures_oi_change": -4279,
+      "taiex": 39701.64,
+      "taiex_change": -1873.08,
+      "taiex_change_pct": -4.51
     },
     {
       "date": "2026-11-09",
@@ -2215,7 +2876,10 @@
       "futures_net_oi": -101771,
       "futures_long_oi": 11571,
       "futures_short_oi": 113342,
-      "futures_oi_change": -1841
+      "futures_oi_change": -1841,
+      "taiex": 41661.7,
+      "taiex_change": 1960.06,
+      "taiex_change_pct": 4.94
     },
     {
       "date": "2026-11-10",
@@ -2225,7 +2889,10 @@
       "futures_net_oi": -103473,
       "futures_long_oi": 9875,
       "futures_short_oi": 113348,
-      "futures_oi_change": -1702
+      "futures_oi_change": -1702,
+      "taiex": 42711.92,
+      "taiex_change": 1050.22,
+      "taiex_change_pct": 2.52
     },
     {
       "date": "2026-11-11",
@@ -2235,7 +2902,10 @@
       "futures_net_oi": -104271,
       "futures_long_oi": 8086,
       "futures_short_oi": 112357,
-      "futures_oi_change": -798
+      "futures_oi_change": -798,
+      "taiex": 44257.15,
+      "taiex_change": 1545.23,
+      "taiex_change_pct": 3.62
     },
     {
       "date": "2026-11-12",
@@ -2245,7 +2915,10 @@
       "futures_net_oi": -99573,
       "futures_long_oi": 7218,
       "futures_short_oi": 106791,
-      "futures_oi_change": 4698
+      "futures_oi_change": 4698,
+      "taiex": 43091.87,
+      "taiex_change": -1165.28,
+      "taiex_change_pct": -2.63
     },
     {
       "date": "2026-11-13",
@@ -2255,7 +2928,10 @@
       "futures_net_oi": -100870,
       "futures_long_oi": 6186,
       "futures_short_oi": 107056,
-      "futures_oi_change": -1297
+      "futures_oi_change": -1297,
+      "taiex": 43675.12,
+      "taiex_change": 583.25,
+      "taiex_change_pct": 1.35
     },
     {
       "date": "2026-11-16",
@@ -2265,7 +2941,10 @@
       "futures_net_oi": -96787,
       "futures_long_oi": 12030,
       "futures_short_oi": 108817,
-      "futures_oi_change": 4083
+      "futures_oi_change": 4083,
+      "taiex": 41040.08,
+      "taiex_change": -2635.04,
+      "taiex_change_pct": -6.03
     },
     {
       "date": "2026-11-17",
@@ -2275,7 +2954,10 @@
       "futures_net_oi": -97896,
       "futures_long_oi": 17052,
       "futures_short_oi": 114948,
-      "futures_oi_change": -1109
+      "futures_oi_change": -1109,
+      "taiex": 40092.11,
+      "taiex_change": -947.97,
+      "taiex_change_pct": -2.31
     },
     {
       "date": "2026-11-18",
@@ -2285,7 +2967,10 @@
       "futures_net_oi": -99438,
       "futures_long_oi": 9922,
       "futures_short_oi": 109360,
-      "futures_oi_change": -1542
+      "futures_oi_change": -1542,
+      "taiex": 40194.91,
+      "taiex_change": 102.8,
+      "taiex_change_pct": 0.26
     },
     {
       "date": "2026-11-19",
@@ -2295,7 +2980,10 @@
       "futures_net_oi": -99219,
       "futures_long_oi": 12664,
       "futures_short_oi": 111883,
-      "futures_oi_change": 219
+      "futures_oi_change": 219,
+      "taiex": 38426.89,
+      "taiex_change": -1768.02,
+      "taiex_change_pct": -4.4
     },
     {
       "date": "2026-11-20",
@@ -2305,7 +2993,10 @@
       "futures_net_oi": -97863,
       "futures_long_oi": 16303,
       "futures_short_oi": 114166,
-      "futures_oi_change": 1356
+      "futures_oi_change": 1356,
+      "taiex": 36033.29,
+      "taiex_change": -2393.6,
+      "taiex_change_pct": -6.23
     },
     {
       "date": "2026-11-23",
@@ -2315,7 +3006,10 @@
       "futures_net_oi": -103432,
       "futures_long_oi": 14599,
       "futures_short_oi": 118031,
-      "futures_oi_change": -5569
+      "futures_oi_change": -5569,
+      "taiex": 36811.89,
+      "taiex_change": 778.6,
+      "taiex_change_pct": 2.16
     },
     {
       "date": "2026-11-24",
@@ -2325,7 +3019,10 @@
       "futures_net_oi": -103182,
       "futures_long_oi": 12852,
       "futures_short_oi": 116034,
-      "futures_oi_change": 250
+      "futures_oi_change": 250,
+      "taiex": 40122.35,
+      "taiex_change": 3310.46,
+      "taiex_change_pct": 8.99
     },
     {
       "date": "2026-11-25",
@@ -2335,7 +3032,10 @@
       "futures_net_oi": -105709,
       "futures_long_oi": 11439,
       "futures_short_oi": 117148,
-      "futures_oi_change": -2527
+      "futures_oi_change": -2527,
+      "taiex": 38195.43,
+      "taiex_change": -1926.92,
+      "taiex_change_pct": -4.8
     },
     {
       "date": "2026-11-26",
@@ -2345,7 +3045,10 @@
       "futures_net_oi": -106275,
       "futures_long_oi": 9083,
       "futures_short_oi": 115358,
-      "futures_oi_change": -566
+      "futures_oi_change": -566,
+      "taiex": 39151.81,
+      "taiex_change": 956.38,
+      "taiex_change_pct": 2.5
     },
     {
       "date": "2026-11-27",
@@ -2355,7 +3058,10 @@
       "futures_net_oi": -107503,
       "futures_long_oi": 7862,
       "futures_short_oi": 115365,
-      "futures_oi_change": -1228
+      "futures_oi_change": -1228,
+      "taiex": 39308.08,
+      "taiex_change": 156.27,
+      "taiex_change_pct": 0.4
     },
     {
       "date": "2026-11-30",
@@ -2365,7 +3071,10 @@
       "futures_net_oi": -109983,
       "futures_long_oi": 8387,
       "futures_short_oi": 118370,
-      "futures_oi_change": -2480
+      "futures_oi_change": -2480,
+      "taiex": 41119.55,
+      "taiex_change": 1811.47,
+      "taiex_change_pct": 4.61
     },
     {
       "date": "2026-12-01",
@@ -2375,7 +3084,10 @@
       "futures_net_oi": -110584,
       "futures_long_oi": 8143,
       "futures_short_oi": 118727,
-      "futures_oi_change": -601
+      "futures_oi_change": -601,
+      "taiex": 41540.04,
+      "taiex_change": 420.49,
+      "taiex_change_pct": 1.02
     },
     {
       "date": "2026-12-02",
@@ -2385,7 +3097,10 @@
       "futures_net_oi": -108075,
       "futures_long_oi": 7260,
       "futures_short_oi": 115335,
-      "futures_oi_change": 2509
+      "futures_oi_change": 2509,
+      "taiex": 41252.01,
+      "taiex_change": -288.03,
+      "taiex_change_pct": -0.69
     },
     {
       "date": "2026-12-03",
@@ -2395,7 +3110,10 @@
       "futures_net_oi": -106688,
       "futures_long_oi": 7650,
       "futures_short_oi": 114338,
-      "futures_oi_change": 1387
+      "futures_oi_change": 1387,
+      "taiex": 42043.09,
+      "taiex_change": 791.08,
+      "taiex_change_pct": 1.92
     },
     {
       "date": "2026-12-04",
@@ -2405,7 +3123,10 @@
       "futures_net_oi": -103586,
       "futures_long_oi": 7311,
       "futures_short_oi": 110897,
-      "futures_oi_change": 3102
+      "futures_oi_change": 3102,
+      "taiex": 40963.46,
+      "taiex_change": -1079.63,
+      "taiex_change_pct": -2.57
     },
     {
       "date": "2026-12-07",
@@ -2415,7 +3136,10 @@
       "futures_net_oi": -96978,
       "futures_long_oi": 9745,
       "futures_short_oi": 106723,
-      "futures_oi_change": 6608
+      "futures_oi_change": 6608,
+      "taiex": 38886.28,
+      "taiex_change": -2077.18,
+      "taiex_change_pct": -5.07
     },
     {
       "date": "2026-12-08",
@@ -2425,7 +3149,10 @@
       "futures_net_oi": -97085,
       "futures_long_oi": 10551,
       "futures_short_oi": 107636,
-      "futures_oi_change": -107
+      "futures_oi_change": -107,
+      "taiex": 38976.81,
+      "taiex_change": 90.53,
+      "taiex_change_pct": 0.23
     },
     {
       "date": "2026-12-09",
@@ -2435,7 +3162,10 @@
       "futures_net_oi": -97463,
       "futures_long_oi": 10842,
       "futures_short_oi": 108305,
-      "futures_oi_change": -378
+      "futures_oi_change": -378,
+      "taiex": 38633.29,
+      "taiex_change": -343.52,
+      "taiex_change_pct": -0.88
     },
     {
       "date": "2026-12-10",
@@ -2445,7 +3175,10 @@
       "futures_net_oi": -100001,
       "futures_long_oi": 9739,
       "futures_short_oi": 109740,
-      "futures_oi_change": -2538
+      "futures_oi_change": -2538,
+      "taiex": 38880.12,
+      "taiex_change": 246.83,
+      "taiex_change_pct": 0.64
     },
     {
       "date": "2026-12-11",
@@ -2455,7 +3188,10 @@
       "futures_net_oi": -96653,
       "futures_long_oi": 11818,
       "futures_short_oi": 108471,
-      "futures_oi_change": 3348
+      "futures_oi_change": 3348,
+      "taiex": 36814.39,
+      "taiex_change": -2065.73,
+      "taiex_change_pct": -5.31
     },
     {
       "date": "2026-12-14",
@@ -2465,7 +3201,10 @@
       "futures_net_oi": -91932,
       "futures_long_oi": 13603,
       "futures_short_oi": 105535,
-      "futures_oi_change": 4721
+      "futures_oi_change": 4721,
+      "taiex": 37028.17,
+      "taiex_change": 213.78,
+      "taiex_change_pct": 0.58
     },
     {
       "date": "2026-12-15",
@@ -2475,7 +3214,10 @@
       "futures_net_oi": -93429,
       "futures_long_oi": 13557,
       "futures_short_oi": 106986,
-      "futures_oi_change": -1497
+      "futures_oi_change": -1497,
+      "taiex": 36102.06,
+      "taiex_change": -926.11,
+      "taiex_change_pct": -2.5
     },
     {
       "date": "2026-12-16",
@@ -2485,7 +3227,10 @@
       "futures_net_oi": -99571,
       "futures_long_oi": 6211,
       "futures_short_oi": 105782,
-      "futures_oi_change": -6142
+      "futures_oi_change": -6142,
+      "taiex": 36866.52,
+      "taiex_change": 764.46,
+      "taiex_change_pct": 2.12
     },
     {
       "date": "2026-12-17",
@@ -2495,7 +3240,10 @@
       "futures_net_oi": -101935,
       "futures_long_oi": 4781,
       "futures_short_oi": 106716,
-      "futures_oi_change": -2364
+      "futures_oi_change": -2364,
+      "taiex": 38267.23,
+      "taiex_change": 1400.71,
+      "taiex_change_pct": 3.8
     },
     {
       "date": "2026-12-18",
@@ -2505,7 +3253,10 @@
       "futures_net_oi": -104631,
       "futures_long_oi": 3820,
       "futures_short_oi": 108451,
-      "futures_oi_change": -2696
+      "taiex": 38437.38,
+      "futures_oi_change": -2696,
+      "taiex_change": 170.15,
+      "taiex_change_pct": 0.44
     }
   ]
 }

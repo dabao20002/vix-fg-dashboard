@@ -184,11 +184,11 @@ body {
   display: none;
 }
 
-/* 趨勢頁：三指標獨立 ON/OFF 開關卡片 */
+/* 趨勢頁／台股頁：四指標獨立 ON/OFF 開關卡片（2×2 網格） */
 .series-switches {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
 }
 
 .series-toggle {
@@ -228,6 +228,11 @@ body {
   border-color: rgba(250, 204, 21, 0.55);
 }
 
+.series-toggle[data-series="taiex"].active,
+.tw-toggle[data-tw-series="taiex"].active {
+  border-color: rgba(45, 212, 191, 0.6);
+}
+
 .switch-top {
   display: flex;
   align-items: center;
@@ -253,6 +258,7 @@ body {
 .swatch-vix { background: #f87171; }
 .swatch-fg { background: #38bdf8; }
 .swatch-sp500 { background: #facc15; }
+.swatch-taiex { background: #2dd4bf; }
 .swatch-margin { background: #f59e0b; }
 .swatch-foreign { background: linear-gradient(90deg, #ef4444 50%, #10b981 50%); }
 .swatch-futures { background: #a78bfa; }
@@ -351,6 +357,8 @@ body {
 .series-toggle[data-series="vix"].active .switch-pill { background: #ef4444; }
 .series-toggle[data-series="fg"].active .switch-pill { background: #0ea5e9; }
 .series-toggle[data-series="sp500"].active .switch-pill { background: #eab308; }
+.series-toggle[data-series="taiex"].active .switch-pill,
+.tw-toggle[data-tw-series="taiex"].active .switch-pill { background: #14b8a6; }
 
 .switch-val {
   font-size: 16px;
@@ -1034,10 +1042,10 @@ body {
     display: none;
   }
 
-  /* 分頁 2（市場情緒趨勢圖）：左欄三指標開關 + 摘要 / 右欄寬版趨勢折線圖 */
+  /* 分頁 2（市場情緒趨勢圖）：左欄四指標 2×2 開關 + 摘要 / 右欄寬版趨勢折線圖 */
   #pageTrend:not([hidden]) {
     display: grid;
-    grid-template-columns: minmax(195px, 29%) 1fr;
+    grid-template-columns: minmax(220px, 34%) 1fr;
     grid-template-rows: auto 1fr;
     grid-template-areas:
       "switches trend"
@@ -1048,7 +1056,7 @@ body {
 
   #pageTrend .series-switches {
     grid-area: switches;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
     gap: 5px;
   }
 
@@ -1110,10 +1118,10 @@ body {
     font-size: 10px;
   }
 
-  /* 分頁 3（台股籌碼）：左欄三指標開關 + 近期明細 / 右欄寬版台股籌碼趨勢圖 */
+  /* 分頁 3（台股籌碼）：左欄四指標 2×2 開關 + 近期明細 / 右欄寬版台股籌碼趨勢圖 */
   #pageTw:not([hidden]) {
     display: grid;
-    grid-template-columns: minmax(220px, 33%) 1fr;
+    grid-template-columns: minmax(235px, 35%) 1fr;
     grid-template-rows: auto 1fr;
     grid-template-areas:
       "twswitches twchart"
@@ -1124,7 +1132,7 @@ body {
 
   #pageTw .tw-switches {
     grid-area: twswitches;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
     gap: 5px;
   }
 

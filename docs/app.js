@@ -23,12 +23,14 @@ const trendVisible = {
   vix: true,
   fg: true,
   sp500: true,
+  taiex: true,
 };
 
 // Page 3 (Taiwan Chips) state
 let selectedTwDays = CONFIG.defaultRangeDays;
 let twChart = null;
 const twVisible = {
+  taiex: true,
   margin: true,
   foreign: true,
   futures: true,
@@ -583,13 +585,31 @@ function renderTrendSwitchValues() {
     document.getElementById("trendValSp500").textContent = formatNumber(lastSp.sp500, 0);
     if (prevSp && prevSp.sp500) {
       const pct = ((Number(lastSp.sp500) - Number(prevSp.sp500)) / Number(prevSp.sp500)) * 100;
-      document.getElementById("trendSubSp500").textContent = `${pct >= 0 ? "+" : ""}${pct.toFixed(1)}% · ${trendVisible.sp500 ? "顯示中" : "已隱藏"}`;
+      document.getElementById("trendSubSp500").textContent = `${pct >= 0 ? "+" : ""}${pct.toFixed(1)}% · ${trendVisible.sp500 ? "ON" : "OFF"}`;
     } else {
-      document.getElementById("trendSubSp500").textContent = trendVisible.sp500 ? "顯示中" : "已隱藏";
+      document.getElementById("trendSubSp500").textContent = trendVisible.sp500 ? "ON" : "OFF";
     }
   } else {
     document.getElementById("trendValSp500").textContent = "--";
     document.getElementById("trendSubSp500").textContent = "尚無資料";
+  }
+
+  // TAIEX 台灣加權指數 (優先由 history.json 找最新非 null，若無則補查 twRecords)
+  const txRecords = allRecords.filter((r) => r.taiex !== null && r.taiex !== undefined);
+  const txSource = txRecords.length ? txRecords : twRecords.filter((r) => r.taiex !== null && r.taiex !== undefined);
+  if (txSource.length) {
+    const lastTx = txSource[txSource.length - 1];
+    const prevTx = txSource.length >= 2 ? txSource[txSource.length - 2] : null;
+    document.getElementById("trendValTaiex").textContent = formatNumber(lastTx.taiex, 0);
+    if (prevTx && prevTx.taiex) {
+      const pct = ((Number(lastTx.taiex) - Number(prevTx.taiex)) / Number(prevTx.taiex)) * 100;
+      document.getElementById("trendSubTaiex").textContent = `${pct >= 0 ? "+" : ""}${pct.toFixed(1)}% · ${trendVisible.taiex ? "ON" : "OFF"}`;
+    } else {
+      document.getElementById("trendSubTaiex").textContent = trendVisible.taiex ? "ON" : "OFF";
+    }
+  } else {
+    document.getElementById("trendValTaiex").textContent = "--";
+    document.getElementById("trendSubTaiex").textContent = "尚無資料";
   }
 }
 
@@ -603,6 +623,9 @@ function renderTrendSummary(records) {
   const spList = records
     .map((r) => (r.sp500 !== null && r.sp500 !== undefined ? Number(r.sp500) : NaN))
     .filter((v) => !Number.isNaN(v));
+  const txList = records
+    .map((r) => (r.taiex !== null && r.taiex !== undefined ? Number(r.taiex) : NaN))
+    .filter((v) => !Number.isNaN(v));
 
   document.getElementById("sumVix").textContent = vixList.length
     ? `${Math.min(...vixList).toFixed(2)} ~ ${Math.max(...vixList).toFixed(2)}`
@@ -613,6 +636,12 @@ function renderTrendSummary(records) {
   document.getElementById("sumSp500").textContent = spList.length
     ? `${formatNumber(Math.min(...spList), 0)} ~ ${formatNumber(Math.max(...spList), 0)}`
     : "--";
+  const sumTxEl = document.getElementById("sumTaiex");
+  if (sumTxEl) {
+    sumTxEl.textContent = txList.length
+      ? `${formatNumber(Math.min(...txList), 0)} ~ ${formatNumber(Math.max(...txList), 0)}`
+      : "--";
+  }
 }
 
 function renderTrendChart() {
@@ -635,33 +664,45 @@ function renderTrendChart() {
   const spData = records.map((r) =>
     r.sp500 !== null && r.sp500 !== undefined ? Number(r.sp500) : null
   );
+  const taiexData = records.map((r) =>
+    r.taiex !== null && r.taiex !== undefined ? Number(r.taiex) : null
+  );
 
-  // 動態計算邊距：依目前開啟的 Y 軸數量與橫/直螢幕寬度自動調整，確保零重疊
+  // 動態計算邊距：2 左軸 (F&G + VIX) × 2 右軸 (S&P 500 + TAIEX)
   const showFg = trendVisible.fg;
   const showVix = trendVisible.vix;
   const showSp = trendVisible.sp500;
+  const showTaiex = trendVisible.taiex;
   const isWide = container.clientWidth >= 430;
 
-  const gridLeft = showFg ? (isWide ? 38 : 34) : 12;
-  let gridRight = 14;
-  let spAxisOffset = 0;
-  if (showVix && showSp) {
-    gridRight = isWide ? 86 : 74;
-    spAxisOffset = isWide ? 40 : 34;
-  } else if (showSp) {
-    gridRight = isWide ? 48 : 44;
-    spAxisOffset = 0;
-  } else if (showVix) {
-    gridRight = isWide ? 38 : 34;
+  let gridLeft = 12;
+  let vixOffset = 0;
+  if (showFg && showVix) {
+    gridLeft = isWide ? 66 : 58;
+    vixOffset = isWide ? 32 : 28;
+  } else if (showFg || showVix) {
+    gridLeft = isWide ? 36 : 32;
   }
 
-  // VIX 與 S&P 500 合理範圍
+  let gridRight = 14;
+  let taiexOffset = 0;
+  if (showSp && showTaiex) {
+    gridRight = isWide ? 86 : 74;
+    taiexOffset = isWide ? 42 : 36;
+  } else if (showSp || showTaiex) {
+    gridRight = isWide ? 46 : 40;
+  }
+
   const vixMin = Math.max(8, Math.floor(Math.min(...vixData) - 2));
   const vixMax = Math.ceil(Math.max(...vixData) + 2);
 
   const validSp = spData.filter((v) => v !== null);
   const spMin = validSp.length ? Math.floor((Math.min(...validSp) * 0.985) / 50) * 50 : 5000;
-  const spMax = validSp.length ? Math.ceil((Math.max(...validSp) * 1.015) / 50) * 50 : 7000;
+  const spMax = validSp.length ? Math.ceil((Math.max(...validSp) * 1.015) / 50) * 50 : 7500;
+
+  const validTx = taiexData.filter((v) => v !== null);
+  const txMin = validTx.length ? Math.floor((Math.min(...validTx) * 0.98) / 500) * 500 : 20000;
+  const txMax = validTx.length ? Math.ceil((Math.max(...validTx) * 1.02) / 500) * 500 : 40000;
 
   const series = [];
   if (showFg) {
@@ -677,7 +718,7 @@ function renderTrendChart() {
       itemStyle: { color: "#38bdf8" },
       areaStyle: {
         color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-          { offset: 0, color: "rgba(56, 189, 248, 0.16)" },
+          { offset: 0, color: "rgba(56, 189, 248, 0.14)" },
           { offset: 1, color: "rgba(56, 189, 248, 0.0)" },
         ]),
       },
@@ -706,8 +747,22 @@ function renderTrendChart() {
       showSymbol: false,
       symbolSize: 5,
       smooth: 0.1,
-      lineStyle: { color: "#facc15", width: 2.2 },
+      lineStyle: { color: "#facc15", width: 2.1 },
       itemStyle: { color: "#facc15" },
+    });
+  }
+  if (showTaiex) {
+    series.push({
+      name: "TAIEX",
+      type: "line",
+      yAxisIndex: 3,
+      data: taiexData,
+      connectNulls: true,
+      showSymbol: false,
+      symbolSize: 5,
+      smooth: 0.1,
+      lineStyle: { color: "#2dd4bf", width: 2.1 },
+      itemStyle: { color: "#2dd4bf" },
     });
   }
 
@@ -760,7 +815,10 @@ function renderTrendChart() {
               const z = classifyFG(Number(p.value));
               return `<div><span style="color:#38bdf8">●</span> F&amp;G：<b>${Number(p.value).toFixed(1)}</b> <span style="color:#94a3b8">(${z.zh})</span></div>`;
             }
-            return `<div><span style="color:#facc15">●</span> S&amp;P 500：<b>${formatNumber(p.value, 2)}</b></div>`;
+            if (p.seriesName === "S&P 500") {
+              return `<div><span style="color:#facc15">●</span> S&amp;P 500：<b>${formatNumber(p.value, 2)}</b></div>`;
+            }
+            return `<div><span style="color:#2dd4bf">●</span> 加權 TAIEX：<b>${formatNumber(p.value, 2)}</b></div>`;
           })
           .filter(Boolean)
           .join("");
@@ -777,7 +835,6 @@ function renderTrendChart() {
         color: "#94a3b8",
         fontSize: 9.5,
         formatter: (val) => {
-          // 顯示 MM/DD，跨年 1Y 顯示 YY/MM
           if (selectedTrendDays >= 365) {
             return `${val.slice(2, 4)}/${val.slice(5, 7)}`;
           }
@@ -787,49 +844,51 @@ function renderTrendChart() {
     },
     yAxis: [
       {
-        // Index 0: CNN F&G (Left)
+        // Index 0: CNN F&G (Left inner)
         type: "value",
         name: showFg ? "F&G" : "",
         nameGap: 10,
-        nameTextStyle: { color: "#38bdf8", fontSize: 9.5, fontWeight: 700, align: "left" },
+        nameTextStyle: { color: "#38bdf8", fontSize: 9, fontWeight: 700, align: "center" },
         position: "left",
+        offset: 0,
         min: 0,
         max: 100,
         interval: 25,
         show: showFg,
         axisLine: { show: showFg, lineStyle: { color: "rgba(56, 189, 248, 0.45)" } },
-        axisLabel: { color: "#7dd3fc", fontSize: 9.5, margin: 5 },
+        axisLabel: { color: "#7dd3fc", fontSize: 9, margin: 4 },
         splitLine: {
           show: true,
           lineStyle: { color: "rgba(148, 163, 184, 0.12)", type: "dashed" },
         },
       },
       {
-        // Index 1: VIX (Right inner)
+        // Index 1: VIX (Left outer)
         type: "value",
         name: showVix ? "VIX" : "",
         nameGap: 10,
-        nameTextStyle: { color: "#f87171", fontSize: 9.5, fontWeight: 700, align: "center" },
-        position: "right",
-        offset: 0,
+        nameTextStyle: { color: "#f87171", fontSize: 9, fontWeight: 700, align: "right" },
+        position: "left",
+        offset: vixOffset,
         min: vixMin,
         max: vixMax,
+        splitNumber: 4,
         show: showVix,
         axisLine: { show: showVix, lineStyle: { color: "rgba(248, 113, 113, 0.45)" } },
-        axisLabel: { color: "#fca5a5", fontSize: 9.5, margin: 5 },
+        axisLabel: { color: "#fca5a5", fontSize: 9, margin: 4 },
         splitLine: {
           show: !showFg,
           lineStyle: { color: "rgba(148, 163, 184, 0.12)", type: "dashed" },
         },
       },
       {
-        // Index 2: S&P 500 (Right outer)
+        // Index 2: S&P 500 (Right inner)
         type: "value",
         name: showSp ? "SP500" : "",
         nameGap: 10,
-        nameTextStyle: { color: "#facc15", fontSize: 9.5, fontWeight: 700, align: "left" },
+        nameTextStyle: { color: "#facc15", fontSize: 9, fontWeight: 700, align: "center" },
         position: "right",
-        offset: spAxisOffset,
+        offset: 0,
         min: spMin,
         max: spMax,
         splitNumber: 4,
@@ -837,12 +896,36 @@ function renderTrendChart() {
         axisLine: { show: showSp, lineStyle: { color: "rgba(250, 204, 21, 0.45)" } },
         axisLabel: {
           color: "#fde047",
-          fontSize: 9,
-          margin: 5,
+          fontSize: 8.5,
+          margin: 4,
           formatter: (val) => `${Math.round(val)}`,
         },
         splitLine: {
           show: !showFg && !showVix,
+          lineStyle: { color: "rgba(148, 163, 184, 0.12)", type: "dashed" },
+        },
+      },
+      {
+        // Index 3: TAIEX 台灣加權指數 (Right outer)
+        type: "value",
+        name: showTaiex ? "TAIEX" : "",
+        nameGap: 10,
+        nameTextStyle: { color: "#2dd4bf", fontSize: 9, fontWeight: 700, align: "left" },
+        position: "right",
+        offset: taiexOffset,
+        min: txMin,
+        max: txMax,
+        splitNumber: 4,
+        show: showTaiex,
+        axisLine: { show: showTaiex, lineStyle: { color: "rgba(45, 212, 191, 0.48)" } },
+        axisLabel: {
+          color: "#5eead4",
+          fontSize: 8.5,
+          margin: 4,
+          formatter: (val) => `${(val / 1000).toFixed(1)}k`,
+        },
+        splitLine: {
+          show: !showFg && !showVix && !showSp,
           lineStyle: { color: "rgba(148, 163, 184, 0.12)", type: "dashed" },
         },
       },
@@ -853,10 +936,30 @@ function renderTrendChart() {
   trendChart.setOption(option, true);
 }
 
-// --- 渲染分頁 3：台股籌碼（融資餘額 / 外資買賣超 / 外資台指期未平倉） ---
+// --- 渲染分頁 3：台股籌碼（加權 TAIEX / 融資餘額 / 外資買賣超 / 外資台指期未平倉） ---
 function renderTwKPIs() {
   if (!twRecords.length) return;
   const latest = twRecords[twRecords.length - 1];
+
+  // 0. 台灣加權指數 TAIEX
+  const txValEl = document.getElementById("twValTaiex");
+  const txSubEl = document.getElementById("twSubTaiex");
+  const latestTxRec = [...twRecords]
+    .reverse()
+    .find((r) => r.taiex !== null && r.taiex !== undefined);
+  if (txValEl && txSubEl) {
+    if (latestTxRec) {
+      const txVal = Number(latestTxRec.taiex);
+      const txPct = Number(latestTxRec.taiex_change_pct || 0);
+      txValEl.textContent = formatNumber(txVal, 0);
+      txValEl.className = `switch-val ${txPct > 0 ? "tw-pos" : txPct < 0 ? "tw-neg" : ""}`;
+      txSubEl.textContent = `${txPct >= 0 ? "+" : ""}${txPct.toFixed(2)}% · ${twVisible.taiex ? "ON" : "OFF"}`;
+      txSubEl.className = `switch-sub ${txPct > 0 ? "tw-pos" : txPct < 0 ? "tw-neg" : ""}`;
+    } else {
+      txValEl.textContent = "--";
+      txSubEl.textContent = "尚無資料";
+    }
+  }
 
   // 1. 每日融資餘額 (億元) — 若當日尚未公布（16:30~21:00），改顯示最近一筆並標註日期
   const marginValEl = document.getElementById("twValMargin");
@@ -920,6 +1023,9 @@ function renderTwChart() {
   if (!records.length) return;
 
   const dates = records.map((r) => r.date);
+  const taiexData = records.map((r) =>
+    r.taiex !== null && r.taiex !== undefined ? Number(r.taiex) : null
+  );
   const marginData = records.map((r) =>
     r.margin_balance_billion !== null && r.margin_balance_billion !== undefined
       ? Number(r.margin_balance_billion)
@@ -942,17 +1048,27 @@ function renderTwChart() {
       : null
   );
 
+  // 2 左軸 (融資餘額 + TAIEX) × 2 右軸 (外資買賣超 + 台指期未平倉)
   const showMargin = twVisible.margin;
+  const showTaiex = twVisible.taiex;
   const showForeign = twVisible.foreign;
   const showFutures = twVisible.futures;
   const isWide = container.clientWidth >= 430;
 
-  const gridLeft = showMargin ? (isWide ? 44 : 38) : 14;
+  let gridLeft = 14;
+  let taiexOffset = 0;
+  if (showMargin && showTaiex) {
+    gridLeft = isWide ? 82 : 70;
+    taiexOffset = isWide ? 40 : 34;
+  } else if (showMargin || showTaiex) {
+    gridLeft = isWide ? 44 : 38;
+  }
+
   let gridRight = 14;
   let futuresOffset = 0;
   if (showForeign && showFutures) {
-    gridRight = isWide ? 88 : 76;
-    futuresOffset = isWide ? 42 : 34;
+    gridRight = isWide ? 84 : 72;
+    futuresOffset = isWide ? 40 : 34;
   } else if (showFutures) {
     gridRight = isWide ? 48 : 42;
   } else if (showForeign) {
@@ -963,6 +1079,10 @@ function renderTwChart() {
   const marginMin = validMargin.length ? Math.floor((Math.min(...validMargin) - 20) / 20) * 20 : 3000;
   const marginMax = validMargin.length ? Math.ceil((Math.max(...validMargin) + 20) / 20) * 20 : 4500;
 
+  const validTx = taiexData.filter((v) => v !== null);
+  const txMin = validTx.length ? Math.floor((Math.min(...validTx) * 0.98) / 500) * 500 : 20000;
+  const txMax = validTx.length ? Math.ceil((Math.max(...validTx) * 1.02) / 500) * 500 : 40000;
+
   const validFutures = futuresData.filter((v) => v !== null);
   const futMin = validFutures.length ? Math.floor((Math.min(...validFutures) - 3000) / 5000) * 5000 : -120000;
   const futMax = validFutures.length ? Math.ceil((Math.max(...validFutures) + 3000) / 5000) * 5000 : 10000;
@@ -972,7 +1092,7 @@ function renderTwChart() {
     series.push({
       name: "外資買賣超",
       type: "bar",
-      yAxisIndex: 1,
+      yAxisIndex: 2,
       data: foreignData,
       barMaxWidth: selectedTwDays >= 180 ? 4 : 10,
       z: 2,
@@ -988,24 +1108,39 @@ function renderTwChart() {
       showSymbol: false,
       symbolSize: 5,
       smooth: 0.15,
-      lineStyle: { color: "#f59e0b", width: 2.2 },
+      lineStyle: { color: "#f59e0b", width: 2.1 },
       itemStyle: { color: "#f59e0b" },
       z: 4,
+    });
+  }
+  if (showTaiex) {
+    series.push({
+      name: "TAIEX",
+      type: "line",
+      yAxisIndex: 1,
+      data: taiexData,
+      connectNulls: true,
+      showSymbol: false,
+      symbolSize: 5,
+      smooth: 0.1,
+      lineStyle: { color: "#2dd4bf", width: 2.2 },
+      itemStyle: { color: "#2dd4bf" },
+      z: 5,
     });
   }
   if (showFutures) {
     series.push({
       name: "台指期未平倉",
       type: "line",
-      yAxisIndex: 2,
+      yAxisIndex: 3,
       data: futuresData,
       connectNulls: true,
       showSymbol: false,
       symbolSize: 5,
       smooth: 0.15,
-      lineStyle: { color: "#a78bfa", width: 2.2 },
+      lineStyle: { color: "#a78bfa", width: 2.1 },
       itemStyle: { color: "#a78bfa" },
-      z: 5,
+      z: 6,
     });
   }
 
@@ -1034,7 +1169,7 @@ function renderTwChart() {
         shadowStyle: { color: "rgba(148, 163, 184, 0.08)" },
       },
       backgroundColor: "rgba(15, 23, 42, 0.96)",
-      borderColor: "rgba(167, 139, 250, 0.45)",
+      borderColor: "rgba(45, 212, 191, 0.45)",
       borderWidth: 1,
       textStyle: { color: "#f1f5f9", fontSize: 12 },
       formatter: (params) => {
@@ -1045,6 +1180,11 @@ function renderTwChart() {
           .map((p) => {
             const rawVal = typeof p.value === "object" && p.value !== null ? p.value.value : p.value;
             if (rawVal === null || rawVal === undefined) return "";
+            if (p.seriesName === "TAIEX") {
+              const pct = rec && rec.taiex_change_pct !== undefined ? Number(rec.taiex_change_pct) : null;
+              const pctStr = pct !== null ? ` (${pct >= 0 ? "+" : ""}${pct.toFixed(2)}%)` : "";
+              return `<div><span style="color:#2dd4bf">●</span> 加權 TAIEX：<b>${formatNumber(rawVal, 2)}</b><span style="color:#94a3b8">${pctStr}</span></div>`;
+            }
             if (p.seriesName === "融資餘額") {
               const chg = rec && rec.margin_change_billion !== null ? Number(rec.margin_change_billion) : null;
               const chgStr = chg !== null ? ` (${chg >= 0 ? "+" : ""}${chg.toFixed(1)}億)` : "";
@@ -1080,24 +1220,41 @@ function renderTwChart() {
     },
     yAxis: [
       {
-        // 0: 融資餘額 (億元, Left)
+        // 0: 融資餘額 (億元, Left inner)
         type: "value",
-        name: showMargin ? "融資(億)" : "",
+        name: showMargin ? "融資" : "",
         nameGap: 10,
-        nameTextStyle: { color: "#f59e0b", fontSize: 9, fontWeight: 700, align: "left" },
+        nameTextStyle: { color: "#f59e0b", fontSize: 9, fontWeight: 700, align: "center" },
         position: "left",
+        offset: 0,
         min: marginMin,
         max: marginMax,
         splitNumber: 4,
         show: showMargin,
         axisLine: { show: showMargin, lineStyle: { color: "rgba(245, 158, 11, 0.45)" } },
-        axisLabel: { color: "#fcd34d", fontSize: 9, margin: 4, formatter: (v) => `${Math.round(v)}` },
+        axisLabel: { color: "#fcd34d", fontSize: 8.5, margin: 4, formatter: (v) => `${Math.round(v)}` },
         splitLine: { show: true, lineStyle: { color: "rgba(148, 163, 184, 0.12)", type: "dashed" } },
       },
       {
-        // 1: 外資買賣超 (億元, Right inner)
+        // 1: TAIEX 台灣加權指數 (Left outer)
         type: "value",
-        name: showForeign ? "外資(億)" : "",
+        name: showTaiex ? "TAIEX" : "",
+        nameGap: 10,
+        nameTextStyle: { color: "#2dd4bf", fontSize: 9, fontWeight: 700, align: "right" },
+        position: "left",
+        offset: taiexOffset,
+        min: txMin,
+        max: txMax,
+        splitNumber: 4,
+        show: showTaiex,
+        axisLine: { show: showTaiex, lineStyle: { color: "rgba(45, 212, 191, 0.48)" } },
+        axisLabel: { color: "#5eead4", fontSize: 8.5, margin: 4, formatter: (v) => `${(v / 1000).toFixed(1)}k` },
+        splitLine: { show: !showMargin, lineStyle: { color: "rgba(148, 163, 184, 0.12)", type: "dashed" } },
+      },
+      {
+        // 2: 外資買賣超 (億元, Right inner)
+        type: "value",
+        name: showForeign ? "外資" : "",
         nameGap: 10,
         nameTextStyle: { color: "#f87171", fontSize: 9, fontWeight: 700, align: "center" },
         position: "right",
@@ -1105,13 +1262,13 @@ function renderTwChart() {
         splitNumber: 4,
         show: showForeign,
         axisLine: { show: showForeign, lineStyle: { color: "rgba(248, 113, 113, 0.45)" } },
-        axisLabel: { color: "#fca5a5", fontSize: 9, margin: 4, formatter: (v) => `${Math.round(v)}` },
-        splitLine: { show: !showMargin, lineStyle: { color: "rgba(148, 163, 184, 0.12)", type: "dashed" } },
+        axisLabel: { color: "#fca5a5", fontSize: 8.5, margin: 4, formatter: (v) => `${Math.round(v)}` },
+        splitLine: { show: !showMargin && !showTaiex, lineStyle: { color: "rgba(148, 163, 184, 0.12)", type: "dashed" } },
       },
       {
-        // 2: 外資台指期未平倉 (口, Right outer)
+        // 3: 外資台指期未平倉 (口, Right outer)
         type: "value",
-        name: showFutures ? "期貨(口)" : "",
+        name: showFutures ? "期貨" : "",
         nameGap: 10,
         nameTextStyle: { color: "#a78bfa", fontSize: 9, fontWeight: 700, align: "left" },
         position: "right",
@@ -1123,11 +1280,11 @@ function renderTwChart() {
         axisLine: { show: showFutures, lineStyle: { color: "rgba(167, 139, 250, 0.48)" } },
         axisLabel: {
           color: "#c4b5fd",
-          fontSize: 9,
+          fontSize: 8.5,
           margin: 4,
           formatter: (v) => `${(v / 1000).toFixed(0)}k`,
         },
-        splitLine: { show: !showMargin && !showForeign, lineStyle: { color: "rgba(148, 163, 184, 0.12)", type: "dashed" } },
+        splitLine: { show: !showMargin && !showTaiex && !showForeign, lineStyle: { color: "rgba(148, 163, 184, 0.12)", type: "dashed" } },
       },
     ],
     series,

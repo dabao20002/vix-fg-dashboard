@@ -241,6 +241,77 @@ def fetch_twse_foreign_net_day(iso_date: str) -> float | None:
     return round(total_twd / 100000000.0, 2)
 
 
+def fetch_taiex_yahoo() -> dict[str, float]:
+    """Fetch up to 2 years of daily Taiwan Weighted Index (TAIEX / ^TWII) closes."""
+    url = "https://query1.finance.yahoo.com/v8/finance/chart/%5ETWII?range=2y&interval=1d"
+    payload = _get_json_with_retry(url)
+    result = payload["chart"]["result"][0]
+    timestamps = result.get("timestamp") or []
+    closes = result["indicators"]["quote"][0].get("close") or []
+
+    taiex_map: dict[str, float] = {}
+    for ts, close in zip(timestamps, closes):
+        if ts is None or close is None:
+            continue
+        date_str = datetime.fromtimestamp(float(ts), tz=TW_TZ).strftime("%Y-%m-%d")
+        taiex_map[date_str] = round(float(close), 2)
+
+    meta = result.get("meta") or {}
+    market_price = meta.get("regularMarketPrice")
+    market_time = meta.get("regularMarketTime")
+    if market_price is not None and market_time is not None:
+        latest_date = datetime.fromtimestamp(float(market_time), tz=TW_TZ).strftime("%Y-%m-%d")
+        taiex_map[latest_date] = round(float(market_price), 2)
+
+    logger.info("Fetched %d TAIEX daily records from Yahoo Finance.", len(taiex_map))
+    return taiex_map
+
+
+def fetch_taiex_twse_month(year: int, month: int) -> dict[str, float]:
+    """Fallback: Fetch official TWSE FMTQIK monthly TAIEX close index."""
+    ymd = f"{year:04d}{month:02d}01"
+    url = f"https://www.twse.com.tw/rwd/zh/afterTrading/FMTQIK?date={ymd}&response=json"
+    payload = _get_json_with_retry(url)
+    if payload.get("stat") != "OK":
+        return {}
+    out: dict[str, float] = {}
+    for row in payload.get("data") or []:
+        if len(row) < 5:
+            continue
+        parts = str(row[0]).strip().split("/")
+        if len(parts) != 3:
+            continue
+        try:
+            iso = f"{int(parts[0]) + 1911:04d}-{int(parts[1]):02d}-{int(parts[2]):02d}"
+            val = _parse_num(row[4])
+            if val is not None:
+                out[iso] = round(val, 2)
+        except ValueError:
+            continue
+    return out
+
+
+def fetch_taiex() -> tuple[dict[str, float], str]:
+    try:
+        data = fetch_taiex_yahoo()
+        if data:
+            return data, "yahoo_finance"
+    except Exception as exc:
+        logger.warning("Yahoo Finance TAIEX failed, falling back to TWSE FMTQIK: %s", exc)
+
+    # Fallback: fetch current & previous month from TWSE FMTQIK
+    now = datetime.now(TW_TZ)
+    data: dict[str, float] = {}
+    for offset in (0, 1):
+        y = now.year if now.month - offset >= 1 else now.year - 1
+        m = now.month - offset if now.month - offset >= 1 else 12 + (now.month - offset)
+        try:
+            data.update(fetch_taiex_twse_month(y, m))
+        except Exception as exc:
+            logger.warning("TWSE FMTQIK failed for %04d-%02d: %s", y, m, exc)
+    return data, "twse_fmtqik" if data else "unavailable"
+
+
 def load_existing_tw_history() -> dict[str, dict[str, Any]]:
     if not TW_HISTORY_JSON.exists():
         return {}
@@ -270,6 +341,7 @@ def run_fetch(backfill_days: int = 375, force_backfill: bool = False) -> dict[st
         start_dt = today_tw - timedelta(days=backfill_days)
 
     taifex_map = fetch_taifex_txf_foreign_oi(start_dt, today_tw)
+    taiex_map, taiex_source = fetch_taiex()
 
     # Determine trading dates needing TWSE fetches:
     # Check BOTH newly fetched TAIFEX trading days AND any existing records still missing margin/foreign
@@ -345,23 +417,38 @@ def run_fetch(backfill_days: int = 375, force_backfill: bool = False) -> dict[st
         if idx < len(dates_to_fetch) - 1:
             time.sleep(0.45)
 
-    # Also update futures OI on any dates already in existing
+    # Also update futures OI and TAIEX on any dates already in existing
     for d, oi_info in taifex_map.items():
         if d in existing:
             existing[d]["futures_net_oi"] = oi_info["futures_net_oi"]
             existing[d]["futures_long_oi"] = oi_info["futures_long_oi"]
             existing[d]["futures_short_oi"] = oi_info["futures_short_oi"]
 
+    for d, rec in existing.items():
+        if d in taiex_map:
+            rec["taiex"] = taiex_map[d]
+        elif "taiex" not in rec:
+            rec["taiex"] = None
+
     merged = [existing[d] for d in sorted(existing.keys())]
     if not merged:
         raise RuntimeError("No Taiwan market records fetched from TWSE/TAIFEX.")
 
-    # Compute futures_net_oi_change day-over-day
+    # Compute futures_net_oi_change and taiex_change day-over-day
     for i, rec in enumerate(merged):
         if i > 0 and rec.get("futures_net_oi") is not None and merged[i - 1].get("futures_net_oi") is not None:
             rec["futures_oi_change"] = int(rec["futures_net_oi"]) - int(merged[i - 1]["futures_net_oi"])
         else:
             rec["futures_oi_change"] = 0
+
+        if i > 0 and rec.get("taiex") is not None and merged[i - 1].get("taiex") is not None:
+            prev_tx = float(merged[i - 1]["taiex"])
+            chg = round(float(rec["taiex"]) - prev_tx, 2)
+            rec["taiex_change"] = chg
+            rec["taiex_change_pct"] = round((chg / prev_tx) * 100.0, 2) if prev_tx else 0.0
+        else:
+            rec["taiex_change"] = 0.0
+            rec["taiex_change_pct"] = 0.0
 
     now_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -371,6 +458,7 @@ def run_fetch(backfill_days: int = 375, force_backfill: bool = False) -> dict[st
             "margin_balance": "TWSE MI_MARGN",
             "foreign_net": "TWSE BFI82U",
             "futures_oi": "TAIFEX TXF",
+            "taiex": taiex_source,
         },
         "count": len(merged),
         "records": merged,
@@ -398,6 +486,8 @@ def run_fetch(backfill_days: int = 375, force_backfill: bool = False) -> dict[st
 
     csv_fields = [
         "date",
+        "taiex",
+        "taiex_change",
         "margin_balance_billion",
         "margin_change_billion",
         "foreign_net_billion",
@@ -413,9 +503,10 @@ def run_fetch(backfill_days: int = 375, force_backfill: bool = False) -> dict[st
             writer.writerow({k: r.get(k) for k in csv_fields})
 
     logger.info(
-        "Saved %d TW records. Latest (%s): 融資=%s億 (%s億), 外資買賣超=%s億, 台指期未平倉=%s口 (%s口)",
+        "Saved %d TW records. Latest (%s): 加權=%s, 融資=%s億 (%s億), 外資買賣超=%s億, 台指期未平倉=%s口 (%s口)",
         len(merged),
         latest_rec["date"],
+        latest_rec.get("taiex"),
         latest_rec.get("margin_balance_billion"),
         latest_rec.get("margin_change_billion"),
         latest_rec.get("foreign_net_billion"),

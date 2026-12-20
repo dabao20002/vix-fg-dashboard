@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>VIX × CNN Fear &amp; Greed 儀表板</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="stylesheet" href="./style.css?v=20261219" />
+  <link rel="stylesheet" href="./style.css?v=20261220" />
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
 </head>
 <body>
@@ -168,7 +168,7 @@
 
     <!-- ==================== 分頁 2：市場情緒趨勢圖 ==================== -->
     <main id="pageTrend" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnTrend" hidden>
-      <!-- 三條線各自 ON/OFF 開關卡片（含最新數值） -->
+      <!-- 四條線各自 ON/OFF 開關卡片（含最新數值） -->
       <section class="series-switches" aria-label="線條顯示開關">
         <button class="series-toggle active" id="toggleVix" data-series="vix" aria-pressed="true">
           <div class="switch-top">
@@ -196,6 +196,15 @@
           <div class="switch-val" id="trendValSp500">--</div>
           <div class="switch-sub" id="trendSubSp500">ON</div>
         </button>
+
+        <button class="series-toggle active" id="toggleTaiex" data-series="taiex" aria-pressed="true">
+          <div class="switch-top">
+            <span class="series-name"><i class="line-swatch swatch-taiex"></i>加權 TAIEX</span>
+            <span class="switch-pill"><i class="switch-knob"></i></span>
+          </div>
+          <div class="switch-val" id="trendValTaiex">--</div>
+          <div class="switch-sub" id="trendSubTaiex">ON</div>
+        </button>
       </section>
 
       <!-- 主趨勢折線圖卡片 -->
@@ -203,7 +212,7 @@
         <div class="chart-header">
           <div>
             <h2 class="chart-title">市場情緒趨勢圖</h2>
-            <p class="chart-subtitle">X: 日期 &nbsp;·&nbsp; Y: VIX / F&amp;G / S&amp;P 500</p>
+            <p class="chart-subtitle">X: 日期 &nbsp;·&nbsp; Y: VIX / F&amp;G / S&amp;P 500 / TAIEX</p>
           </div>
           <span class="point-count" id="trendPointCount">-- 日</span>
         </div>
@@ -240,14 +249,27 @@
             <span class="summary-label"><i class="line-swatch swatch-sp500"></i>S&amp;P 500 區間</span>
             <span class="summary-range" id="sumSp500">--</span>
           </div>
+          <div class="summary-item">
+            <span class="summary-label"><i class="line-swatch swatch-taiex"></i>加權 TAIEX 區間</span>
+            <span class="summary-range" id="sumTaiex">--</span>
+          </div>
         </div>
       </section>
     </main>
 
     <!-- ==================== 分頁 3：台股籌碼（證交所 / 期交所） ==================== -->
     <main id="pageTw" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnTw" hidden>
-      <!-- 三項指標卡片兼 ON/OFF 圖表開關 -->
+      <!-- 四項指標卡片兼 ON/OFF 圖表開關 -->
       <section class="series-switches tw-switches" aria-label="台股籌碼指標與顯示開關">
+        <button class="series-toggle tw-toggle active" id="toggleTwTaiex" data-tw-series="taiex" aria-pressed="true">
+          <div class="switch-top">
+            <span class="series-name"><i class="line-swatch swatch-taiex"></i>加權 TAIEX</span>
+            <span class="switch-pill"><i class="switch-knob"></i></span>
+          </div>
+          <div class="switch-val" id="twValTaiex">--</div>
+          <div class="switch-sub" id="twSubTaiex">--</div>
+        </button>
+
         <button class="series-toggle tw-toggle active" id="toggleTwMargin" data-tw-series="margin" aria-pressed="true">
           <div class="switch-top">
             <span class="series-name"><i class="line-swatch swatch-margin"></i>融資餘額</span>
@@ -281,7 +303,7 @@
         <div class="chart-header">
           <div>
             <h2 class="chart-title">台股籌碼趨勢圖</h2>
-            <p class="chart-subtitle">TWSE 上市融資・外資買賣超 &nbsp;·&nbsp; TAIFEX 外資台指期未平倉</p>
+            <p class="chart-subtitle">TAIEX・上市融資・外資買賣超・外資台指期未平倉</p>
           </div>
           <span class="point-count" id="twPointCount">-- 日</span>
         </div>
@@ -325,6 +347,6 @@
     <div id="toast" class="toast hidden" role="status"></div>
   </div>
 
-  <script src="./app.js?v=20261219"></script>
+  <script src="./app.js?v=20261220"></script>
 </body>
 </html>

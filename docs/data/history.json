@@ -1,9 +1,10 @@
 {
-  "updated_at": "2026-12-18T21:59:19Z",
+  "updated_at": "2026-12-20T09:33:05Z",
   "sources": {
     "vix": "yahoo_finance",
     "fg": "cnn_dataviz",
-    "sp500": "yahoo_finance"
+    "sp500": "yahoo_finance",
+    "taiex": "yahoo_finance"
   },
   "count": 279,
   "records": [
@@ -12,1953 +13,2232 @@
       "vix": 17.6,
       "fg_score": 29.94,
       "fg_rating": "fear",
-      "sp500": 6832.43
+      "sp500": 6832.43,
+      "taiex": 27869.51
     },
     {
       "date": "2025-11-11",
       "vix": 17.28,
       "fg_score": 30.46,
       "fg_rating": "fear",
-      "sp500": 6846.61
+      "sp500": 6846.61,
+      "taiex": 27784.95
     },
     {
       "date": "2025-11-12",
       "vix": 17.51,
       "fg_score": 34.57,
       "fg_rating": "fear",
-      "sp500": 6850.92
+      "sp500": 6850.92,
+      "taiex": 27947.09
     },
     {
       "date": "2025-11-13",
       "vix": 20.0,
       "fg_score": 24.54,
       "fg_rating": "extreme fear",
-      "sp500": 6737.49
+      "sp500": 6737.49,
+      "taiex": 27903.56
     },
     {
       "date": "2025-11-14",
       "vix": 19.83,
       "fg_score": 22.06,
       "fg_rating": "extreme fear",
-      "sp500": 6734.11
+      "sp500": 6734.11,
+      "taiex": 27397.5
     },
     {
       "date": "2025-11-17",
       "vix": 22.38,
       "fg_score": 11.64,
       "fg_rating": "extreme fear",
-      "sp500": 6672.41
+      "sp500": 6672.41,
+      "taiex": 27447.31
     },
     {
       "date": "2025-11-18",
       "vix": 24.69,
       "fg_score": 8.9,
       "fg_rating": "extreme fear",
-      "sp500": 6617.32
+      "sp500": 6617.32,
+      "taiex": 26756.12
     },
     {
       "date": "2025-11-19",
       "vix": 23.66,
       "fg_score": 7.86,
       "fg_rating": "extreme fear",
-      "sp500": 6642.16
+      "sp500": 6642.16,
+      "taiex": 26580.12
     },
     {
       "date": "2025-11-20",
       "vix": 26.42,
       "fg_score": 5.17,
       "fg_rating": "extreme fear",
-      "sp500": 6538.76
+      "sp500": 6538.76,
+      "taiex": 27426.36
     },
     {
       "date": "2025-11-21",
       "vix": 23.43,
       "fg_score": 5.66,
       "fg_rating": "extreme fear",
-      "sp500": 6602.99
+      "sp500": 6602.99,
+      "taiex": 26434.94
     },
     {
       "date": "2025-11-24",
       "vix": 20.52,
       "fg_score": 13.69,
       "fg_rating": "extreme fear",
-      "sp500": 6705.12
+      "sp500": 6705.12,
+      "taiex": 26504.24
     },
     {
       "date": "2025-11-25",
       "vix": 18.56,
       "fg_score": 15.03,
       "fg_rating": "extreme fear",
-      "sp500": 6765.88
+      "sp500": 6765.88,
+      "taiex": 26912.17
     },
     {
       "date": "2025-11-26",
       "vix": 17.19,
       "fg_score": 17.66,
       "fg_rating": "extreme fear",
-      "sp500": 6812.61
+      "sp500": 6812.61,
+      "taiex": 27409.54
     },
     {
       "date": "2025-11-28",
       "vix": 16.35,
       "fg_score": 21.77,
       "fg_rating": "extreme fear",
-      "sp500": 6849.09
+      "sp500": 6849.09,
+      "taiex": 27626.48
     },
     {
       "date": "2025-12-01",
       "vix": 17.24,
       "fg_score": 22.09,
       "fg_rating": "extreme fear",
-      "sp500": 6812.63
+      "sp500": 6812.63,
+      "taiex": 27342.53
     },
     {
       "date": "2025-12-02",
       "vix": 16.59,
       "fg_score": 23.26,
       "fg_rating": "extreme fear",
-      "sp500": 6829.37
+      "sp500": 6829.37,
+      "taiex": 27564.27
     },
     {
       "date": "2025-12-03",
       "vix": 16.08,
       "fg_score": 24.77,
       "fg_rating": "extreme fear",
-      "sp500": 6849.72
+      "sp500": 6849.72,
+      "taiex": 27793.04
     },
     {
       "date": "2025-12-04",
       "vix": 15.78,
       "fg_score": 36.03,
       "fg_rating": "fear",
-      "sp500": 6857.12
+      "sp500": 6857.12,
+      "taiex": 27795.71
     },
     {
       "date": "2025-12-05",
       "vix": 15.41,
       "fg_score": 38.14,
       "fg_rating": "fear",
-      "sp500": 6870.4
+      "sp500": 6870.4,
+      "taiex": 27980.89
     },
     {
       "date": "2025-12-08",
       "vix": 16.66,
       "fg_score": 40.77,
       "fg_rating": "fear",
-      "sp500": 6846.51
+      "sp500": 6846.51,
+      "taiex": 28303.78
     },
     {
       "date": "2025-12-09",
       "vix": 16.93,
       "fg_score": 40.94,
       "fg_rating": "fear",
-      "sp500": 6840.51
+      "sp500": 6840.51,
+      "taiex": 28182.6
     },
     {
       "date": "2025-12-10",
       "vix": 15.77,
       "fg_score": 36.37,
       "fg_rating": "fear",
-      "sp500": 6886.68
+      "sp500": 6886.68,
+      "taiex": 28400.73
     },
     {
       "date": "2025-12-11",
       "vix": 14.85,
       "fg_score": 43.74,
       "fg_rating": "fear",
-      "sp500": 6901.0
+      "sp500": 6901.0,
+      "taiex": 28024.75
     },
     {
       "date": "2025-12-12",
       "vix": 15.74,
       "fg_score": 39.29,
       "fg_rating": "fear",
-      "sp500": 6827.41
+      "sp500": 6827.41,
+      "taiex": 28198.02
     },
     {
       "date": "2025-12-15",
       "vix": 16.5,
       "fg_score": 49.31,
       "fg_rating": "neutral",
-      "sp500": 6816.51
+      "sp500": 6816.51,
+      "taiex": 27866.94
     },
     {
       "date": "2025-12-16",
       "vix": 16.48,
       "fg_score": 46.4,
       "fg_rating": "neutral",
-      "sp500": 6800.26
+      "sp500": 6800.26,
+      "taiex": 27536.66
     },
     {
       "date": "2025-12-17",
       "vix": 17.62,
       "fg_score": 37.69,
       "fg_rating": "fear",
-      "sp500": 6721.43
+      "sp500": 6721.43,
+      "taiex": 27525.17
     },
     {
       "date": "2025-12-18",
       "vix": 16.87,
       "fg_score": 42.37,
       "fg_rating": "fear",
-      "sp500": 6774.76
+      "sp500": 6774.76,
+      "taiex": 27468.53
     },
     {
       "date": "2025-12-19",
       "vix": 14.91,
       "fg_score": 44.2,
       "fg_rating": "fear",
-      "sp500": 6834.5
+      "sp500": 6834.5,
+      "taiex": 27696.35
     },
     {
       "date": "2025-12-22",
       "vix": 14.08,
       "fg_score": 54.89,
       "fg_rating": "neutral",
-      "sp500": 6878.49
+      "sp500": 6878.49,
+      "taiex": 28149.64
     },
     {
       "date": "2025-12-23",
       "vix": 14.0,
       "fg_score": 58.57,
       "fg_rating": "greed",
-      "sp500": 6909.79
+      "sp500": 6909.79,
+      "taiex": 28310.47
     },
     {
       "date": "2025-12-24",
       "vix": 13.47,
       "fg_score": 58.0,
       "fg_rating": "greed",
-      "sp500": 6932.05
+      "sp500": 6932.05,
+      "taiex": 28371.98
     },
     {
       "date": "2025-12-26",
       "vix": 13.6,
       "fg_score": 54.86,
       "fg_rating": "neutral",
-      "sp500": 6929.94
+      "sp500": 6929.94,
+      "taiex": 28556.02
     },
     {
       "date": "2025-12-29",
       "vix": 14.2,
       "fg_score": 47.89,
       "fg_rating": "neutral",
-      "sp500": 6905.74
+      "sp500": 6905.74,
+      "taiex": 28810.89
     },
     {
       "date": "2025-12-30",
       "vix": 14.33,
       "fg_score": 46.11,
       "fg_rating": "neutral",
-      "sp500": 6896.24
+      "sp500": 6896.24,
+      "taiex": 28707.13
     },
     {
       "date": "2025-12-31",
       "vix": 14.95,
       "fg_score": 43.26,
       "fg_rating": "fear",
-      "sp500": 6845.5
+      "sp500": 6845.5,
+      "taiex": 28963.6
     },
     {
       "date": "2026-01-02",
       "vix": 14.51,
       "fg_score": 45.23,
       "fg_rating": "neutral",
-      "sp500": 6858.47
+      "sp500": 6858.47,
+      "taiex": 29349.81
     },
     {
       "date": "2026-01-05",
       "vix": 14.9,
       "fg_score": 47.6,
       "fg_rating": "neutral",
-      "sp500": 6902.05
+      "sp500": 6902.05,
+      "taiex": 30105.04
     },
     {
       "date": "2026-01-06",
       "vix": 14.75,
       "fg_score": 52.86,
       "fg_rating": "neutral",
-      "sp500": 6944.82
+      "sp500": 6944.82,
+      "taiex": 30576.3
     },
     {
       "date": "2026-01-07",
       "vix": 15.38,
       "fg_score": 48.57,
       "fg_rating": "neutral",
-      "sp500": 6920.93
+      "sp500": 6920.93,
+      "taiex": 30435.47
     },
     {
       "date": "2026-01-08",
       "vix": 15.45,
       "fg_score": 48.37,
       "fg_rating": "neutral",
-      "sp500": 6921.46
+      "sp500": 6921.46,
+      "taiex": 30360.55
     },
     {
       "date": "2026-01-09",
       "vix": 14.49,
       "fg_score": 54.11,
       "fg_rating": "neutral",
-      "sp500": 6966.28
+      "sp500": 6966.28,
+      "taiex": 30288.96
     },
     {
       "date": "2026-01-12",
       "vix": 15.12,
       "fg_score": 58.0,
       "fg_rating": "greed",
-      "sp500": 6977.27
+      "sp500": 6977.27,
+      "taiex": 30567.29
     },
     {
       "date": "2026-01-13",
       "vix": 15.98,
       "fg_score": 59.09,
       "fg_rating": "greed",
-      "sp500": 6963.74
+      "sp500": 6963.74,
+      "taiex": 30707.22
     },
     {
       "date": "2026-01-14",
       "vix": 16.75,
       "fg_score": 58.63,
       "fg_rating": "greed",
-      "sp500": 6926.6
+      "sp500": 6926.6,
+      "taiex": 30941.78
     },
     {
       "date": "2026-01-15",
       "vix": 15.84,
       "fg_score": 63.66,
       "fg_rating": "greed",
-      "sp500": 6944.47
+      "sp500": 6944.47,
+      "taiex": 30810.58
     },
     {
       "date": "2026-01-16",
       "vix": 15.86,
       "fg_score": 63.77,
       "fg_rating": "greed",
-      "sp500": 6940.01
+      "sp500": 6940.01,
+      "taiex": 31408.7
     },
     {
       "date": "2026-01-20",
       "vix": 20.09,
       "fg_score": 50.86,
       "fg_rating": "neutral",
-      "sp500": 6796.86
+      "sp500": 6796.86,
+      "taiex": 31759.99
     },
     {
       "date": "2026-01-21",
       "vix": 16.9,
       "fg_score": 53.86,
       "fg_rating": "neutral",
-      "sp500": 6875.62
+      "sp500": 6875.62,
+      "taiex": 31246.37
     },
     {
       "date": "2026-01-22",
       "vix": 15.64,
       "fg_score": 54.77,
       "fg_rating": "neutral",
-      "sp500": 6913.35
+      "sp500": 6913.35,
+      "taiex": 31746.08
     },
     {
       "date": "2026-01-23",
       "vix": 16.09,
       "fg_score": 54.89,
       "fg_rating": "neutral",
-      "sp500": 6915.61
+      "sp500": 6915.61,
+      "taiex": 31961.51
     },
     {
       "date": "2026-01-26",
       "vix": 16.15,
       "fg_score": 57.66,
       "fg_rating": "greed",
-      "sp500": 6950.23
+      "sp500": 6950.23,
+      "taiex": 32064.52
     },
     {
       "date": "2026-01-27",
       "vix": 16.35,
       "fg_score": 64.97,
       "fg_rating": "greed",
-      "sp500": 6978.6
+      "sp500": 6978.6,
+      "taiex": 32317.92
     },
     {
       "date": "2026-01-28",
       "vix": 16.35,
       "fg_score": 65.54,
       "fg_rating": "greed",
-      "sp500": 6978.03
+      "sp500": 6978.03,
+      "taiex": 32803.82
     },
     {
       "date": "2026-01-29",
       "vix": 16.88,
       "fg_score": 63.83,
       "fg_rating": "greed",
-      "sp500": 6969.01
+      "sp500": 6969.01,
+      "taiex": 32536.27
     },
     {
       "date": "2026-01-30",
       "vix": 17.44,
       "fg_score": 58.6,
       "fg_rating": "greed",
-      "sp500": 6939.03
+      "sp500": 6939.03,
+      "taiex": 32063.75
     },
     {
       "date": "2026-02-02",
       "vix": 16.34,
       "fg_score": 63.4,
       "fg_rating": "greed",
-      "sp500": 6976.44
+      "sp500": 6976.44,
+      "taiex": 31624.03
     },
     {
       "date": "2026-02-03",
       "vix": 18.0,
       "fg_score": 43.34,
       "fg_rating": "fear",
-      "sp500": 6917.81
+      "sp500": 6917.81,
+      "taiex": 32195.36
     },
     {
       "date": "2026-02-04",
       "vix": 18.64,
       "fg_score": 47.23,
       "fg_rating": "neutral",
-      "sp500": 6882.72
+      "sp500": 6882.72,
+      "taiex": 32289.81
     },
     {
       "date": "2026-02-05",
       "vix": 21.77,
       "fg_score": 34.94,
       "fg_rating": "fear",
-      "sp500": 6798.4
+      "sp500": 6798.4,
+      "taiex": 31801.27
     },
     {
       "date": "2026-02-06",
       "vix": 20.37,
       "fg_score": 45.37,
       "fg_rating": "neutral",
-      "sp500": 6932.3
+      "sp500": 6932.3,
+      "taiex": 31782.92
     },
     {
       "date": "2026-02-09",
       "vix": 17.36,
       "fg_score": 48.49,
       "fg_rating": "neutral",
-      "sp500": 6964.82
+      "sp500": 6964.82,
+      "taiex": 32404.62
     },
     {
       "date": "2026-02-10",
       "vix": 17.79,
       "fg_score": 47.23,
       "fg_rating": "neutral",
-      "sp500": 6941.81
+      "sp500": 6941.81,
+      "taiex": 33072.97
     },
     {
       "date": "2026-02-11",
       "vix": 17.65,
       "fg_score": 49.91,
       "fg_rating": "neutral",
-      "sp500": 6941.47
+      "sp500": 6941.47,
+      "taiex": 33605.71
     },
     {
       "date": "2026-02-12",
       "vix": 20.82,
       "fg_score": 36.36,
       "fg_rating": "fear",
-      "sp500": 6832.76
+      "sp500": 6832.76,
+      "taiex": null
     },
     {
       "date": "2026-02-13",
       "vix": 20.6,
       "fg_score": 33.84,
       "fg_rating": "fear",
-      "sp500": 6836.17
+      "sp500": 6836.17,
+      "taiex": null
     },
     {
       "date": "2026-02-17",
       "vix": 20.29,
       "fg_score": 33.31,
       "fg_rating": "fear",
-      "sp500": 6843.22
+      "sp500": 6843.22,
+      "taiex": null
     },
     {
       "date": "2026-02-18",
       "vix": 19.62,
       "fg_score": 34.16,
       "fg_rating": "fear",
-      "sp500": 6881.31
+      "sp500": 6881.31,
+      "taiex": null
     },
     {
       "date": "2026-02-19",
       "vix": 20.23,
       "fg_score": 34.4,
       "fg_rating": "fear",
-      "sp500": 6861.89
+      "sp500": 6861.89,
+      "taiex": null
     },
     {
       "date": "2026-02-20",
       "vix": 19.09,
       "fg_score": 42.34,
       "fg_rating": "fear",
-      "sp500": 6909.51
+      "sp500": 6909.51,
+      "taiex": null
     },
     {
       "date": "2026-02-23",
       "vix": 21.01,
       "fg_score": 32.54,
       "fg_rating": "fear",
-      "sp500": 6837.75
+      "sp500": 6837.75,
+      "taiex": 33773.26
     },
     {
       "date": "2026-02-24",
       "vix": 19.55,
       "fg_score": 40.26,
       "fg_rating": "fear",
-      "sp500": 6890.07
+      "sp500": 6890.07,
+      "taiex": 34700.82
     },
     {
       "date": "2026-02-25",
       "vix": 17.93,
       "fg_score": 43.14,
       "fg_rating": "fear",
-      "sp500": 6946.13
+      "sp500": 6946.13,
+      "taiex": 35413.07
     },
     {
       "date": "2026-02-26",
       "vix": 18.63,
       "fg_score": 42.91,
       "fg_rating": "fear",
-      "sp500": 6908.86
+      "sp500": 6908.86,
+      "taiex": 35414.49
     },
     {
       "date": "2026-02-27",
       "vix": 19.86,
       "fg_score": 41.17,
       "fg_rating": "fear",
-      "sp500": 6878.88
+      "sp500": 6878.88,
+      "taiex": null
     },
     {
       "date": "2026-03-02",
       "vix": 21.44,
       "fg_score": 34.29,
       "fg_rating": "fear",
-      "sp500": 6881.62
+      "sp500": 6881.62,
+      "taiex": 35095.09
     },
     {
       "date": "2026-03-03",
       "vix": 23.57,
       "fg_score": 31.63,
       "fg_rating": "fear",
-      "sp500": 6816.63
+      "sp500": 6816.63,
+      "taiex": 34323.65
     },
     {
       "date": "2026-03-04",
       "vix": 21.15,
       "fg_score": 33.07,
       "fg_rating": "fear",
-      "sp500": 6869.5
+      "sp500": 6869.5,
+      "taiex": 32828.88
     },
     {
       "date": "2026-03-05",
       "vix": 23.75,
       "fg_score": 31.63,
       "fg_rating": "fear",
-      "sp500": 6830.71
+      "sp500": 6830.71,
+      "taiex": 33672.94
     },
     {
       "date": "2026-03-06",
       "vix": 29.49,
       "fg_score": 25.26,
       "fg_rating": "fear",
-      "sp500": 6740.02
+      "sp500": 6740.02,
+      "taiex": 33599.54
     },
     {
       "date": "2026-03-09",
       "vix": 25.5,
       "fg_score": 22.23,
       "fg_rating": "extreme fear",
-      "sp500": 6795.99
+      "sp500": 6795.99,
+      "taiex": 32110.42
     },
     {
       "date": "2026-03-10",
       "vix": 24.93,
       "fg_score": 20.27,
       "fg_rating": "extreme fear",
-      "sp500": 6781.48
+      "sp500": 6781.48,
+      "taiex": 32771.87
     },
     {
       "date": "2026-03-11",
       "vix": 24.23,
       "fg_score": 18.31,
       "fg_rating": "extreme fear",
-      "sp500": 6775.8
+      "sp500": 6775.8,
+      "taiex": 34114.19
     },
     {
       "date": "2026-03-13",
       "vix": 27.19,
       "fg_score": 16.67,
       "fg_rating": "extreme fear",
-      "sp500": 6632.19
+      "sp500": 6632.19,
+      "taiex": 33400.32
     },
     {
       "date": "2026-03-16",
       "vix": 23.51,
       "fg_score": 23.91,
       "fg_rating": "extreme fear",
-      "sp500": 6699.38
+      "sp500": 6699.38,
+      "taiex": 33342.51
     },
     {
       "date": "2026-03-17",
       "vix": 22.37,
       "fg_score": 22.89,
       "fg_rating": "extreme fear",
-      "sp500": 6716.09
+      "sp500": 6716.09,
+      "taiex": 33836.57
     },
     {
       "date": "2026-03-18",
       "vix": 25.09,
       "fg_score": 13.61,
       "fg_rating": "extreme fear",
-      "sp500": 6624.7
+      "sp500": 6624.7,
+      "taiex": 34348.58
     },
     {
       "date": "2026-03-19",
       "vix": 24.06,
       "fg_score": 18.31,
       "fg_rating": "extreme fear",
-      "sp500": 6606.49
+      "sp500": 6606.49,
+      "taiex": 33689.68
     },
     {
       "date": "2026-03-20",
       "vix": 26.78,
       "fg_score": 8.4,
       "fg_rating": "extreme fear",
-      "sp500": 6506.48
+      "sp500": 6506.48,
+      "taiex": 33543.88
     },
     {
       "date": "2026-03-23",
       "vix": 26.15,
       "fg_score": 11.63,
       "fg_rating": "extreme fear",
-      "sp500": 6581.0
+      "sp500": 6581.0,
+      "taiex": 32722.5
     },
     {
       "date": "2026-03-24",
       "vix": 26.95,
       "fg_score": 10.36,
       "fg_rating": "extreme fear",
-      "sp500": 6556.37
+      "sp500": 6556.37,
+      "taiex": 32612.24
     },
     {
       "date": "2026-03-25",
       "vix": 25.33,
       "fg_score": 16.54,
       "fg_rating": "extreme fear",
-      "sp500": 6591.9
+      "sp500": 6591.9,
+      "taiex": 33439.11
     },
     {
       "date": "2026-03-26",
       "vix": 27.44,
       "fg_score": 10.26,
       "fg_rating": "extreme fear",
-      "sp500": 6477.16
+      "sp500": 6477.16,
+      "taiex": 33337.62
     },
     {
       "date": "2026-03-27",
       "vix": 31.05,
       "fg_score": 8.17,
       "fg_rating": "extreme fear",
-      "sp500": 6368.85
+      "sp500": 6368.85,
+      "taiex": 33112.59
     },
     {
       "date": "2026-03-30",
       "vix": 30.61,
       "fg_score": 5.77,
       "fg_rating": "extreme fear",
-      "sp500": 6343.72
+      "sp500": 6343.72,
+      "taiex": 32518.16
     },
     {
       "date": "2026-03-31",
       "vix": 25.25,
       "fg_score": 14.89,
       "fg_rating": "extreme fear",
-      "sp500": 6528.52
+      "sp500": 6528.52,
+      "taiex": 31722.99
     },
     {
       "date": "2026-04-01",
       "vix": 24.54,
       "fg_score": 15.86,
       "fg_rating": "extreme fear",
-      "sp500": 6575.32
+      "sp500": 6575.32,
+      "taiex": 33174.82
     },
     {
       "date": "2026-04-02",
       "vix": 23.87,
       "fg_score": 18.29,
       "fg_rating": "extreme fear",
-      "sp500": 6582.69
+      "sp500": 6582.69,
+      "taiex": 32572.43
     },
     {
       "date": "2026-04-06",
       "vix": 24.17,
       "fg_score": 21.86,
       "fg_rating": "extreme fear",
-      "sp500": 6611.83
+      "sp500": 6611.83,
+      "taiex": null
     },
     {
       "date": "2026-04-07",
       "vix": 25.78,
       "fg_score": 21.57,
       "fg_rating": "extreme fear",
-      "sp500": 6616.85
+      "sp500": 6616.85,
+      "taiex": 33229.82
     },
     {
       "date": "2026-04-08",
       "vix": 21.04,
       "fg_score": 29.17,
       "fg_rating": "fear",
-      "sp500": 6782.81
+      "sp500": 6782.81,
+      "taiex": 34761.38
     },
     {
       "date": "2026-04-09",
       "vix": 19.49,
       "fg_score": 33.8,
       "fg_rating": "fear",
-      "sp500": 6824.66
+      "sp500": 6824.66,
+      "taiex": 34861.16
     },
     {
       "date": "2026-04-10",
       "vix": 19.23,
       "fg_score": 38.06,
       "fg_rating": "fear",
-      "sp500": 6816.89
+      "sp500": 6816.89,
+      "taiex": 35417.83
     },
     {
       "date": "2026-04-13",
       "vix": 19.12,
       "fg_score": 40.97,
       "fg_rating": "fear",
-      "sp500": 6886.24
+      "sp500": 6886.24,
+      "taiex": 35457.29
     },
     {
       "date": "2026-04-14",
       "vix": 18.36,
       "fg_score": 47.26,
       "fg_rating": "neutral",
-      "sp500": 6967.38
+      "sp500": 6967.38,
+      "taiex": 36296.12
     },
     {
       "date": "2026-04-15",
       "vix": 18.17,
       "fg_score": 56.2,
       "fg_rating": "greed",
-      "sp500": 7022.95
+      "sp500": 7022.95,
+      "taiex": 36722.14
     },
     {
       "date": "2026-04-16",
       "vix": 17.94,
       "fg_score": 61.49,
       "fg_rating": "greed",
-      "sp500": 7041.28
+      "sp500": 7041.28,
+      "taiex": 37132.02
     },
     {
       "date": "2026-04-17",
       "vix": 17.48,
       "fg_score": 68.57,
       "fg_rating": "greed",
-      "sp500": 7126.06
+      "sp500": 7126.06,
+      "taiex": 36804.34
     },
     {
       "date": "2026-04-20",
       "vix": 18.87,
       "fg_score": 69.97,
       "fg_rating": "greed",
-      "sp500": 7109.14
+      "sp500": 7109.14,
+      "taiex": 36958.8
     },
     {
       "date": "2026-04-21",
       "vix": 19.5,
       "fg_score": 67.57,
       "fg_rating": "greed",
-      "sp500": 7064.01
+      "sp500": 7064.01,
+      "taiex": 37605.11
     },
     {
       "date": "2026-04-22",
       "vix": 18.92,
       "fg_score": 68.46,
       "fg_rating": "greed",
-      "sp500": 7137.9
+      "sp500": 7137.9,
+      "taiex": 37878.47
     },
     {
       "date": "2026-04-23",
       "vix": 19.31,
       "fg_score": 66.17,
       "fg_rating": "greed",
-      "sp500": 7108.4
+      "sp500": 7108.4,
+      "taiex": 37714.15
     },
     {
       "date": "2026-04-24",
       "vix": 18.71,
       "fg_score": 65.4,
       "fg_rating": "greed",
-      "sp500": 7165.08
+      "sp500": 7165.08,
+      "taiex": 38932.4
     },
     {
       "date": "2026-04-27",
       "vix": 18.02,
       "fg_score": 66.29,
       "fg_rating": "greed",
-      "sp500": 7173.91
+      "sp500": 7173.91,
+      "taiex": 39616.63
     },
     {
       "date": "2026-04-28",
       "vix": 17.83,
       "fg_score": 67.43,
       "fg_rating": "greed",
-      "sp500": 7138.8
+      "sp500": 7138.8,
+      "taiex": 39521.73
     },
     {
       "date": "2026-04-29",
       "vix": 18.81,
       "fg_score": 66.23,
       "fg_rating": "greed",
-      "sp500": 7135.95
+      "sp500": 7135.95,
+      "taiex": 39303.5
     },
     {
       "date": "2026-04-30",
       "vix": 16.89,
       "fg_score": 69.51,
       "fg_rating": "greed",
-      "sp500": 7209.01
+      "sp500": 7209.01,
+      "taiex": 38926.63
     },
     {
       "date": "2026-05-01",
       "vix": 16.99,
       "fg_score": 71.17,
       "fg_rating": "greed",
-      "sp500": 7230.12
+      "sp500": 7230.12,
+      "taiex": null
     },
     {
       "date": "2026-05-04",
       "vix": 18.29,
       "fg_score": 66.89,
       "fg_rating": "greed",
-      "sp500": 7200.75
+      "sp500": 7200.75,
+      "taiex": 40705.14
     },
     {
       "date": "2026-05-05",
       "vix": 17.38,
       "fg_score": 67.26,
       "fg_rating": "greed",
-      "sp500": 7259.22
+      "sp500": 7259.22,
+      "taiex": 40769.29
     },
     {
       "date": "2026-05-06",
       "vix": 17.39,
       "fg_score": 68.74,
       "fg_rating": "greed",
-      "sp500": 7365.12
+      "sp500": 7365.12,
+      "taiex": 41138.85
     },
     {
       "date": "2026-05-07",
       "vix": 17.08,
       "fg_score": 67.29,
       "fg_rating": "greed",
-      "sp500": 7337.11
+      "sp500": 7337.11,
+      "taiex": 41933.78
     },
     {
       "date": "2026-05-08",
       "vix": 17.19,
       "fg_score": 67.29,
       "fg_rating": "greed",
-      "sp500": 7398.93
+      "sp500": 7398.93,
+      "taiex": 41603.94
     },
     {
       "date": "2026-05-11",
       "vix": 18.38,
       "fg_score": 66.63,
       "fg_rating": "greed",
-      "sp500": 7412.84
+      "sp500": 7412.84,
+      "taiex": 41790.06
     },
     {
       "date": "2026-05-12",
       "vix": 17.99,
       "fg_score": 65.69,
       "fg_rating": "greed",
-      "sp500": 7400.96
+      "sp500": 7400.96,
+      "taiex": 41898.32
     },
     {
       "date": "2026-05-13",
       "vix": 17.87,
       "fg_score": 64.97,
       "fg_rating": "greed",
-      "sp500": 7444.25
+      "sp500": 7444.25,
+      "taiex": 41374.5
     },
     {
       "date": "2026-05-14",
       "vix": 17.26,
       "fg_score": 65.91,
       "fg_rating": "greed",
-      "sp500": 7501.24
+      "sp500": 7501.24,
+      "taiex": 41751.75
     },
     {
       "date": "2026-05-15",
       "vix": 18.43,
       "fg_score": 63.23,
       "fg_rating": "greed",
-      "sp500": 7408.5
+      "sp500": 7408.5,
+      "taiex": 41172.36
     },
     {
       "date": "2026-05-18",
       "vix": 17.82,
       "fg_score": 62.09,
       "fg_rating": "greed",
-      "sp500": 7403.05
+      "sp500": 7403.05,
+      "taiex": 40891.82
     },
     {
       "date": "2026-05-19",
       "vix": 18.06,
       "fg_score": 59.26,
       "fg_rating": "greed",
-      "sp500": 7353.61
+      "sp500": 7353.61,
+      "taiex": 40175.56
     },
     {
       "date": "2026-05-20",
       "vix": 17.44,
       "fg_score": 60.51,
       "fg_rating": "greed",
-      "sp500": 7432.97
+      "sp500": 7432.97,
+      "taiex": 40020.82
     },
     {
       "date": "2026-05-21",
       "vix": 16.76,
       "fg_score": 57.51,
       "fg_rating": "greed",
-      "sp500": 7445.72
+      "sp500": 7445.72,
+      "taiex": 41368.21
     },
     {
       "date": "2026-05-22",
       "vix": 16.7,
       "fg_score": 58.23,
       "fg_rating": "greed",
-      "sp500": 7473.47
+      "sp500": 7473.47,
+      "taiex": 42267.97
     },
     {
       "date": "2026-05-26",
       "vix": 17.01,
       "fg_score": 59.83,
       "fg_rating": "greed",
-      "sp500": 7519.12
+      "sp500": 7519.12,
+      "taiex": 43525.37
     },
     {
       "date": "2026-05-27",
       "vix": 16.29,
       "fg_score": 60.63,
       "fg_rating": "greed",
-      "sp500": 7520.36
+      "sp500": 7520.36,
+      "taiex": 44256.8
     },
     {
       "date": "2026-05-28",
       "vix": 15.74,
       "fg_score": 60.71,
       "fg_rating": "greed",
-      "sp500": 7563.63
+      "sp500": 7563.63,
+      "taiex": 43636.44
     },
     {
       "date": "2026-05-29",
       "vix": 15.32,
       "fg_score": 60.46,
       "fg_rating": "greed",
-      "sp500": 7580.06
+      "sp500": 7580.06,
+      "taiex": 44732.94
     },
     {
       "date": "2026-06-01",
       "vix": 16.05,
       "fg_score": 59.46,
       "fg_rating": "greed",
-      "sp500": 7599.96
+      "sp500": 7599.96,
+      "taiex": 45337.91
     },
     {
       "date": "2026-06-02",
       "vix": 15.77,
       "fg_score": 56.97,
       "fg_rating": "greed",
-      "sp500": 7609.78
+      "sp500": 7609.78,
+      "taiex": 45557.31
     },
     {
       "date": "2026-06-03",
       "vix": 16.06,
       "fg_score": 54.63,
       "fg_rating": "neutral",
-      "sp500": 7553.68
+      "sp500": 7553.68,
+      "taiex": 46459.16
     },
     {
       "date": "2026-06-04",
       "vix": 15.4,
       "fg_score": 54.57,
       "fg_rating": "neutral",
-      "sp500": 7584.31
+      "sp500": 7584.31,
+      "taiex": 45677.46
     },
     {
       "date": "2026-06-05",
       "vix": 21.51,
       "fg_score": 41.86,
       "fg_rating": "fear",
-      "sp500": 7383.74
+      "sp500": 7383.74,
+      "taiex": 45070.94
     },
     {
       "date": "2026-06-08",
       "vix": 18.92,
       "fg_score": 39.37,
       "fg_rating": "fear",
-      "sp500": 7405.73
+      "sp500": 7405.73,
+      "taiex": 43502.78
     },
     {
       "date": "2026-06-09",
       "vix": 19.87,
       "fg_score": 33.77,
       "fg_rating": "fear",
-      "sp500": 7386.65
+      "sp500": 7386.65,
+      "taiex": 44704.44
     },
     {
       "date": "2026-06-10",
       "vix": 22.22,
       "fg_score": 27.29,
       "fg_rating": "fear",
-      "sp500": 7266.99
+      "sp500": 7266.99,
+      "taiex": 43225.54
     },
     {
       "date": "2026-06-11",
       "vix": 19.44,
       "fg_score": 29.69,
       "fg_rating": "fear",
-      "sp500": 7394.3
+      "sp500": 7394.3,
+      "taiex": 43149.46
     },
     {
       "date": "2026-06-12",
       "vix": 17.68,
       "fg_score": 33.51,
       "fg_rating": "fear",
-      "sp500": 7431.46
+      "sp500": 7431.46,
+      "taiex": 44169.04
     },
     {
       "date": "2026-06-15",
       "vix": 16.2,
       "fg_score": 40.14,
       "fg_rating": "fear",
-      "sp500": 7554.29
+      "sp500": 7554.29,
+      "taiex": 45396.99
     },
     {
       "date": "2026-06-16",
       "vix": 16.41,
       "fg_score": 39.51,
       "fg_rating": "fear",
-      "sp500": 7511.35
+      "sp500": 7511.35,
+      "taiex": 45809.19
     },
     {
       "date": "2026-06-17",
       "vix": 18.44,
       "fg_score": 32.94,
       "fg_rating": "fear",
-      "sp500": 7420.1
+      "sp500": 7420.1,
+      "taiex": 45877.39
     },
     {
       "date": "2026-06-18",
       "vix": 16.4,
       "fg_score": 37.34,
       "fg_rating": "fear",
-      "sp500": 7500.58
+      "sp500": 7500.58,
+      "taiex": 46465.2
     },
     {
       "date": "2026-06-22",
       "vix": 17.28,
       "fg_score": 33.94,
       "fg_rating": "fear",
-      "sp500": 7472.79
+      "sp500": 7472.79,
+      "taiex": 47741.51
     },
     {
       "date": "2026-06-23",
       "vix": 19.49,
       "fg_score": 28.46,
       "fg_rating": "fear",
-      "sp500": 7365.46
+      "sp500": 7365.46,
+      "taiex": 47100.65
     },
     {
       "date": "2026-06-24",
       "vix": 18.63,
       "fg_score": 26.46,
       "fg_rating": "fear",
-      "sp500": 7358.22
+      "sp500": 7358.22,
+      "taiex": 46043.6
     },
     {
       "date": "2026-06-25",
       "vix": 18.89,
       "fg_score": 25.43,
       "fg_rating": "fear",
-      "sp500": 7357.49
+      "sp500": 7357.49,
+      "taiex": 46255.26
     },
     {
       "date": "2026-06-26",
       "vix": 18.41,
       "fg_score": 24.66,
       "fg_rating": "extreme fear",
-      "sp500": 7354.02
+      "sp500": 7354.02,
+      "taiex": 44571.76
     },
     {
       "date": "2026-06-29",
       "vix": 17.65,
       "fg_score": 26.86,
       "fg_rating": "fear",
-      "sp500": 7440.43
+      "sp500": 7440.43,
+      "taiex": 44999.9
     },
     {
       "date": "2026-06-30",
       "vix": 16.45,
       "fg_score": 29.97,
       "fg_rating": "fear",
-      "sp500": 7499.36
+      "sp500": 7499.36,
+      "taiex": 46125.91
     },
     {
       "date": "2026-07-01",
       "vix": 16.59,
       "fg_score": 31.63,
       "fg_rating": "fear",
-      "sp500": 7483.23
+      "sp500": 7483.23,
+      "taiex": 47018.99
     },
     {
       "date": "2026-07-02",
       "vix": 16.15,
       "fg_score": 32.54,
       "fg_rating": "fear",
-      "sp500": 7483.24
+      "sp500": 7483.24,
+      "taiex": 46744.16
     },
     {
       "date": "2026-07-06",
       "vix": 15.57,
       "fg_score": 41.66,
       "fg_rating": "fear",
-      "sp500": 7537.43
+      "sp500": 7537.43,
+      "taiex": 46556.39
     },
     {
       "date": "2026-07-07",
       "vix": 16.13,
       "fg_score": 39.77,
       "fg_rating": "fear",
-      "sp500": 7503.85
+      "sp500": 7503.85,
+      "taiex": 45479.11
     },
     {
       "date": "2026-07-08",
       "vix": 16.9,
       "fg_score": 38.63,
       "fg_rating": "fear",
-      "sp500": 7482.71
+      "sp500": 7482.71,
+      "taiex": 45734.41
     },
     {
       "date": "2026-07-09",
       "vix": 15.84,
       "fg_score": 44.71,
       "fg_rating": "fear",
-      "sp500": 7543.64
+      "sp500": 7543.64,
+      "taiex": 45354.61
     },
     {
       "date": "2026-07-10",
       "vix": 15.03,
       "fg_score": 46.83,
       "fg_rating": "neutral",
-      "sp500": 7575.39
+      "sp500": 7575.39,
+      "taiex": null
     },
     {
       "date": "2026-07-13",
       "vix": 17.16,
       "fg_score": 40.86,
       "fg_rating": "fear",
-      "sp500": 7515.34
+      "sp500": 7515.34,
+      "taiex": 45380.52
     },
     {
       "date": "2026-07-14",
       "vix": 16.5,
       "fg_score": 41.06,
       "fg_rating": "fear",
-      "sp500": 7543.59
+      "sp500": 7543.59,
+      "taiex": 44737.95
     },
     {
       "date": "2026-07-15",
       "vix": 15.67,
       "fg_score": 44.43,
       "fg_rating": "fear",
-      "sp500": 7572.4
+      "sp500": 7572.4,
+      "taiex": 45631.59
     },
     {
       "date": "2026-07-16",
       "vix": 16.73,
       "fg_score": 41.86,
       "fg_rating": "fear",
-      "sp500": 7533.77
+      "sp500": 7533.77,
+      "taiex": 45624.98
     },
     {
       "date": "2026-07-17",
       "vix": 18.77,
       "fg_score": 37.0,
       "fg_rating": "fear",
-      "sp500": 7457.69
+      "sp500": 7457.69,
+      "taiex": 42671.27
     },
     {
       "date": "2026-07-20",
       "vix": 18.65,
       "fg_score": 36.0,
       "fg_rating": "fear",
-      "sp500": 7443.28
+      "sp500": 7443.28,
+      "taiex": 42449.7
     },
     {
       "date": "2026-07-21",
       "vix": 17.05,
       "fg_score": 42.77,
       "fg_rating": "fear",
-      "sp500": 7509.2
+      "sp500": 7509.2,
+      "taiex": 44232.87
     },
     {
       "date": "2026-07-22",
       "vix": 16.64,
       "fg_score": 44.43,
       "fg_rating": "fear",
-      "sp500": 7498.96
+      "sp500": 7498.96,
+      "taiex": 44825.78
     },
     {
       "date": "2026-07-23",
       "vix": 18.7,
       "fg_score": 40.86,
       "fg_rating": "fear",
-      "sp500": 7408.3
+      "sp500": 7408.3,
+      "taiex": 44850.81
     },
     {
       "date": "2026-07-24",
       "vix": 18.58,
       "fg_score": 40.77,
       "fg_rating": "fear",
-      "sp500": 7411.98
+      "sp500": 7411.98,
+      "taiex": 43654.84
     },
     {
       "date": "2026-07-27",
       "vix": 18.67,
       "fg_score": 38.23,
       "fg_rating": "fear",
-      "sp500": 7413.18
+      "sp500": 7413.18,
+      "taiex": 43634.19
     },
     {
       "date": "2026-07-28",
       "vix": 18.21,
       "fg_score": 37.14,
       "fg_rating": "fear",
-      "sp500": 7428.78
+      "sp500": 7428.78,
+      "taiex": 41603.36
     },
     {
       "date": "2026-07-29",
       "vix": 20.66,
       "fg_score": 25.56,
       "fg_rating": "fear",
-      "sp500": 7316.15
+      "sp500": 7316.15,
+      "taiex": 40039.18
     },
     {
       "date": "2026-07-30",
       "vix": 17.09,
       "fg_score": 38.11,
       "fg_rating": "fear",
-      "sp500": 7437.63
+      "sp500": 7437.63,
+      "taiex": 39933.3
     },
     {
       "date": "2026-07-31",
       "vix": 15.99,
       "fg_score": 39.57,
       "fg_rating": "fear",
-      "sp500": 7489.72
+      "sp500": 7489.72,
+      "taiex": 43119.75
     },
     {
       "date": "2026-08-03",
       "vix": 15.86,
       "fg_score": 46.14,
       "fg_rating": "neutral",
-      "sp500": 7600.5
+      "sp500": 7600.5,
+      "taiex": 43386.41
     },
     {
       "date": "2026-08-04",
       "vix": 16.5,
       "fg_score": 58.97,
       "fg_rating": "greed",
-      "sp500": 7736.52
+      "sp500": 7736.52,
+      "taiex": 43360.66
     },
     {
       "date": "2026-08-05",
       "vix": 15.81,
       "fg_score": 60.23,
       "fg_rating": "greed",
-      "sp500": 7723.55
+      "sp500": 7723.55,
+      "taiex": 44611.6
     },
     {
       "date": "2026-08-06",
       "vix": 15.15,
       "fg_score": 59.69,
       "fg_rating": "greed",
-      "sp500": 7709.96
+      "sp500": 7709.96,
+      "taiex": 44396.7
     },
     {
       "date": "2026-08-07",
       "vix": 14.9,
       "fg_score": 65.14,
       "fg_rating": "greed",
-      "sp500": 7757.64
+      "sp500": 7757.64,
+      "taiex": 44225.91
     },
     {
       "date": "2026-08-10",
       "vix": 15.46,
       "fg_score": 64.37,
       "fg_rating": "greed",
-      "sp500": 7753.11
+      "sp500": 7753.11,
+      "taiex": 44928.76
     },
     {
       "date": "2026-08-11",
       "vix": 15.28,
       "fg_score": 60.09,
       "fg_rating": "greed",
-      "sp500": 7728.2
+      "sp500": 7728.2,
+      "taiex": 45120.72
     },
     {
       "date": "2026-08-12",
       "vix": 14.55,
       "fg_score": 61.69,
       "fg_rating": "greed",
-      "sp500": 7748.5
+      "sp500": 7748.5,
+      "taiex": 45518.07
     },
     {
       "date": "2026-08-13",
       "vix": 14.63,
       "fg_score": 66.11,
       "fg_rating": "greed",
-      "sp500": 7798.99
+      "sp500": 7798.99,
+      "taiex": 46021.48
     },
     {
       "date": "2026-08-14",
       "vix": 14.25,
       "fg_score": 64.31,
       "fg_rating": "greed",
-      "sp500": 7785.76
+      "sp500": 7785.76,
+      "taiex": 45811.01
     },
     {
       "date": "2026-08-17",
       "vix": 15.19,
       "fg_score": 59.14,
       "fg_rating": "greed",
-      "sp500": 7745.06
+      "sp500": 7745.06,
+      "taiex": 45857.27
     },
     {
       "date": "2026-08-18",
       "vix": 15.84,
       "fg_score": 54.63,
       "fg_rating": "neutral",
-      "sp500": 7691.76
+      "sp500": 7691.76,
+      "taiex": 45308.68
     },
     {
       "date": "2026-08-19",
       "vix": 14.89,
       "fg_score": 56.63,
       "fg_rating": "greed",
-      "sp500": 7707.98
+      "sp500": 7707.98,
+      "taiex": 44719.35
     },
     {
       "date": "2026-08-20",
       "vix": 16.01,
       "fg_score": 51.37,
       "fg_rating": "neutral",
-      "sp500": 7641.16
+      "sp500": 7641.16,
+      "taiex": 44933.74
     },
     {
       "date": "2026-08-21",
       "vix": 15.13,
       "fg_score": 54.66,
       "fg_rating": "neutral",
-      "sp500": 7674.37
+      "sp500": 7674.37,
+      "taiex": 45224.29
     },
     {
       "date": "2026-08-24",
       "vix": 15.85,
       "fg_score": 54.97,
       "fg_rating": "neutral",
-      "sp500": 7652.86
+      "sp500": 7652.86,
+      "taiex": 44762.32
     },
     {
       "date": "2026-08-25",
       "vix": 15.45,
       "fg_score": 59.6,
       "fg_rating": "greed",
-      "sp500": 7677.28
+      "sp500": 7677.28,
+      "taiex": 45169.46
     },
     {
       "date": "2026-08-26",
       "vix": 15.21,
       "fg_score": 53.94,
       "fg_rating": "neutral",
-      "sp500": 7675.7
+      "sp500": 7675.7,
+      "taiex": 45832.62
     },
     {
       "date": "2026-08-27",
       "vix": 14.51,
       "fg_score": 57.31,
       "fg_rating": "greed",
-      "sp500": 7730.99
+      "sp500": 7730.99,
+      "taiex": 45975.22
     },
     {
       "date": "2026-08-28",
       "vix": 14.43,
       "fg_score": 53.74,
       "fg_rating": "neutral",
-      "sp500": 7711.76
+      "sp500": 7711.76,
+      "taiex": 46331.45
     },
     {
       "date": "2026-08-31",
       "vix": 14.92,
       "fg_score": 49.2,
       "fg_rating": "neutral",
-      "sp500": 7686.14
+      "sp500": 7686.14,
+      "taiex": 46128.47
     },
     {
       "date": "2026-09-01",
       "vix": 16.34,
       "fg_score": 44.86,
       "fg_rating": "fear",
-      "sp500": 7631.47
+      "sp500": 7631.47,
+      "taiex": 46948.72
     },
     {
       "date": "2026-09-02",
       "vix": 15.2,
       "fg_score": 46.06,
       "fg_rating": "neutral",
-      "sp500": 7666.6
+      "sp500": 7666.6,
+      "taiex": 46164.72
     },
     {
       "date": "2026-09-03",
       "vix": 14.32,
       "fg_score": 47.51,
       "fg_rating": "neutral",
-      "sp500": 7747.71
+      "sp500": 7747.71,
+      "taiex": 45857.66
     },
     {
       "date": "2026-09-04",
       "vix": 14.53,
       "fg_score": 45.23,
       "fg_rating": "neutral",
-      "sp500": 7718.6
+      "sp500": 7718.6,
+      "taiex": 46551.13
     },
     {
       "date": "2026-09-08",
       "vix": 15.72,
       "fg_score": 39.14,
       "fg_rating": "fear",
-      "sp500": 7673.52
+      "sp500": 7673.52,
+      "taiex": 47105.78
     },
     {
       "date": "2026-09-09",
       "vix": 16.46,
       "fg_score": 38.2,
       "fg_rating": "fear",
-      "sp500": 7636.36
+      "sp500": 7636.36,
+      "taiex": 47183.36
     },
     {
       "date": "2026-09-10",
       "vix": 17.84,
       "fg_score": 31.91,
       "fg_rating": "fear",
-      "sp500": 7591.7
+      "sp500": 7591.7,
+      "taiex": 46940.49
     },
     {
       "date": "2026-09-11",
       "vix": 15.84,
       "fg_score": 33.11,
       "fg_rating": "fear",
-      "sp500": 7656.98
+      "sp500": 7656.98,
+      "taiex": 46184.85
     },
     {
       "date": "2026-09-14",
       "vix": 17.1,
       "fg_score": 32.09,
       "fg_rating": "fear",
-      "sp500": 7619.98
+      "sp500": 7619.98,
+      "taiex": 45862.52
     },
     {
       "date": "2026-09-15",
       "vix": 17.2,
       "fg_score": 29.26,
       "fg_rating": "fear",
-      "sp500": 7585.73
+      "sp500": 7585.73,
+      "taiex": 45511.49
     },
     {
       "date": "2026-09-16",
       "vix": 17.71,
       "fg_score": 27.03,
       "fg_rating": "fear",
-      "sp500": 7551.81
+      "sp500": 7551.81,
+      "taiex": 45848.9
     },
     {
       "date": "2026-09-17",
       "vix": 15.44,
       "fg_score": 29.46,
       "fg_rating": "fear",
-      "sp500": 7637.76
+      "sp500": 7637.76,
+      "taiex": 46288.0
     },
     {
       "date": "2026-09-18",
       "vix": 14.81,
       "fg_score": 28.49,
       "fg_rating": "fear",
-      "sp500": 7650.5
+      "sp500": 7650.5,
+      "taiex": 47180.75
     },
     {
       "date": "2026-09-21",
       "vix": 14.87,
       "fg_score": 33.94,
       "fg_rating": "fear",
-      "sp500": 7764.7
+      "sp500": 7764.7,
+      "taiex": 47718.84
     },
     {
       "date": "2026-09-22",
       "vix": 14.21,
       "fg_score": 35.23,
       "fg_rating": "fear",
-      "sp500": 7764.64
+      "sp500": 7764.64,
+      "taiex": 47800.17
     },
     {
       "date": "2026-09-23",
       "vix": 15.18,
       "fg_score": 33.66,
       "fg_rating": "fear",
-      "sp500": 7706.03
+      "sp500": 7706.03,
+      "taiex": 48157.29
     },
     {
       "date": "2026-09-24",
       "vix": 15.67,
       "fg_score": 34.51,
       "fg_rating": "fear",
-      "sp500": 7704.13
+      "sp500": 7704.13,
+      "taiex": 48024.6
     },
     {
       "date": "2026-09-25",
       "vix": 14.87,
       "fg_score": 36.91,
       "fg_rating": "fear",
-      "sp500": 7743.41
+      "sp500": 7743.41,
+      "taiex": null
     },
     {
       "date": "2026-09-28",
       "vix": 16.07,
       "fg_score": 32.4,
       "fg_rating": "fear",
-      "sp500": 7683.69
+      "sp500": 7683.69,
+      "taiex": null
     },
     {
       "date": "2026-09-29",
       "vix": 16.04,
       "fg_score": 31.06,
       "fg_rating": "fear",
-      "sp500": 7670.84
+      "sp500": 7670.84,
+      "taiex": 47631.96
     },
     {
       "date": "2026-09-30",
       "vix": 16.34,
       "fg_score": 30.31,
       "fg_rating": "fear",
-      "sp500": 7651.54
+      "sp500": 7651.54,
+      "taiex": 47940.13
     },
     {
       "date": "2026-10-01",
       "vix": 16.39,
       "fg_score": 29.23,
       "fg_rating": "fear",
-      "sp500": 7666.45
+      "sp500": 7666.45,
+      "taiex": 48353.49
     },
     {
       "date": "2026-10-02",
       "vix": 15.31,
       "fg_score": 38.2,
       "fg_rating": "fear",
-      "sp500": 7722.72
+      "sp500": 7722.72,
+      "taiex": 48475.74
     },
     {
       "date": "2026-10-05",
       "vix": 15.52,
       "fg_score": 43.09,
       "fg_rating": "fear",
-      "sp500": 7773.95
+      "sp500": 7773.95,
+      "taiex": 49712.04
     },
     {
       "date": "2026-10-06",
       "vix": 15.01,
       "fg_score": 47.03,
       "fg_rating": "neutral",
-      "sp500": 7818.93
+      "sp500": 7818.93,
+      "taiex": 49822.55
     },
     {
       "date": "2026-10-07",
       "vix": 15.08,
       "fg_score": 44.71,
       "fg_rating": "fear",
-      "sp500": 7801.77
+      "sp500": 7801.77,
+      "taiex": 49806.37
     },
     {
       "date": "2026-10-08",
       "vix": 15.41,
       "fg_score": 39.17,
       "fg_rating": "fear",
-      "sp500": 7765.36
+      "sp500": 7765.36,
+      "taiex": 49313.44
     },
     {
       "date": "2026-10-09",
       "vix": 14.84,
       "fg_score": 43.51,
       "fg_rating": "fear",
-      "sp500": 7811.54
+      "sp500": 7811.54,
+      "taiex": null
     },
     {
       "date": "2026-10-12",
       "vix": 15.21,
       "fg_score": 45.23,
       "fg_rating": "neutral",
-      "sp500": 7807.24
+      "sp500": 7807.24,
+      "taiex": 49301.96
     },
     {
       "date": "2026-10-13",
       "vix": 15.27,
       "fg_score": 45.6,
       "fg_rating": "neutral",
-      "sp500": 7805.45
+      "sp500": 7805.45,
+      "taiex": 48341.31
     },
     {
       "date": "2026-10-14",
       "vix": 16.87,
       "fg_score": 28.79,
       "fg_rating": "fear",
-      "sp500": 7718.94
+      "sp500": 7718.94,
+      "taiex": 48625.83
     },
     {
       "date": "2026-10-15",
       "vix": 16.46,
       "fg_score": 32.0,
       "fg_rating": "fear",
-      "sp500": 7744.06
+      "sp500": 7744.06,
+      "taiex": 46969.87
     },
     {
       "date": "2026-10-16",
       "vix": 19.99,
       "fg_score": 18.21,
       "fg_rating": "extreme fear",
-      "sp500": 7659.44
+      "sp500": 7659.44,
+      "taiex": 47111.26
     },
     {
       "date": "2026-10-19",
       "vix": 18.44,
       "fg_score": 19.51,
       "fg_rating": "extreme fear",
-      "sp500": 7690.73
+      "sp500": 7690.73,
+      "taiex": 46822.08
     },
     {
       "date": "2026-10-20",
       "vix": 17.31,
       "fg_score": 28.74,
       "fg_rating": "fear",
-      "sp500": 7712.57
+      "sp500": 7712.57,
+      "taiex": 46292.93
     },
     {
       "date": "2026-10-21",
       "vix": 16.68,
       "fg_score": 30.26,
       "fg_rating": "fear",
-      "sp500": 7757.17
+      "sp500": 7757.17,
+      "taiex": 46887.77
     },
     {
       "date": "2026-10-22",
       "vix": 19.03,
       "fg_score": 19.99,
       "fg_rating": "extreme fear",
-      "sp500": 7663.43
+      "sp500": 7663.43,
+      "taiex": 46041.43
     },
     {
       "date": "2026-10-23",
       "vix": 19.45,
       "fg_score": 16.69,
       "fg_rating": "extreme fear",
-      "sp500": 7623.68
+      "sp500": 7623.68,
+      "taiex": null
     },
     {
       "date": "2026-10-26",
       "vix": 18.39,
       "fg_score": 29.83,
       "fg_rating": "fear",
-      "sp500": 7676.77
+      "sp500": 7676.77,
+      "taiex": null
     },
     {
       "date": "2026-10-27",
       "vix": 17.52,
       "fg_score": 32.89,
       "fg_rating": "fear",
-      "sp500": 7722.6
+      "sp500": 7722.6,
+      "taiex": 46096.23
     },
     {
       "date": "2026-10-28",
       "vix": 16.91,
       "fg_score": 34.4,
       "fg_rating": "fear",
-      "sp500": 7743.98
+      "sp500": 7743.98,
+      "taiex": 47035.58
     },
     {
       "date": "2026-10-29",
       "vix": 17.2,
       "fg_score": 30.77,
       "fg_rating": "fear",
-      "sp500": 7720.39
+      "sp500": 7720.39,
+      "taiex": 46368.33
     },
     {
       "date": "2026-10-30",
       "vix": 19.42,
       "fg_score": 26.32,
       "fg_rating": "fear",
-      "sp500": 7580.07
+      "sp500": 7580.07,
+      "taiex": 45211.83
     },
     {
       "date": "2026-11-02",
       "vix": 21.15,
       "fg_score": 19.39,
       "fg_rating": "extreme fear",
-      "sp500": 7541.4
+      "sp500": 7541.4,
+      "taiex": 44920.14
     },
     {
       "date": "2026-11-03",
       "vix": 20.83,
       "fg_score": 23.54,
       "fg_rating": "extreme fear",
-      "sp500": 7568.92
+      "sp500": 7568.92,
+      "taiex": 43307.54
     },
     {
       "date": "2026-11-04",
       "vix": 16.61,
       "fg_score": 34.17,
       "fg_rating": "fear",
-      "sp500": 7688.62
+      "sp500": 7688.62,
+      "taiex": 42948.91
     },
     {
       "date": "2026-11-05",
       "vix": 28.18,
       "fg_score": 19.99,
       "fg_rating": "extreme fear",
-      "sp500": 7353.73
+      "sp500": 7353.73,
+      "taiex": 41574.72
     },
     {
       "date": "2026-11-06",
       "vix": 25.64,
       "fg_score": 24.35,
       "fg_rating": "extreme fear",
-      "sp500": 7376.86
+      "sp500": 7376.86,
+      "taiex": 39701.64
     },
     {
       "date": "2026-11-09",
       "vix": 19.92,
       "fg_score": 31.51,
       "fg_rating": "fear",
-      "sp500": 7549.94
+      "sp500": 7549.94,
+      "taiex": 41661.7
     },
     {
       "date": "2026-11-10",
       "vix": 19.46,
       "fg_score": 37.37,
       "fg_rating": "fear",
-      "sp500": 7520.93
+      "sp500": 7520.93,
+      "taiex": 42711.92
     },
     {
       "date": "2026-11-11",
       "vix": 17.49,
       "fg_score": 35.94,
       "fg_rating": "fear",
-      "sp500": 7619.38
+      "sp500": 7619.38,
+      "taiex": 44257.15
     },
     {
       "date": "2026-11-12",
       "vix": 18.7,
       "fg_score": 40.34,
       "fg_rating": "fear",
-      "sp500": 7592.4
+      "sp500": 7592.4,
+      "taiex": 43091.87
     },
     {
       "date": "2026-11-13",
       "vix": 19.3,
       "fg_score": 37.37,
       "fg_rating": "fear",
-      "sp500": 7561.67
+      "sp500": 7561.67,
+      "taiex": 43675.12
     },
     {
       "date": "2026-11-16",
       "vix": 22.91,
       "fg_score": 31.07,
       "fg_rating": "fear",
-      "sp500": 7416.59
+      "sp500": 7416.59,
+      "taiex": 41040.08
     },
     {
       "date": "2026-11-17",
       "vix": 25.46,
       "fg_score": 25.95,
       "fg_rating": "fear",
-      "sp500": 7340.53
+      "sp500": 7340.53,
+      "taiex": 40092.11
     },
     {
       "date": "2026-11-18",
       "vix": 24.56,
       "fg_score": 29.89,
       "fg_rating": "fear",
-      "sp500": 7323.63
+      "sp500": 7323.63,
+      "taiex": 40194.91
     },
     {
       "date": "2026-11-19",
       "vix": 28.44,
       "fg_score": 15.87,
       "fg_rating": "extreme fear",
-      "sp500": 7175.83
+      "sp500": 7175.83,
+      "taiex": 38426.89
     },
     {
       "date": "2026-11-20",
       "vix": 35.89,
       "fg_score": 18.59,
       "fg_rating": "extreme fear",
-      "sp500": 6910.39
+      "sp500": 6910.39,
+      "taiex": 36033.29
     },
     {
       "date": "2026-11-23",
       "vix": 26.62,
       "fg_score": 14.88,
       "fg_rating": "extreme fear",
-      "sp500": 7237.17
+      "sp500": 7237.17,
+      "taiex": 36811.89
     },
     {
       "date": "2026-11-24",
       "vix": 26.36,
       "fg_score": 10.96,
       "fg_rating": "extreme fear",
-      "sp500": 7201.09
+      "sp500": 7201.09,
+      "taiex": 40122.35
     },
     {
       "date": "2026-11-25",
       "vix": 28.29,
       "fg_score": 20.91,
       "fg_rating": "extreme fear",
-      "sp500": 7182.78
+      "sp500": 7182.78,
+      "taiex": 38195.43
     },
     {
       "date": "2026-11-26",
       "vix": 26.8,
       "fg_score": 21.34,
       "fg_rating": "extreme fear",
-      "sp500": null
+      "sp500": null,
+      "taiex": 39151.81
     },
     {
       "date": "2026-11-27",
       "vix": 23.81,
       "fg_score": 29.46,
       "fg_rating": "fear",
-      "sp500": 7297.49
+      "sp500": 7297.49,
+      "taiex": 39308.08
     },
     {
       "date": "2026-11-30",
       "vix": 21.96,
       "fg_score": 30.03,
       "fg_rating": "fear",
-      "sp500": 7344.73
+      "sp500": 7344.73,
+      "taiex": 41119.55
     },
     {
       "date": "2026-12-01",
       "vix": 19.26,
       "fg_score": 32.46,
       "fg_rating": "fear",
-      "sp500": 7404.2
+      "sp500": 7404.2,
+      "taiex": 41540.04
     },
     {
       "date": "2026-12-02",
       "vix": 18.38,
       "fg_score": 43.2,
       "fg_rating": "fear",
-      "sp500": 7401.26
+      "sp500": 7401.26,
+      "taiex": 41252.01
     },
     {
       "date": "2026-12-03",
       "vix": 18.46,
       "fg_score": 41.94,
       "fg_rating": "fear",
-      "sp500": 7405.98
+      "sp500": 7405.98,
+      "taiex": 42043.09
     },
     {
       "date": "2026-12-04",
       "vix": 21.67,
       "fg_score": 33.66,
       "fg_rating": "fear",
-      "sp500": 7297.07
+      "sp500": 7297.07,
+      "taiex": 40963.46
     },
     {
       "date": "2026-12-07",
       "vix": 23.26,
       "fg_score": 31.29,
       "fg_rating": "fear",
-      "sp500": 7222.54
+      "sp500": 7222.54,
+      "taiex": 38886.28
     },
     {
       "date": "2026-12-08",
       "vix": 21.83,
       "fg_score": 29.29,
       "fg_rating": "fear",
-      "sp500": 7257.08
+      "sp500": 7257.08,
+      "taiex": 38976.81
     },
     {
       "date": "2026-12-09",
       "vix": 20.73,
       "fg_score": 27.91,
       "fg_rating": "fear",
-      "sp500": 7258.07
+      "sp500": 7258.07,
+      "taiex": 38633.29
     },
     {
       "date": "2026-12-10",
       "vix": 26.23,
       "fg_score": 24.49,
       "fg_rating": "extreme fear",
-      "sp500": 7046.57
+      "sp500": 7046.57,
+      "taiex": 38880.12
     },
     {
       "date": "2026-12-11",
       "vix": 23.25,
       "fg_score": 27.8,
       "fg_rating": "fear",
-      "sp500": 7066.17
+      "sp500": 7066.17,
+      "taiex": 36814.39
     },
     {
       "date": "2026-12-14",
       "vix": 24.61,
       "fg_score": 25.77,
       "fg_rating": "fear",
-      "sp500": 6984.58
+      "sp500": 6984.58,
+      "taiex": 37028.17
     },
     {
       "date": "2026-12-15",
       "vix": 25.4,
       "fg_score": 24.03,
       "fg_rating": "extreme fear",
-      "sp500": 6893.46
+      "sp500": 6893.46,
+      "taiex": 36102.06
     },
     {
       "date": "2026-12-16",
       "vix": 23.77,
       "fg_score": 28.2,
       "fg_rating": "fear",
-      "sp500": 6974.08
+      "sp500": 6974.08,
+      "taiex": 36866.52
     },
     {
       "date": "2026-12-17",
       "vix": 20.38,
       "fg_score": 37.4,
       "fg_rating": "fear",
-      "sp500": 7196.6
+      "sp500": 7196.6,
+      "taiex": 38267.23
     },
     {
       "date": "2026-12-18",
       "vix": 17.39,
       "fg_score": 40.43,
       "fg_rating": "fear",
-      "sp500": 7301.33
+      "sp500": 7301.33,
+      "taiex": 38437.38
     }
   ]
 }

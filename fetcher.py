@@ -97,7 +97,12 @@ def _us_eastern_date_from_ts(ts_seconds: float) -> str:
     return datetime.fromtimestamp(ts_seconds, tz=est).strftime("%Y-%m-%d")
 
 
-def fetch_yahoo_series(symbol: str, label: str) -> dict[str, float]:
+def _tw_date_from_ts(ts_seconds: float) -> str:
+    tw_tz = timezone(timedelta(hours=8))
+    return datetime.fromtimestamp(ts_seconds, tz=tw_tz).strftime("%Y-%m-%d")
+
+
+def fetch_yahoo_series(symbol: str, label: str, use_tw_tz: bool = False) -> dict[str, float]:
     """Fetch up to 2 years of daily close values from Yahoo Finance."""
     encoded = symbol.replace("^", "%5E")
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{encoded}?range=2y&interval=1d"
@@ -107,22 +112,35 @@ def fetch_yahoo_series(symbol: str, label: str) -> dict[str, float]:
     timestamps = result.get("timestamp") or []
     closes = result["indicators"]["quote"][0].get("close") or []
 
+    date_fn = _tw_date_from_ts if use_tw_tz else _us_eastern_date_from_ts
+
     series_map: dict[str, float] = {}
     for ts, close in zip(timestamps, closes):
         if ts is None or close is None:
             continue
-        date_str = _us_eastern_date_from_ts(float(ts))
+        date_str = date_fn(float(ts))
         series_map[date_str] = round(float(close), 2)
 
     meta = result.get("meta") or {}
     market_price = meta.get("regularMarketPrice")
     market_time = meta.get("regularMarketTime")
     if market_price is not None and market_time is not None:
-        latest_date = _us_eastern_date_from_ts(float(market_time))
+        latest_date = date_fn(float(market_time))
         series_map[latest_date] = round(float(market_price), 2)
 
     logger.info("Fetched %d %s daily records from Yahoo Finance.", len(series_map), label)
     return series_map
+
+
+def fetch_taiex() -> tuple[dict[str, float], str]:
+    """Fetch Taiwan Weighted Index (TAIEX / ^TWII) daily close values."""
+    try:
+        data = fetch_yahoo_series("^TWII", "TAIEX", use_tw_tz=True)
+        if data:
+            return data, "yahoo_finance"
+    except Exception as exc:
+        logger.warning("Yahoo Finance TAIEX failed: %s", exc)
+    return {}, "unavailable"
 
 
 def fetch_vix_yahoo() -> dict[str, float]:
@@ -273,25 +291,31 @@ def run_fetch() -> dict[str, Any]:
     vix_map, vix_source = fetch_vix()
     fg_map, fg_source = fetch_cnn_fear_greed()
     sp500_map, sp500_source = fetch_sp500()
+    taiex_map, taiex_source = fetch_taiex()
 
-    # Backfill sp500 onto any older preserved records where available
+    # Backfill sp500 and taiex onto any older preserved records where available
     for date_str, rec in existing.items():
         if date_str in sp500_map:
             rec["sp500"] = sp500_map[date_str]
         elif "sp500" not in rec:
             rec["sp500"] = None
+        if date_str in taiex_map:
+            rec["taiex"] = taiex_map[date_str]
+        elif "taiex" not in rec:
+            rec["taiex"] = None
 
     # Merge aligned dates where both VIX and F&G are available
     common_dates = sorted(set(vix_map.keys()) & set(fg_map.keys()))
     for date_str in common_dates:
         fg_info = fg_map[date_str]
-        prev_sp500 = (existing.get(date_str) or {}).get("sp500")
+        prev_rec_old = existing.get(date_str) or {}
         existing[date_str] = {
             "date": date_str,
             "vix": vix_map[date_str],
             "fg_score": fg_info["fg_score"],
             "fg_rating": fg_info["fg_rating"],
-            "sp500": sp500_map.get(date_str, prev_sp500),
+            "sp500": sp500_map.get(date_str, prev_rec_old.get("sp500")),
+            "taiex": taiex_map.get(date_str, prev_rec_old.get("taiex")),
         }
 
     # If the very latest VIX date and F&G date differ by 1 day (e.g. market holiday / timing offset),
@@ -308,6 +332,7 @@ def run_fetch() -> dict[str, Any]:
             "vix": vix_source,
             "fg": fg_source,
             "sp500": sp500_source,
+            "taiex": taiex_source,
         },
         "count": len(merged_records),
         "records": merged_records,
@@ -324,6 +349,9 @@ def run_fetch() -> dict[str, Any]:
         if prev_rec and prev_rec.get("sp500") is not None
         else None
     )
+    taiex_recs = [r for r in merged_records if r.get("taiex") is not None]
+    taiex_val = float(taiex_recs[-1]["taiex"]) if taiex_recs else None
+    prev_taiex_val = float(taiex_recs[-2]["taiex"]) if len(taiex_recs) >= 2 else None
 
     vix_change = round(vix_val - float(prev_rec["vix"]), 2) if prev_rec else 0.0
     vix_change_pct = (
@@ -342,6 +370,16 @@ def run_fetch() -> dict[str, Any]:
         if sp500_val is not None and prev_sp500_val not in (None, 0)
         else 0.0
     )
+    taiex_change = (
+        round(taiex_val - prev_taiex_val, 2)
+        if taiex_val is not None and prev_taiex_val is not None
+        else 0.0
+    )
+    taiex_change_pct = (
+        round((taiex_change / prev_taiex_val) * 100.0, 2)
+        if taiex_val is not None and prev_taiex_val not in (None, 0)
+        else 0.0
+    )
 
     latest_payload = {
         "date": latest_rec["date"],
@@ -356,6 +394,9 @@ def run_fetch() -> dict[str, Any]:
         "sp500": sp500_val,
         "sp500_change": sp500_change,
         "sp500_change_pct": sp500_change_pct,
+        "taiex": taiex_val,
+        "taiex_change": taiex_change,
+        "taiex_change_pct": taiex_change_pct,
         "previous_date": prev_rec["date"] if prev_rec else None,
         "total_records": len(merged_records),
         "updated_at": now_iso,
@@ -363,6 +404,7 @@ def run_fetch() -> dict[str, Any]:
             "vix": vix_source,
             "fg": fg_source,
             "sp500": sp500_source,
+            "taiex": taiex_source,
         },
     }
 
@@ -376,18 +418,19 @@ def run_fetch() -> dict[str, Any]:
     )
 
     with HISTORY_CSV.open("w", encoding="utf-8", newline="") as fh:
-        writer = csv.DictWriter(fh, fieldnames=["date", "vix", "fg_score", "fg_rating", "sp500"])
+        writer = csv.DictWriter(fh, fieldnames=["date", "vix", "fg_score", "fg_rating", "sp500", "taiex"])
         writer.writeheader()
         writer.writerows(merged_records)
 
     logger.info(
-        "Saved %d records. Latest (%s): VIX=%.2f, F&G=%.2f (%s), S&P500=%s",
+        "Saved %d records. Latest (%s): VIX=%.2f, F&G=%.2f (%s), S&P500=%s, TAIEX=%s",
         len(merged_records),
         latest_rec["date"],
         vix_val,
         fg_val,
         latest_rec["fg_rating"],
         f"{sp500_val:.2f}" if sp500_val is not None else "N/A",
+        f"{taiex_val:.2f}" if taiex_val is not None else "N/A",
     )
     return latest_payload
 

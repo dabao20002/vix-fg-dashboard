@@ -6,13 +6,17 @@
   "futures_net_oi": -104631,
   "futures_long_oi": 3820,
   "futures_short_oi": 108451,
+  "taiex": 38437.38,
   "futures_oi_change": -2696,
+  "taiex_change": 170.15,
+  "taiex_change_pct": 0.44,
   "previous_date": "2026-12-17",
   "total_records": 250,
-  "updated_at": "2026-12-19T01:50:58Z",
+  "updated_at": "2026-12-20T09:33:08Z",
   "sources": {
     "margin_balance": "TWSE MI_MARGN",
     "foreign_net": "TWSE BFI82U",
-    "futures_oi": "TAIFEX TXF"
+    "futures_oi": "TAIFEX TXF",
+    "taiex": "yahoo_finance"
   }
 }

@@ -19,12 +19,16 @@
   "sp500": 7301.33,
   "sp500_change": 104.73,
   "sp500_change_pct": 1.46,
+  "taiex": 38437.38,
+  "taiex_change": 170.15,
+  "taiex_change_pct": 0.44,
   "previous_date": "2026-12-17",
   "total_records": 279,
-  "updated_at": "2026-12-18T21:59:19Z",
+  "updated_at": "2026-12-20T09:33:05Z",
   "sources": {
     "vix": "yahoo_finance",
     "fg": "cnn_dataviz",
-    "sp500": "yahoo_finance"
+    "sp500": "yahoo_finance",
+    "taiex": "yahoo_finance"
   }
 }
