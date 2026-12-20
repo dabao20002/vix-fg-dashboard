@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>VIX × CNN Fear &amp; Greed 儀表板</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="stylesheet" href="./style.css?v=20261220" />
+  <link rel="stylesheet" href="./style.css?v=20261220b" />
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
 </head>
 <body>
@@ -30,7 +30,7 @@
         </div>
       </header>
 
-      <!-- 書籤式頁面切換列 -->
+      <!-- 書籤式頁面切換列（4 分頁） -->
       <nav class="bookmark-tabs" role="tablist" aria-label="儀表板分頁">
         <button
           class="bookmark-tab active"
@@ -41,7 +41,7 @@
           data-page="scatter"
         >
           <span class="tab-dot"></span>
-          <span>情緒座標圖</span>
+          <span>情緒座標</span>
         </button>
         <button
           class="bookmark-tab"
@@ -52,7 +52,7 @@
           data-page="trend"
         >
           <span class="tab-dot"></span>
-          <span>情緒趨勢圖</span>
+          <span>情緒趨勢</span>
         </button>
         <button
           class="bookmark-tab"
@@ -64,6 +64,17 @@
         >
           <span class="tab-dot"></span>
           <span>台股籌碼</span>
+        </button>
+        <button
+          class="bookmark-tab"
+          id="tabBtnSignal"
+          role="tab"
+          aria-selected="false"
+          aria-controls="pageSignal"
+          data-page="signal"
+        >
+          <span class="tab-dot"></span>
+          <span>買賣指標</span>
         </button>
       </nav>
     </div>
@@ -338,6 +349,223 @@
       </section>
     </main>
 
+    <!-- ==================== 分頁 4：台股大盤綜合買賣指標（TAIEX Signal Plan） ==================== -->
+    <main id="pageSignal" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnSignal" hidden>
+      <!-- 左欄／頂部：今日綜合買賣分數 + 5 因子即時貢獻 + 權重滑桿 -->
+      <section class="signal-hero-card" aria-label="今日綜合買賣訊號">
+        <div class="signal-hero-top">
+          <div>
+            <div class="kpi-label">台股大盤綜合買賣分數</div>
+            <div class="signal-date-meta" id="signalDateMeta">載入計算中...</div>
+          </div>
+          <span class="zone-badge signal-badge" id="signalZoneBadge">--</span>
+        </div>
+
+        <div class="signal-score-row">
+          <span class="signal-score-num" id="signalScoreNum">--</span>
+          <span class="signal-score-scale">/ 範圍 -100 ~ +100</span>
+        </div>
+
+        <!-- 雙向燈號刻度條 (-100 ~ +100) -->
+        <div class="signal-meter">
+          <div class="meter-track signal-track">
+            <div class="signal-center-tick"></div>
+            <div class="meter-thumb" id="signalThumb" style="left: 50%"></div>
+          </div>
+          <div class="meter-scale">
+            <span>-100 賣</span><span>-35</span><span>-15</span><span>0</span><span>+15</span><span>+30</span><span>+100 買</span>
+          </div>
+        </div>
+
+        <!-- 5 項子指標今日拆解條 -->
+        <div class="subscore-list" id="signalSubscoreList"></div>
+      </section>
+
+      <!-- 互動權重調整面板（Σ w̃_i = 1） -->
+      <section class="signal-weights-card" aria-label="五項指標權重調整">
+        <div class="history-header">
+          <h3 class="history-title">權重設定（總和自動歸一化 = 1.00）</h3>
+          <span class="history-hint" id="weightSumTag">Σ w̃ = 1.00</span>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="預設策略風格">
+          <button class="preset-btn active" data-preset="balanced">均衡預設</button>
+          <button class="preset-btn" data-preset="contrarian">逆勢抄底</button>
+          <button class="preset-btn" data-preset="momentum">順勢法人</button>
+        </div>
+
+        <div class="weight-sliders">
+          <div class="weight-row">
+            <div class="weight-meta">
+              <span class="weight-label"><i class="line-swatch swatch-vix"></i>1. VIX（逆勢）</span>
+              <span class="weight-val" id="wValVix">0.15</span>
+            </div>
+            <input type="range" class="weight-range" id="sliderVix" data-w="vix" min="0" max="100" step="1" value="15" />
+          </div>
+
+          <div class="weight-row">
+            <div class="weight-meta">
+              <span class="weight-label"><i class="line-swatch swatch-fg"></i>2. CNN F&amp;G（逆勢）</span>
+              <span class="weight-val" id="wValFg">0.15</span>
+            </div>
+            <input type="range" class="weight-range" id="sliderFg" data-w="fg" min="0" max="100" step="1" value="15" />
+          </div>
+
+          <div class="weight-row">
+            <div class="weight-meta">
+              <span class="weight-label"><i class="line-swatch swatch-margin"></i>3. 融資餘額（逆勢）</span>
+              <span class="weight-val" id="wValMargin">0.20</span>
+            </div>
+            <input type="range" class="weight-range" id="sliderMargin" data-w="margin" min="0" max="100" step="1" value="20" />
+          </div>
+
+          <div class="weight-row">
+            <div class="weight-meta">
+              <span class="weight-label"><i class="line-swatch swatch-foreign"></i>4. 外資上市買賣超（順勢）</span>
+              <span class="weight-val" id="wValForeign">0.25</span>
+            </div>
+            <input type="range" class="weight-range" id="sliderForeign" data-w="foreign" min="0" max="100" step="1" value="25" />
+          </div>
+
+          <div class="weight-row">
+            <div class="weight-meta">
+              <span class="weight-label"><i class="line-swatch swatch-futures"></i>5. 外資台指期未平倉（相對）</span>
+              <span class="weight-val" id="wValFutures">0.25</span>
+            </div>
+            <input type="range" class="weight-range" id="sliderFutures" data-w="futures" min="0" max="100" step="1" value="25" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 歷史綜合分數 vs 台灣加權指數 TAIEX 疊圖 -->
+      <section class="chart-card signal-chart-card" aria-label="綜合買賣分數與大盤對照圖">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title">買賣分數 × 台灣加權指數 (TAIEX)</h2>
+            <p class="chart-subtitle">左軸: 綜合買賣分數 (-100~+100) &nbsp;·&nbsp; 右軸: 加權 TAIEX</p>
+          </div>
+          <span class="point-count" id="signalPointCount">-- 日</span>
+        </div>
+
+        <div id="signalChart" class="chart-canvas trend-canvas"></div>
+
+        <div class="controls-bar trend-controls-bar">
+          <div class="range-pills signal-range-pills" role="group" aria-label="買賣指標時間區間">
+            <button class="pill signal-pill" data-days="30">30D</button>
+            <button class="pill signal-pill active" data-days="90">90D</button>
+            <button class="pill signal-pill" data-days="180">6M</button>
+            <button class="pill signal-pill" data-days="365">1Y</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 全年實測回測驗證：5 級燈號分佈與後 10D/20D 平均報酬 -->
+      <section class="history-card signal-backtest-card" aria-label="全年實測回測驗證">
+        <div class="history-header">
+          <h3 class="history-title">5 級燈號實測回測統計（隨權重即時重算）</h3>
+          <span class="history-hint" id="signalEvalRange">--</span>
+        </div>
+        <div class="sig-zone-head">
+          <span>燈號區間</span>
+          <span>天數</span>
+          <span>後10日均</span>
+          <span>後20日均</span>
+        </div>
+        <div class="sig-zone-list" id="signalZoneStats"></div>
+      </section>
+
+      <!-- 歷史極端觸發點 Top 5（買訊 / 賣訊切換） -->
+      <section class="history-card signal-top5-card" aria-label="歷史極端訊號 Top 5">
+        <div class="history-header">
+          <h3 class="history-title">歷史極端觸發點 Top 5</h3>
+          <div class="mini-switch">
+            <button class="mini-tab active" data-top="buy">最高買訊</button>
+            <button class="mini-tab" data-top="sell">最低賣訊</button>
+          </div>
+        </div>
+        <div class="sig-top-list" id="signalTop5List"></div>
+      </section>
+
+      <!-- 近期 10 個交易日逐日拆解表 -->
+      <section class="history-card signal-recent-card" aria-label="近期逐日拆解明細">
+        <div class="history-header">
+          <h3 class="history-title">近期交易日逐日拆解</h3>
+          <span class="history-hint">TAIEX · S1~S5 · 總分</span>
+        </div>
+        <div class="sig-recent-list" id="signalRecentList"></div>
+      </section>
+
+      <!-- 完整公式規格書（taiex_signal_plan 所有規則與子公式） -->
+      <section class="formula-card" aria-label="台股大盤綜合買賣公式完整規格">
+        <div class="history-header">
+          <h3 class="history-title">公式完整規格書（TAIEX Signal Plan）</h3>
+          <span class="history-hint">量尺 -100 ~ +100</span>
+        </div>
+
+        <div class="formula-block">
+          <div class="formula-heading">總公式與動態權重歸一化</div>
+          <code class="formula-eq">w̃ᵢ = wᵢ / (w₁ + w₂ + w₃ + w₄ + w₅)　（Σ w̃ᵢ = 1）</code>
+          <code class="formula-eq">Signalₜ = w̃₁·S_VIX + w̃₂·S_FG + w̃₃·S_Margin + w̃₄·S_Foreign + w̃₅·S_Futures</code>
+          <p class="formula-desc">
+            5 項變數原始尺度與方向各異（例如外資台指期未平倉全年皆為結構性淨空單），須先各自標準化至 [-100, +100]，再進行加權合成：正值偏買、0 為中性、負值偏賣。
+          </p>
+        </div>
+
+        <div class="formula-grid">
+          <div class="formula-item">
+            <div class="formula-item-title"><i class="line-swatch swatch-vix"></i>① VIX 恐慌指數（逆勢指標）</div>
+            <code class="formula-eq">S_VIX = 100 × tanh((VIXₜ − 18) / 7)</code>
+            <p class="formula-desc">以歷史常態中位數 18 為零點；VIX 飆高代表恐慌超賣（正分偏買，如 25 → +76、32 → +96），過低代表自滿過熱（如 13 → -61）。</p>
+          </div>
+
+          <div class="formula-item">
+            <div class="formula-item-title"><i class="line-swatch swatch-fg"></i>② CNN Fear &amp; Greed（逆勢指標）</div>
+            <code class="formula-eq">S_FG = clip(2 × (50 − FGₜ), −100, +100)</code>
+            <p class="formula-desc">極度恐慌（FG &lt; 25）對應逆勢買點（如 FG=15 → +70）；極度貪婪（FG &gt; 75）對應減碼警戒（如 FG=80 → -60）。</p>
+          </div>
+
+          <div class="formula-item">
+            <div class="formula-item-title"><i class="line-swatch swatch-margin"></i>③ 上市融資餘額（逆勢籌碼安定度）</div>
+            <code class="formula-eq">z_lvl = (Mₜ − μ₆₀(M)) / σ₆₀(M)</code>
+            <code class="formula-eq">z_chg = (Mₜ − Mₜ₋₅) / σ₆₀(Δ₅M)</code>
+            <code class="formula-eq">S_Margin = −100 × tanh((0.5·z_lvl + 0.5·z_chg) / 1.8)</code>
+            <p class="formula-desc">採 60 日滾動視窗自動適應大盤市值漂移；融資回落／斷頭減碼（洗籌乾淨）給正分，創新高且短線急增（散戶過熱）給負分。</p>
+          </div>
+
+          <div class="formula-item">
+            <div class="formula-item-title"><i class="line-swatch swatch-foreign"></i>④ 外資當日上市買賣超（順勢現貨動能）</div>
+            <code class="formula-eq">F_blend = 0.7·Fₜ + 0.3·MA₅(F)</code>
+            <code class="formula-eq">S_Foreign = 100 × tanh(F_blend / (1.5 × σ₆₀(F)))</code>
+            <p class="formula-desc">以 0 億為多空原點，混合 70% 當日買賣超與 30% 近 5 日均值降雜訊；外資大買給正分、大賣給負分。</p>
+          </div>
+
+          <div class="formula-item">
+            <div class="formula-item-title"><i class="line-swatch swatch-futures"></i>⑤ 外資台指期未平倉（相對部位＋回補動能）</div>
+            <code class="formula-eq">z_oi = (OIₜ − μ₆₀(OI)) / σ₆₀(OI)</code>
+            <code class="formula-eq">z_chg = (OIₜ − OIₜ₋₅) / σ₆₀(Δ₅OI)</code>
+            <code class="formula-eq">S_Futures = 100 × tanh((0.7·z_oi + 0.3·z_chg) / 1.6)</code>
+            <p class="formula-desc">克服 ETF 套利造成的常態淨空單偏差：相較近 60 日均值空單大幅回補減少 → 正分偏多；空單加速擴大 → 負分偏空。</p>
+          </div>
+        </div>
+
+        <div class="formula-block">
+          <div class="formula-heading">5 級操作燈號區間與防呆規則</div>
+          <div class="rule-badges">
+            <span class="rule-chip sig-strong-buy">≥ +30 強力買進</span>
+            <span class="rule-chip sig-buy">+15 ~ +30 偏多買進</span>
+            <span class="rule-chip sig-neutral">-15 ~ +15 中性觀望</span>
+            <span class="rule-chip sig-caution">-35 ~ -15 偏空警戒</span>
+            <span class="rule-chip sig-sell">≤ -35 過熱賣出</span>
+          </div>
+          <ul class="formula-notes">
+            <li><b>台美休市對齊</b>：以台股交易日 t 為主軸，美股指標（VIX / F&amp;G）自動取 ≤ t 之最近一個有效美股交易日。</li>
+            <li><b>防呆與制衡</b>：若滾動 σ₆₀ 過小或樣本不足 5 筆安全回傳 0；左側逆勢（①②③）與右側順勢（④⑤）自然互相制衡，降低崩盤初期盲目接刀風險。</li>
+            <li><b>免責提醒</b>：本指標與歷史回測僅供量化研究與紀律參考，不構成任何投資建議。</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
     <!-- 底部資訊列 -->
     <footer class="app-footer">
       <span>每日收盤後自動更新 · <a href="./data/latest.json" target="_blank" rel="noopener">美股 JSON</a> · <a href="./data/tw_latest.json" target="_blank" rel="noopener">台股 JSON</a></span>
@@ -347,6 +575,6 @@
     <div id="toast" class="toast hidden" role="status"></div>
   </div>
 
-  <script src="./app.js?v=20261220"></script>
+  <script src="./app.js?v=20261220b"></script>
 </body>
 </html>

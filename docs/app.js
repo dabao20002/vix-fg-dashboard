@@ -36,6 +36,19 @@ const twVisible = {
   futures: true,
 };
 
+// Page 4 (TAIEX Buy/Sell Signal) state
+const SIGNAL_PRESETS = {
+  balanced: { vix: 15, fg: 15, margin: 20, foreign: 25, futures: 25 },
+  contrarian: { vix: 25, fg: 25, margin: 25, foreign: 10, futures: 15 },
+  momentum: { vix: 10, fg: 10, margin: 15, foreign: 35, futures: 30 },
+};
+const SIGNAL_STORAGE_KEY = "taiex_signal_weights_v1";
+let signalWeightsRaw = { ...SIGNAL_PRESETS.balanced };
+let selectedSignalDays = CONFIG.defaultRangeDays;
+let signalTopMode = "buy";
+let signalChart = null;
+let computedSignalSeries = [];
+
 // --- 標準分級判定（對齊 CNN 5級 & VIX 4級市場標準） ---
 function classifyFG(score) {
   if (score < 25) return { key: "extreme_fear", zh: "極度恐慌", en: "Extreme Fear" };
@@ -68,13 +81,14 @@ function showToast(msg, durationMs = 2600) {
   showToast._timer = setTimeout(() => el.classList.add("hidden"), durationMs);
 }
 
-// --- 書籤式分頁切換（情緒座標圖 / 情緒趨勢圖 / 台股籌碼） ---
+// --- 書籤式分頁切換（情緒座標 / 情緒趨勢 / 台股籌碼 / 買賣指標） ---
 function switchPage(page) {
   activePage = page;
   const pages = [
     { key: "scatter", btnId: "tabBtnScatter", panelId: "pageScatter" },
     { key: "trend", btnId: "tabBtnTrend", panelId: "pageTrend" },
     { key: "tw", btnId: "tabBtnTw", panelId: "pageTw" },
+    { key: "signal", btnId: "tabBtnSignal", panelId: "pageSignal" },
   ];
 
   pages.forEach(({ key, btnId, panelId }) => {
@@ -101,6 +115,9 @@ function switchPage(page) {
     } else if (page === "tw") {
       renderTwChart();
       if (twChart) twChart.resize();
+    } else if (page === "signal") {
+      renderSignalPage();
+      if (signalChart) signalChart.resize();
     }
   });
 }
@@ -173,12 +190,17 @@ async function loadData(preferCloudFirst = false) {
     // 同步載入台股籌碼資料（TWSE + TAIFEX）
     await loadTwData(preferCloudFirst);
 
+    // 同步計算分頁 4 買賣指標數據
+    recomputeSignalSeries();
+
     if (activePage === "scatter") {
       renderScatterChart();
     } else if (activePage === "trend") {
       renderTrendChart();
     } else if (activePage === "tw") {
       renderTwChart();
+    } else if (activePage === "signal") {
+      renderSignalPage();
     }
   } catch (err) {
     console.error(err);
@@ -1334,6 +1356,594 @@ function renderTwHistoryList() {
     .join("");
 }
 
+// --- 分頁 4：台股大盤綜合買賣指標計算與視覺化 (TAIEX Signal Plan) ---
+function loadSavedSignalWeights() {
+  try {
+    const raw = localStorage.getItem(SIGNAL_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      const keys = ["vix", "fg", "margin", "foreign", "futures"];
+      if (keys.every((k) => typeof parsed[k] === "number" && parsed[k] >= 0)) {
+        signalWeightsRaw = { ...parsed };
+      }
+    }
+  } catch (_) {
+    // Ignore storage errors
+  }
+}
+
+function saveSignalWeights() {
+  try {
+    localStorage.setItem(SIGNAL_STORAGE_KEY, JSON.stringify(signalWeightsRaw));
+  } catch (_) {
+    // Ignore storage errors
+  }
+}
+
+function getNormalizedWeights() {
+  const keys = ["vix", "fg", "margin", "foreign", "futures"];
+  const sum = keys.reduce((acc, k) => acc + Math.max(0, Number(signalWeightsRaw[k] || 0)), 0);
+  if (sum <= 0) {
+    return { vix: 0.2, fg: 0.2, margin: 0.2, foreign: 0.2, futures: 0.2 };
+  }
+  const norm = {};
+  keys.forEach((k) => {
+    norm[k] = Math.max(0, Number(signalWeightsRaw[k] || 0)) / sum;
+  });
+  return norm;
+}
+
+function syncWeightSlidersUI() {
+  const norm = getNormalizedWeights();
+  const map = [
+    ["vix", "sliderVix", "wValVix"],
+    ["fg", "sliderFg", "wValFg"],
+    ["margin", "sliderMargin", "wValMargin"],
+    ["foreign", "sliderForeign", "wValForeign"],
+    ["futures", "sliderFutures", "wValFutures"],
+  ];
+  map.forEach(([k, sliderId, valId]) => {
+    const sl = document.getElementById(sliderId);
+    const vl = document.getElementById(valId);
+    if (sl) sl.value = String(signalWeightsRaw[k]);
+    if (vl) vl.textContent = `${norm[k].toFixed(2)} (${Math.round(norm[k] * 100)}%)`;
+  });
+  const sumEl = document.getElementById("weightSumTag");
+  if (sumEl) {
+    const total = Object.values(norm).reduce((a, b) => a + b, 0);
+    sumEl.textContent = `Σ w̃ = ${total.toFixed(2)}`;
+  }
+}
+
+function classifySignalScore(score) {
+  if (score >= 30) return { key: "strong_buy", cls: "sig-strong-buy", label: "強力買進區" };
+  if (score >= 15) return { key: "buy", cls: "sig-buy", label: "偏多・分批買進" };
+  if (score > -15) return { key: "neutral", cls: "sig-neutral", label: "中性觀望區" };
+  if (score > -35) return { key: "caution", cls: "sig-caution", label: "偏空・減碼警戒" };
+  return { key: "sell", cls: "sig-sell", label: "過熱・偏空賣出區" };
+}
+
+function rollingMeanStd(arr, idx, window = 60) {
+  const start = Math.max(0, idx - window + 1);
+  const vals = [];
+  for (let j = start; j <= idx; j++) {
+    if (arr[j] !== null && arr[j] !== undefined && !Number.isNaN(arr[j])) {
+      vals.push(arr[j]);
+    }
+  }
+  if (vals.length < 5) return { mean: null, std: null };
+  const mean = vals.reduce((a, b) => a + b, 0) / vals.length;
+  const variance = vals.reduce((acc, v) => acc + (v - mean) * (v - mean), 0) / (vals.length - 1);
+  const std = Math.sqrt(variance);
+  return { mean, std: std > 1e-9 ? std : null };
+}
+
+function safeTanh(x) {
+  return Math.tanh(Math.max(-10, Math.min(10, x)));
+}
+
+function recomputeSignalSeries() {
+  if (!twRecords.length || !allRecords.length) {
+    computedSignalSeries = [];
+    return;
+  }
+
+  const usSorted = allRecords.slice().sort((a, b) => a.date.localeCompare(b.date));
+  const findUsOnOrBefore = (dateStr) => {
+    let best = null;
+    for (let i = 0; i < usSorted.length; i++) {
+      if (usSorted[i].date <= dateStr) {
+        best = usSorted[i];
+      } else {
+        break;
+      }
+    }
+    return best;
+  };
+
+  const n = twRecords.length;
+  const taiex = twRecords.map((r) => (r.taiex !== null && r.taiex !== undefined ? Number(r.taiex) : null));
+  const margin = twRecords.map((r) =>
+    r.margin_balance_billion !== null && r.margin_balance_billion !== undefined
+      ? Number(r.margin_balance_billion)
+      : null
+  );
+  const foreign = twRecords.map((r) =>
+    r.foreign_net_billion !== null && r.foreign_net_billion !== undefined
+      ? Number(r.foreign_net_billion)
+      : null
+  );
+  const futOi = twRecords.map((r) =>
+    r.futures_net_oi !== null && r.futures_net_oi !== undefined ? Number(r.futures_net_oi) : null
+  );
+
+  const marginChg5 = margin.map((v, i) =>
+    i >= 5 && v !== null && margin[i - 5] !== null ? v - margin[i - 5] : null
+  );
+  const futChg5 = futOi.map((v, i) =>
+    i >= 5 && v !== null && futOi[i - 5] !== null ? v - futOi[i - 5] : null
+  );
+  const foreignMa5 = foreign.map((v, i) => {
+    if (v === null) return null;
+    const slice = [];
+    for (let j = Math.max(0, i - 4); j <= i; j++) {
+      if (foreign[j] !== null) slice.push(foreign[j]);
+    }
+    return slice.length ? slice.reduce((a, b) => a + b, 0) / slice.length : null;
+  });
+
+  const w = getNormalizedWeights();
+  const out = [];
+
+  for (let i = 0; i < n; i++) {
+    if (i < 20) continue;
+    const d = twRecords[i].date;
+    const u = findUsOnOrBefore(d);
+    if (!u) continue;
+
+    const vix = Number(u.vix);
+    const fg = Number(u.fg_score);
+    if (margin[i] === null || foreign[i] === null || futOi[i] === null) continue;
+
+    const sVix = 100 * safeTanh((vix - 18) / 7);
+    const sFg = Math.max(-100, Math.min(100, 2 * (50 - fg)));
+
+    const mStat = rollingMeanStd(margin, i, 60);
+    const mcStat = rollingMeanStd(marginChg5, i, 60);
+    if (!mStat.std) continue;
+    const zMLvl = (margin[i] - mStat.mean) / mStat.std;
+    const zMChg = marginChg5[i] !== null && mcStat.std ? marginChg5[i] / mcStat.std : 0;
+    const sMargin = -100 * safeTanh((0.5 * zMLvl + 0.5 * zMChg) / 1.8);
+
+    const fStat = rollingMeanStd(foreign, i, 60);
+    if (!fStat.std) continue;
+    const fBlend = 0.7 * foreign[i] + 0.3 * (foreignMa5[i] ?? foreign[i]);
+    const sForeign = 100 * safeTanh(fBlend / (1.5 * fStat.std));
+
+    const oStat = rollingMeanStd(futOi, i, 60);
+    const ocStat = rollingMeanStd(futChg5, i, 60);
+    if (!oStat.std) continue;
+    const zOLvl = (futOi[i] - oStat.mean) / oStat.std;
+    const zOChg = futChg5[i] !== null && ocStat.std ? futChg5[i] / ocStat.std : 0;
+    const sFut = 100 * safeTanh((0.7 * zOLvl + 0.3 * zOChg) / 1.6);
+
+    const signal =
+      w.vix * sVix +
+      w.fg * sFg +
+      w.margin * sMargin +
+      w.foreign * sForeign +
+      w.futures * sFut;
+
+    const fwd10 =
+      i + 10 < n && taiex[i] && taiex[i + 10]
+        ? ((taiex[i + 10] - taiex[i]) / taiex[i]) * 100
+        : null;
+    const fwd20 =
+      i + 20 < n && taiex[i] && taiex[i + 20]
+        ? ((taiex[i + 20] - taiex[i]) / taiex[i]) * 100
+        : null;
+
+    out.push({
+      date: d,
+      taiex: taiex[i],
+      vix,
+      fg,
+      margin: margin[i],
+      foreign: foreign[i],
+      futOi: futOi[i],
+      sVix,
+      sFg,
+      sMargin,
+      sForeign,
+      sFut,
+      signal,
+      fwd10,
+      fwd20,
+    });
+  }
+
+  computedSignalSeries = out;
+}
+
+function renderSignalHero() {
+  if (!computedSignalSeries.length) return;
+  const latest = computedSignalSeries[computedSignalSeries.length - 1];
+  const zone = classifySignalScore(latest.signal);
+  const w = getNormalizedWeights();
+
+  const metaEl = document.getElementById("signalDateMeta");
+  if (metaEl) {
+    const txStr = latest.taiex ? `TAIEX ${formatNumber(latest.taiex, 2)}` : "";
+    metaEl.textContent = `${latest.date} · ${txStr}`;
+  }
+
+  const badgeEl = document.getElementById("signalZoneBadge");
+  if (badgeEl) {
+    badgeEl.textContent = zone.label;
+    badgeEl.className = `zone-badge signal-badge ${zone.cls}`;
+  }
+
+  const scoreEl = document.getElementById("signalScoreNum");
+  if (scoreEl) {
+    scoreEl.textContent = `${latest.signal >= 0 ? "+" : ""}${latest.signal.toFixed(1)}`;
+    scoreEl.className = `signal-score-num ${latest.signal >= 15 ? "tw-pos" : latest.signal <= -15 ? "tw-neg" : ""}`;
+  }
+
+  const thumbEl = document.getElementById("signalThumb");
+  if (thumbEl) {
+    const pct = Math.max(0, Math.min(100, ((latest.signal + 100) / 200) * 100));
+    thumbEl.style.left = `${pct}%`;
+  }
+
+  const items = [
+    {
+      label: "① VIX",
+      swatch: "swatch-vix",
+      raw: latest.vix.toFixed(2),
+      sub: latest.sVix,
+      contrib: w.vix * latest.sVix,
+    },
+    {
+      label: "② F&G",
+      swatch: "swatch-fg",
+      raw: latest.fg.toFixed(1),
+      sub: latest.sFg,
+      contrib: w.fg * latest.sFg,
+    },
+    {
+      label: "③ 融資",
+      swatch: "swatch-margin",
+      raw: `${formatNumber(latest.margin, 0)}億`,
+      sub: latest.sMargin,
+      contrib: w.margin * latest.sMargin,
+    },
+    {
+      label: "④ 外資現貨",
+      swatch: "swatch-foreign",
+      raw: `${latest.foreign >= 0 ? "+" : ""}${latest.foreign.toFixed(0)}億`,
+      sub: latest.sForeign,
+      contrib: w.foreign * latest.sForeign,
+    },
+    {
+      label: "⑤ 外資期貨",
+      swatch: "swatch-futures",
+      raw: `${formatNumber(latest.futOi, 0)}口`,
+      sub: latest.sFut,
+      contrib: w.futures * latest.sFut,
+    },
+  ];
+
+  const listEl = document.getElementById("signalSubscoreList");
+  if (listEl) {
+    listEl.innerHTML = items
+      .map((it) => {
+        const isPos = it.sub >= 0;
+        const widthPct = Math.min(50, Math.abs(it.sub) / 2);
+        const leftPct = isPos ? 50 : 50 - widthPct;
+        const fillColor = isPos ? "#f87171" : "#34d399";
+        const cls = isPos ? "tw-pos" : "tw-neg";
+        return `
+          <div class="subscore-item">
+            <div class="subscore-head">
+              <span class="subscore-name">
+                <i class="line-swatch ${it.swatch}"></i>${it.label}
+                <span class="subscore-raw">(${it.raw})</span>
+              </span>
+              <span class="subscore-nums">
+                <span class="${cls}">${it.sub >= 0 ? "+" : ""}${it.sub.toFixed(1)}</span>
+                <span style="color:#64748b;font-weight:500"> → ${it.contrib >= 0 ? "+" : ""}${it.contrib.toFixed(1)}</span>
+              </span>
+            </div>
+            <div class="subscore-bar-track">
+              <div class="subscore-bar-mid"></div>
+              <div class="subscore-bar-fill" style="left:${leftPct}%;width:${widthPct}%;background:${fillColor}"></div>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  }
+}
+
+function renderSignalChart() {
+  const container = document.getElementById("signalChart");
+  if (!container || document.getElementById("pageSignal").hidden) return;
+  if (!signalChart) {
+    signalChart = echarts.init(container, null, { renderer: "canvas" });
+  }
+
+  const records = filterListByDays(computedSignalSeries, selectedSignalDays);
+  const countEl = document.getElementById("signalPointCount");
+  if (countEl) countEl.textContent = `${records.length} 個交易日`;
+  if (!records.length) return;
+
+  const dates = records.map((r) => r.date);
+  const sigData = records.map((r) => Number(r.signal.toFixed(1)));
+  const txData = records.map((r) => (r.taiex !== null ? Number(r.taiex) : null));
+
+  const validTx = txData.filter((v) => v !== null);
+  const txMin = validTx.length ? Math.floor((Math.min(...validTx) * 0.98) / 500) * 500 : 25000;
+  const txMax = validTx.length ? Math.ceil((Math.max(...validTx) * 1.02) / 500) * 500 : 45000;
+
+  const isWide = container.clientWidth >= 430;
+
+  const option = {
+    animationDuration: 320,
+    grid: {
+      top: 28,
+      left: isWide ? 40 : 34,
+      right: isWide ? 48 : 42,
+      bottom: 30,
+    },
+    tooltip: {
+      trigger: "axis",
+      axisPointer: {
+        type: "line",
+        lineStyle: { color: "rgba(148, 163, 184, 0.45)", type: "dashed" },
+      },
+      backgroundColor: "rgba(15, 23, 42, 0.96)",
+      borderColor: "rgba(56, 189, 248, 0.45)",
+      borderWidth: 1,
+      textStyle: { color: "#f1f5f9", fontSize: 11.5 },
+      formatter: (params) => {
+        if (!params || !params.length) return "";
+        const d = params[0].axisValue;
+        const rec = records.find((r) => r.date === d);
+        if (!rec) return "";
+        const z = classifySignalScore(rec.signal);
+        const sColor = rec.signal >= 15 ? "#f87171" : rec.signal <= -15 ? "#34d399" : "#e2e8f0";
+        return `
+          <div style="font-weight:700;margin-bottom:4px;color:#e2e8f0">${d}</div>
+          <div>綜合分數：<b style="color:${sColor}">${rec.signal >= 0 ? "+" : ""}${rec.signal.toFixed(1)}</b> <span style="color:#94a3b8">(${z.label})</span></div>
+          <div>加權 TAIEX：<b style="color:#2dd4bf">${formatNumber(rec.taiex, 2)}</b></div>
+          <div style="margin-top:4px;font-size:10.5px;color:#94a3b8">
+            S1(VIX): ${rec.sVix >= 0 ? "+" : ""}${rec.sVix.toFixed(0)} ·
+            S2(F&G): ${rec.sFg >= 0 ? "+" : ""}${rec.sFg.toFixed(0)} ·
+            S3(融資): ${rec.sMargin >= 0 ? "+" : ""}${rec.sMargin.toFixed(0)}<br/>
+            S4(外資): ${rec.sForeign >= 0 ? "+" : ""}${rec.sForeign.toFixed(0)} ·
+            S5(期貨): ${rec.sFut >= 0 ? "+" : ""}${rec.sFut.toFixed(0)}
+          </div>
+        `;
+      },
+    },
+    xAxis: {
+      type: "category",
+      data: dates,
+      boundaryGap: false,
+      axisLine: { lineStyle: { color: "rgba(148,163,184,0.35)" } },
+      axisTick: { show: false },
+      axisLabel: {
+        color: "#94a3b8",
+        fontSize: 9.5,
+        formatter: (val) =>
+          selectedSignalDays >= 365 ? `${val.slice(2, 4)}/${val.slice(5, 7)}` : `${val.slice(5, 7)}/${val.slice(8, 10)}`,
+      },
+    },
+    yAxis: [
+      {
+        type: "value",
+        name: "分數",
+        nameGap: 10,
+        nameTextStyle: { color: "#f87171", fontSize: 9, fontWeight: 700, align: "left" },
+        position: "left",
+        min: -100,
+        max: 100,
+        interval: 50,
+        axisLine: { show: true, lineStyle: { color: "rgba(148, 163, 184, 0.4)" } },
+        axisLabel: { color: "#cbd5e1", fontSize: 9, margin: 4 },
+        splitLine: { show: true, lineStyle: { color: "rgba(148, 163, 184, 0.12)", type: "dashed" } },
+      },
+      {
+        type: "value",
+        name: "TAIEX",
+        nameGap: 10,
+        nameTextStyle: { color: "#2dd4bf", fontSize: 9, fontWeight: 700, align: "right" },
+        position: "right",
+        min: txMin,
+        max: txMax,
+        splitNumber: 4,
+        axisLine: { show: true, lineStyle: { color: "rgba(45, 212, 191, 0.48)" } },
+        axisLabel: {
+          color: "#5eead4",
+          fontSize: 8.5,
+          margin: 4,
+          formatter: (v) => `${(v / 1000).toFixed(1)}k`,
+        },
+        splitLine: { show: false },
+      },
+    ],
+    series: [
+      {
+        name: "買賣分數",
+        type: "line",
+        yAxisIndex: 0,
+        data: sigData,
+        showSymbol: false,
+        smooth: 0.15,
+        lineStyle: { width: 2.2, color: "#f97316" },
+        itemStyle: { color: "#f97316" },
+        areaStyle: {
+          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+            { offset: 0, color: "rgba(239, 68, 68, 0.25)" },
+            { offset: 0.5, color: "rgba(148, 163, 184, 0.03)" },
+            { offset: 1, color: "rgba(16, 185, 129, 0.25)" },
+          ]),
+        },
+        markArea: {
+          silent: true,
+          data: [
+            [{ yAxis: 30, itemStyle: { color: "rgba(239, 68, 68, 0.14)" } }, { yAxis: 100 }],
+            [{ yAxis: -100, itemStyle: { color: "rgba(16, 185, 129, 0.14)" } }, { yAxis: -35 }],
+          ],
+        },
+        markLine: {
+          silent: true,
+          symbol: ["none", "none"],
+          lineStyle: { color: "rgba(148, 163, 184, 0.32)", type: "dashed", width: 1 },
+          label: { show: true, fontSize: 8.5, color: "#94a3b8", position: "insideEndTop" },
+          data: [
+            { yAxis: 30, lineStyle: { color: "rgba(239, 68, 68, 0.55)" }, label: { formatter: "+30 強買" } },
+            { yAxis: 15, lineStyle: { color: "rgba(249, 115, 22, 0.35)" }, label: { show: false } },
+            { yAxis: 0, lineStyle: { color: "rgba(148, 163, 184, 0.35)", type: "solid" }, label: { show: false } },
+            { yAxis: -15, lineStyle: { color: "rgba(34, 197, 94, 0.35)" }, label: { show: false } },
+            { yAxis: -35, lineStyle: { color: "rgba(16, 185, 129, 0.55)" }, label: { formatter: "-35 賣出" } },
+          ],
+        },
+        z: 3,
+      },
+      {
+        name: "TAIEX",
+        type: "line",
+        yAxisIndex: 1,
+        data: txData,
+        connectNulls: true,
+        showSymbol: false,
+        smooth: 0.1,
+        lineStyle: { color: "#2dd4bf", width: 2 },
+        itemStyle: { color: "#2dd4bf" },
+        z: 5,
+      },
+    ],
+  };
+
+  signalChart.setOption(option, true);
+}
+
+function renderSignalBacktestTables() {
+  const zoneEl = document.getElementById("signalZoneStats");
+  const topEl = document.getElementById("signalTop5List");
+  const recentEl = document.getElementById("signalRecentList");
+  const rangeEl = document.getElementById("signalEvalRange");
+  if (!computedSignalSeries.length) return;
+
+  if (rangeEl) {
+    rangeEl.textContent = `${computedSignalSeries[0].date} ~ ${computedSignalSeries[computedSignalSeries.length - 1].date} (${computedSignalSeries.length}日)`;
+  }
+
+  // 1. 5 級燈號回測統計
+  const buckets = [
+    { label: "≥ +30 強力買進", cls: "sig-strong-buy", fn: (s) => s >= 30 },
+    { label: "+15 ~ +30 偏多買進", cls: "sig-buy", fn: (s) => s >= 15 && s < 30 },
+    { label: "-15 ~ +15 中性觀望", cls: "sig-neutral", fn: (s) => s > -15 && s < 15 },
+    { label: "-35 ~ -15 減碼警戒", cls: "sig-caution", fn: (s) => s > -35 && s <= -15 },
+    { label: "≤ -35 過熱賣出", cls: "sig-sell", fn: (s) => s <= -35 },
+  ];
+
+  const avgFmt = (vals) => {
+    if (!vals.length) return "--";
+    const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
+    const cls = avg > 0 ? "tw-pos" : avg < 0 ? "tw-neg" : "";
+    return `<b class="${cls}">${avg >= 0 ? "+" : ""}${avg.toFixed(2)}%</b>`;
+  };
+
+  if (zoneEl) {
+    zoneEl.innerHTML = buckets
+      .map((b) => {
+        const sub = computedSignalSeries.filter((r) => b.fn(r.signal));
+        const f10 = sub.map((r) => r.fwd10).filter((v) => v !== null);
+        const f20 = sub.map((r) => r.fwd20).filter((v) => v !== null);
+        return `
+          <div class="sig-zone-row">
+            <span><span class="mini-tag ${b.cls}">${b.label}</span></span>
+            <span>${sub.length} 天</span>
+            <span>${avgFmt(f10)}</span>
+            <span>${avgFmt(f20)}</span>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  // 2. 歷史極端觸發點 Top 5 (最高買訊 / 最低賣訊)
+  if (topEl) {
+    const sorted = computedSignalSeries
+      .slice()
+      .sort((a, b) => (signalTopMode === "buy" ? b.signal - a.signal : a.signal - b.signal))
+      .slice(0, 5);
+
+    topEl.innerHTML = sorted
+      .map((r) => {
+        const z = classifySignalScore(r.signal);
+        const fwdStr =
+          r.fwd20 !== null
+            ? `後20日 <b class="${r.fwd20 > 0 ? "tw-pos" : "tw-neg"}">${r.fwd20 >= 0 ? "+" : ""}${r.fwd20.toFixed(2)}%</b>`
+            : `<span style="color:#64748b">近期觀察中</span>`;
+        return `
+          <div class="sig-top-row">
+            <div class="sig-top-main">
+              <span><b>${r.date}</b> · TAIEX ${formatNumber(r.taiex, 0)}</span>
+              <span>
+                <span class="mini-tag ${z.cls}">${r.signal >= 0 ? "+" : ""}${r.signal.toFixed(1)}</span>
+                &nbsp;${fwdStr}
+              </span>
+            </div>
+            <div class="sig-subs-inline">
+              <span>VIX ${r.sVix >= 0 ? "+" : ""}${r.sVix.toFixed(0)}</span>
+              <span>F&amp;G ${r.sFg >= 0 ? "+" : ""}${r.sFg.toFixed(0)}</span>
+              <span>融資 ${r.sMargin >= 0 ? "+" : ""}${r.sMargin.toFixed(0)}</span>
+              <span>外資 ${r.sForeign >= 0 ? "+" : ""}${r.sForeign.toFixed(0)}</span>
+              <span>期貨 ${r.sFut >= 0 ? "+" : ""}${r.sFut.toFixed(0)}</span>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  }
+
+  // 3. 近期 10 個交易日逐日拆解
+  if (recentEl) {
+    const recent = computedSignalSeries.slice(-10).reverse();
+    recentEl.innerHTML = recent
+      .map((r) => {
+        const z = classifySignalScore(r.signal);
+        return `
+          <div class="sig-recent-row">
+            <div class="sig-recent-main">
+              <span><b>${r.date}</b> · TAIEX ${formatNumber(r.taiex, 0)}</span>
+              <span class="mini-tag ${z.cls}">${r.signal >= 0 ? "+" : ""}${r.signal.toFixed(1)} (${z.label.split("・")[0]})</span>
+            </div>
+            <div class="sig-subs-inline">
+              <span>S1:${r.sVix >= 0 ? "+" : ""}${r.sVix.toFixed(0)}</span>
+              <span>S2:${r.sFg >= 0 ? "+" : ""}${r.sFg.toFixed(0)}</span>
+              <span>S3:${r.sMargin >= 0 ? "+" : ""}${r.sMargin.toFixed(0)}</span>
+              <span>S4:${r.sForeign >= 0 ? "+" : ""}${r.sForeign.toFixed(0)}</span>
+              <span>S5:${r.sFut >= 0 ? "+" : ""}${r.sFut.toFixed(0)}</span>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+  }
+}
+
+function renderSignalPage() {
+  syncWeightSlidersUI();
+  recomputeSignalSeries();
+  renderSignalHero();
+  renderSignalChart();
+  renderSignalBacktestTables();
+}
+
 // --- 渲染分頁 1：底部近期每日紀錄清單 ---
 function renderHistoryList() {
   const listEl = document.getElementById("historyList");
@@ -1459,6 +2069,50 @@ function bindEvents() {
     });
   });
 
+  // Page 4: 買賣指標時間區間 (30D / 90D / 6M / 1Y)
+  document.querySelectorAll(".signal-pill").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".signal-pill").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedSignalDays = Number(btn.dataset.days);
+      renderSignalChart();
+    });
+  });
+
+  // Page 4: 權重預設切換
+  document.querySelectorAll(".preset-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const presetKey = btn.dataset.preset;
+      if (!SIGNAL_PRESETS[presetKey]) return;
+      document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      signalWeightsRaw = { ...SIGNAL_PRESETS[presetKey] };
+      saveSignalWeights();
+      renderSignalPage();
+    });
+  });
+
+  // Page 4: 5 條權重滑桿即時連動
+  document.querySelectorAll(".weight-range").forEach((slider) => {
+    slider.addEventListener("input", () => {
+      const key = slider.dataset.w;
+      signalWeightsRaw[key] = Number(slider.value);
+      document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+      saveSignalWeights();
+      renderSignalPage();
+    });
+  });
+
+  // Page 4: 歷史極端 Top 5 切換（最高買訊 / 最低賣訊）
+  document.querySelectorAll(".mini-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".mini-tab").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      signalTopMode = btn.dataset.top;
+      renderSignalBacktestTables();
+    });
+  });
+
   const handleViewportChange = () => {
     clearTimeout(handleViewportChange._timer);
     handleViewportChange._timer = setTimeout(() => {
@@ -1471,6 +2125,9 @@ function bindEvents() {
       } else if (activePage === "tw") {
         if (twChart) twChart.resize();
         renderTwChart();
+      } else if (activePage === "signal") {
+        if (signalChart) signalChart.resize();
+        renderSignalChart();
       }
     }, 120);
   };
@@ -1500,6 +2157,8 @@ function bindEvents() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  loadSavedSignalWeights();
+  syncWeightSlidersUI();
   bindEvents();
   loadData(false);
 });

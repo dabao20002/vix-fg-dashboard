@@ -119,11 +119,11 @@ body {
   to { transform: rotate(360deg); }
 }
 
-/* 書籤式分頁切換列（3 分頁） */
+/* 書籤式分頁切換列（4 分頁） */
 .bookmark-tabs {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 5px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
   padding: 0 2px;
   border-bottom: 1px solid rgba(56, 189, 248, 0.25);
 }
@@ -133,16 +133,16 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  padding: 9px 6px 8px;
+  gap: 4px;
+  padding: 9px 4px 8px;
   border: 1px solid var(--border);
   border-bottom: none;
-  border-radius: 12px 12px 0 0;
+  border-radius: 11px 11px 0 0;
   background: rgba(15, 23, 42, 0.58);
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
-  letter-spacing: 0.1px;
+  letter-spacing: 0px;
   cursor: pointer;
   transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
   margin-bottom: -1px;
@@ -326,6 +326,424 @@ body {
 
 .tw-history-row .history-date {
   text-align: left;
+}
+
+/* ==================== 分頁 4：台股綜合買賣指標樣式 ==================== */
+.signal-hero-card,
+.signal-weights-card,
+.formula-card {
+  background: linear-gradient(180deg, #131f36 0%, #0f172a 100%);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+.signal-hero-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.signal-date-meta {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.signal-score-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 6px 0 6px;
+}
+
+.signal-score-num {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.6px;
+}
+
+.signal-score-scale {
+  font-size: 11px;
+  color: var(--dim);
+}
+
+.signal-meter {
+  margin: 4px 0 10px;
+}
+
+.signal-track {
+  background: linear-gradient(90deg, #10b981 0%, #22c55e 30%, #64748b 50%, #f97316 68%, #ef4444 100%);
+}
+
+.signal-center-tick {
+  position: absolute;
+  left: 50%;
+  top: -2px;
+  width: 2px;
+  height: 10px;
+  background: rgba(248, 250, 252, 0.65);
+  transform: translateX(-50%);
+}
+
+/* 5 級燈號色彩（台股慣例：買進偏紅、賣出偏綠） */
+.sig-strong-buy {
+  background: rgba(239, 68, 68, 0.24) !important;
+  color: #fca5a5 !important;
+  border: 1px solid rgba(239, 68, 68, 0.55) !important;
+}
+
+.sig-buy {
+  background: rgba(249, 115, 22, 0.22) !important;
+  color: #fdba74 !important;
+  border: 1px solid rgba(249, 115, 22, 0.5) !important;
+}
+
+.sig-neutral {
+  background: rgba(148, 163, 184, 0.18) !important;
+  color: #cbd5e1 !important;
+  border: 1px solid rgba(148, 163, 184, 0.38) !important;
+}
+
+.sig-caution {
+  background: rgba(34, 197, 94, 0.2) !important;
+  color: #86efac !important;
+  border: 1px solid rgba(34, 197, 94, 0.45) !important;
+}
+
+.sig-sell {
+  background: rgba(16, 185, 129, 0.24) !important;
+  color: #6ee7b7 !important;
+  border: 1px solid rgba(16, 185, 129, 0.55) !important;
+}
+
+/* 5 子指標今日貢獻條 */
+.subscore-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.subscore-item {
+  background: rgba(15, 23, 42, 0.62);
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+
+.subscore-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  margin-bottom: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.subscore-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.subscore-raw {
+  color: var(--dim);
+  font-weight: 500;
+  margin-left: 3px;
+}
+
+.subscore-nums {
+  font-weight: 700;
+}
+
+.subscore-bar-track {
+  position: relative;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.14);
+  overflow: hidden;
+}
+
+.subscore-bar-mid {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  background: rgba(248, 250, 252, 0.35);
+}
+
+.subscore-bar-fill {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-radius: 999px;
+}
+
+/* 權重預設與滑桿 */
+.preset-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.preset-btn {
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.7);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 4px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.preset-btn.active {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: rgba(56, 189, 248, 0.65);
+  color: #e0f2fe;
+}
+
+.weight-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.weight-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.weight-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+}
+
+.weight-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.weight-val {
+  color: var(--cyan);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.weight-range {
+  width: 100%;
+  accent-color: var(--cyan);
+  height: 5px;
+  cursor: pointer;
+  margin: 0;
+}
+
+.signal-range-pills {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.signal-range-pills .pill {
+  padding: 7px 0;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* 回測 5 級燈號統計表 */
+.sig-zone-head,
+.sig-zone-row {
+  display: grid;
+  grid-template-columns: 1.4fr 48px 1fr 1fr;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.sig-zone-head {
+  padding: 0 8px 5px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--dim);
+}
+
+.sig-zone-head span:first-child,
+.sig-zone-row span:first-child {
+  text-align: left;
+}
+
+.sig-zone-list,
+.sig-top-list,
+.sig-recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sig-zone-row {
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.62);
+  font-size: 11.5px;
+}
+
+/* 極端 Top 5 切換 */
+.mini-switch {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.mini-tab {
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.7);
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.mini-tab.active {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: rgba(56, 189, 248, 0.65);
+  color: #e0f2fe;
+}
+
+.sig-top-row,
+.sig-recent-row {
+  background: rgba(15, 23, 42, 0.62);
+  border-radius: 8px;
+  padding: 7px 8px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sig-top-main,
+.sig-recent-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.sig-subs-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* 完整公式規格書 */
+.formula-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.formula-block {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.formula-heading {
+  font-size: 12px;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.formula-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.formula-item {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.formula-item-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.formula-eq {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  font-size: 10.8px;
+  color: #7dd3fc;
+  background: rgba(2, 6, 23, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  border-radius: 6px;
+  padding: 4px 7px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.formula-desc {
+  margin: 2px 0 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.rule-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 2px 0 4px;
+}
+
+.rule-chip {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.formula-notes {
+  margin: 2px 0 0;
+  padding-left: 16px;
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.formula-notes li {
+  margin-bottom: 3px;
 }
 
 .switch-pill {
@@ -1199,6 +1617,54 @@ body {
     grid-template-columns: 60px 1fr 1fr 1fr;
     padding: 3.5px 4px;
     font-size: 9.5px;
+  }
+
+  /* 分頁 4（買賣指標）：橫向手機／摺疊機雙欄佈局 */
+  #pageSignal:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(270px, 38%) 1fr;
+    gap: 8px;
+    align-items: start;
+  }
+
+  #pageSignal .signal-hero-card {
+    grid-column: 1;
+    padding: 9px 10px;
+  }
+
+  #pageSignal .signal-score-num {
+    font-size: 26px;
+  }
+
+  #pageSignal .signal-chart-card {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    padding: 8px 10px 7px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  #pageSignal .signal-weights-card {
+    grid-column: 1;
+    padding: 9px 10px;
+  }
+
+  #pageSignal .trend-canvas {
+    height: clamp(230px, calc(100dvh - 150px), 560px);
+  }
+
+  #pageSignal .signal-backtest-card,
+  #pageSignal .signal-top5-card,
+  #pageSignal .signal-recent-card,
+  #pageSignal .formula-card {
+    grid-column: 1 / -1;
+  }
+
+  #pageSignal .formula-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
   }
 
   .app-footer {
