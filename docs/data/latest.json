@@ -1,20 +1,20 @@
 {
   "date": "2026-12-22",
-  "vix": 17.65,
-  "vix_change": 0.65,
-  "vix_change_pct": 3.82,
+  "vix": 17.63,
+  "vix_change": 0.63,
+  "vix_change_pct": 3.71,
   "vix_zone": {
     "key": "normal",
     "en": "Normal",
     "zh": "正常區間"
   },
-  "fg_score": 54.26,
+  "fg_score": 42.63,
   "fg_change": 0.0,
-  "fg_rating": "neutral",
+  "fg_rating": "fear",
   "fg_zone": {
-    "key": "neutral",
-    "en": "Neutral",
-    "zh": "中性"
+    "key": "fear",
+    "en": "Fear",
+    "zh": "恐慌"
   },
   "sp500": null,
   "sp500_change": 0.0,
@@ -24,7 +24,7 @@
   "taiex_change_pct": -2.16,
   "previous_date": "2026-12-21",
   "total_records": 281,
-  "updated_at": "2026-12-22T09:17:01Z",
+  "updated_at": "2026-12-22T14:24:07Z",
   "sources": {
     "vix": "yahoo_finance",
     "fg": "cnn_dataviz",
