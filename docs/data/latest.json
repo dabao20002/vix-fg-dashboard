@@ -8,13 +8,13 @@
     "en": "Normal",
     "zh": "正常區間"
   },
-  "fg_score": 44.03,
-  "fg_change": -0.08,
-  "fg_rating": "fear",
+  "fg_score": 48.91,
+  "fg_change": 4.8,
+  "fg_rating": "neutral",
   "fg_zone": {
-    "key": "fear",
-    "en": "Fear",
-    "zh": "恐慌"
+    "key": "neutral",
+    "en": "Neutral",
+    "zh": "中性"
   },
   "sp500": null,
   "sp500_change": 0.0,
@@ -24,7 +24,7 @@
   "taiex_change_pct": -3.61,
   "previous_date": "2026-12-22",
   "total_records": 282,
-  "updated_at": "2026-12-23T09:16:53Z",
+  "updated_at": "2026-12-23T14:25:09Z",
   "sources": {
     "vix": "yahoo_finance",
     "fg": "cnn_dataviz",

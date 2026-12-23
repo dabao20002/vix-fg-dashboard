@@ -1,8 +1,8 @@
 {
   "date": "2026-12-23",
-  "margin_balance_billion": null,
-  "margin_change_billion": null,
-  "foreign_net_billion": 103.9,
+  "margin_balance_billion": 4202.3,
+  "margin_change_billion": -41.03,
+  "foreign_net_billion": 104.37,
   "futures_net_oi": -98603,
   "futures_long_oi": 6379,
   "futures_short_oi": 104982,
@@ -12,7 +12,7 @@
   "taiex_change_pct": -3.61,
   "previous_date": "2026-12-22",
   "total_records": 253,
-  "updated_at": "2026-12-23T09:16:56Z",
+  "updated_at": "2026-12-23T14:25:11Z",
   "sources": {
     "margin_balance": "TWSE MI_MARGN",
     "foreign_net": "TWSE BFI82U",
