@@ -2256,21 +2256,16 @@ function runBacktestSimulation() {
   }
 
   const lastPrice = chartPrices[chartPrices.length - 1];
-  const endDateMs = new Date(actualEndStr + "T00:00:00Z").getTime();
   const endingMarketValue = shares * lastPrice;
 
   // 1. 總投入成本（累計買進 + 買賣手續費與證交稅 − 賣出總額）
   const netInvestedCost = totalBuyGross + totalFees - totalSellGross;
-  // 3. 最終資產（期末持股現值 + 累計現金股息）
-  const finalAssets = endingMarketValue + totalDividends;
-  const totalProfit = finalAssets - netInvestedCost;
-
-  // 4. 真實資金加權年化報酬率 (XIRR)
-  const xirrFlows = cashflows.slice();
-  if (endingMarketValue > 0) {
-    xirrFlows.push({ amount: endingMarketValue, dateMs: endDateMs });
-  }
-  const xirr = computeXIRR(xirrFlows);
+  // 3. 最終資產（期末持股現值，不含已分列的股息，避免重複計算）
+  const finalAssets = endingMarketValue;
+  // 總淨損益 = 最終資產 + 股息 − 總投入成本
+  const totalProfit = finalAssets + totalDividends - netInvestedCost;
+  // 4. 總報酬率 = (最終資產 + 股息 − 總投入成本) / 總投入成本
+  const totalReturnRate = netInvestedCost > 0 ? totalProfit / netInvestedCost : null;
 
   return {
     etf: selectedBtEtf,
@@ -2299,7 +2294,7 @@ function runBacktestSimulation() {
     endingMarketValue,
     finalAssets,
     totalProfit,
-    xirr,
+    totalReturnRate,
     tradeLogs,
   };
 }
@@ -2483,19 +2478,19 @@ function renderBacktestResults(res) {
   divEl.textContent = formatTwdWan(res.totalDividends);
   divSubEl.textContent = `真實除息累計 ${res.divCount} 次配息`;
 
-  // 3. 最終資產（期末持股現值 + 累計股息）
+  // 3. 最終資產（期末持股現值）
   finalEl.textContent = formatTwdWan(res.finalAssets);
   finalEl.className = `bt-metric-val ${res.totalProfit >= 0 ? "tw-pos" : "tw-neg"}`;
-  finalSubEl.textContent = `持股 ${formatNumber(Math.round(res.shares), 0)} 股 (${formatTwdWan(res.endingMarketValue)}) + 股息`;
+  finalSubEl.textContent = `期末持股 ${formatNumber(Math.round(res.shares), 0)} 股 × ${res.lastPrice.toFixed(2)} 元`;
 
-  // 4. 年化報酬率 (XIRR)
-  if (res.xirr !== null) {
-    const irrPct = res.xirr * 100;
-    irrEl.textContent = `${irrPct >= 0 ? "+" : ""}${irrPct.toFixed(2)}%`;
-    irrEl.className = `bt-metric-val ${irrPct >= 0 ? "tw-pos" : "tw-neg"}`;
+  // 4. 總報酬率 = (最終資產 + 股息 − 總投入成本) / 總投入成本
+  if (res.totalReturnRate !== null) {
+    const roiPct = res.totalReturnRate * 100;
+    irrEl.textContent = `${roiPct >= 0 ? "+" : ""}${roiPct.toFixed(2)}%`;
+    irrEl.className = `bt-metric-val ${roiPct >= 0 ? "tw-pos" : "tw-neg"}`;
   } else {
-    irrEl.textContent = "--";
-    irrEl.className = "bt-metric-val";
+    irrEl.textContent = res.totalProfit >= 0 ? "已回本 (零成本)" : "--";
+    irrEl.className = `bt-metric-val ${res.totalProfit >= 0 ? "tw-pos" : ""}`;
   }
   const profitSign = res.totalProfit >= 0 ? "+" : "";
   irrSubEl.textContent = `淨損益 ${profitSign}${formatTwdWan(res.totalProfit)} · 買 ${res.buyCount} / 賣 ${res.sellCount} 次`;

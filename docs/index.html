@@ -706,13 +706,13 @@
           <div class="bt-metric-box">
             <div class="bt-metric-label">3. 最終資產</div>
             <div class="bt-metric-val" id="btResFinal">--</div>
-            <div class="bt-metric-sub" id="btResFinalSub">期末持股現值 + 累計股息</div>
+            <div class="bt-metric-sub" id="btResFinalSub">期末持股現值（股數 × 收盤價）</div>
           </div>
 
           <div class="bt-metric-box">
-            <div class="bt-metric-label">4. 年化報酬率</div>
+            <div class="bt-metric-label">4. 總報酬率</div>
             <div class="bt-metric-val" id="btResIrr">--</div>
-            <div class="bt-metric-sub" id="btResIrrSub">XIRR 資金加權年化</div>
+            <div class="bt-metric-sub" id="btResIrrSub">(最終資產 + 股息 − 總成本) / 總成本</div>
           </div>
         </div>
 
@@ -740,6 +740,6 @@
     <div id="toast" class="toast hidden" role="status"></div>
   </div>
 
-  <script src="./app.js?v=20261225b"></script>
+  <script src="./app.js?v=20261225c"></script>
 </body>
 </html>
