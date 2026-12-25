@@ -42,7 +42,9 @@ const SIGNAL_PRESETS = {
   contrarian: { vix: 25, fg: 25, margin: 25, foreign: 10, futures: 15 },
   momentum: { vix: 10, fg: 10, margin: 15, foreign: 35, futures: 30 },
 };
-const SIGNAL_STORAGE_KEY = "taiex_signal_weights_v1";
+const SIGNAL_STORAGE_KEY = "taiex_signal_weights_v2";
+let signalPresetMode = "balanced";
+let signalCustomWeights = { ...SIGNAL_PRESETS.balanced };
 let signalWeightsRaw = { ...SIGNAL_PRESETS.balanced };
 let selectedSignalDays = CONFIG.defaultRangeDays;
 let signalTopMode = "buy";
@@ -1375,9 +1377,16 @@ function loadSavedSignalWeights() {
     if (raw) {
       const parsed = JSON.parse(raw);
       const keys = ["vix", "fg", "margin", "foreign", "futures"];
-      if (keys.every((k) => typeof parsed[k] === "number" && parsed[k] >= 0)) {
-        signalWeightsRaw = { ...parsed };
+      if (parsed.custom && keys.every((k) => typeof parsed.custom[k] === "number" && parsed.custom[k] >= 0)) {
+        signalCustomWeights = { ...parsed.custom };
       }
+      if (parsed.mode === "custom" || SIGNAL_PRESETS[parsed.mode]) {
+        signalPresetMode = parsed.mode;
+      }
+      signalWeightsRaw =
+        signalPresetMode === "custom"
+          ? { ...signalCustomWeights }
+          : { ...SIGNAL_PRESETS[signalPresetMode] };
     }
   } catch (_) {
     // Ignore storage errors
@@ -1386,7 +1395,10 @@ function loadSavedSignalWeights() {
 
 function saveSignalWeights() {
   try {
-    localStorage.setItem(SIGNAL_STORAGE_KEY, JSON.stringify(signalWeightsRaw));
+    localStorage.setItem(
+      SIGNAL_STORAGE_KEY,
+      JSON.stringify({ mode: signalPresetMode, custom: signalCustomWeights })
+    );
   } catch (_) {
     // Ignore storage errors
   }
@@ -1406,7 +1418,18 @@ function getNormalizedWeights() {
 }
 
 function syncWeightSlidersUI() {
+  const isCustom = signalPresetMode === "custom";
   const norm = getNormalizedWeights();
+
+  document.querySelectorAll(".preset-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.preset === signalPresetMode);
+  });
+
+  const slidersBox = document.getElementById("weightSlidersBox");
+  if (slidersBox) {
+    slidersBox.classList.toggle("locked", !isCustom);
+  }
+
   const map = [
     ["vix", "sliderVix", "wValVix"],
     ["fg", "sliderFg", "wValFg"],
@@ -1417,13 +1440,18 @@ function syncWeightSlidersUI() {
   map.forEach(([k, sliderId, valId]) => {
     const sl = document.getElementById(sliderId);
     const vl = document.getElementById(valId);
-    if (sl) sl.value = String(signalWeightsRaw[k]);
+    if (sl) {
+      sl.value = String(signalWeightsRaw[k]);
+      sl.disabled = !isCustom;
+    }
     if (vl) vl.textContent = `${norm[k].toFixed(2)} (${Math.round(norm[k] * 100)}%)`;
   });
   const sumEl = document.getElementById("weightSumTag");
   if (sumEl) {
     const total = Object.values(norm).reduce((a, b) => a + b, 0);
-    sumEl.textContent = `Σ w̃ = ${total.toFixed(2)}`;
+    sumEl.textContent = isCustom
+      ? `自訂可調 · Σ w̃ = ${total.toFixed(2)}`
+      : `預設鎖定 · 點「自訂」調整`;
   }
 }
 
@@ -2684,27 +2712,36 @@ function bindEvents() {
     });
   });
 
-  // Page 4: 權重預設切換
+  // Page 4: 權重預設與自訂切換（僅「自訂」可調整滑桿）
   document.querySelectorAll(".preset-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const presetKey = btn.dataset.preset;
-      if (!SIGNAL_PRESETS[presetKey]) return;
-      document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      signalWeightsRaw = { ...SIGNAL_PRESETS[presetKey] };
+      if (presetKey === "custom") {
+        signalPresetMode = "custom";
+        signalWeightsRaw = { ...signalCustomWeights };
+      } else if (SIGNAL_PRESETS[presetKey]) {
+        signalPresetMode = presetKey;
+        signalWeightsRaw = { ...SIGNAL_PRESETS[presetKey] };
+      } else {
+        return;
+      }
       saveSignalWeights();
       renderSignalPage();
+      updateBtWeightHint();
     });
   });
 
-  // Page 4: 5 條權重滑桿即時連動
+  // Page 4: 5 條權重滑桿即時連動（僅自訂模式有效）
   document.querySelectorAll(".weight-range").forEach((slider) => {
     slider.addEventListener("input", () => {
+      if (signalPresetMode !== "custom") return;
       const key = slider.dataset.w;
-      signalWeightsRaw[key] = Number(slider.value);
-      document.querySelectorAll(".preset-btn").forEach((b) => b.classList.remove("active"));
+      const val = Number(slider.value);
+      signalCustomWeights[key] = val;
+      signalWeightsRaw[key] = val;
       saveSignalWeights();
       renderSignalPage();
+      updateBtWeightHint();
     });
   });
 

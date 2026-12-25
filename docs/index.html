@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>VIX × CNN Fear &amp; Greed 儀表板</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="stylesheet" href="./style.css?v=20261225b" />
+  <link rel="stylesheet" href="./style.css?v=20261225d" />
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
 </head>
 <body>
@@ -403,9 +403,10 @@
           <button class="preset-btn active" data-preset="balanced">均衡預設</button>
           <button class="preset-btn" data-preset="contrarian">逆勢抄底</button>
           <button class="preset-btn" data-preset="momentum">順勢法人</button>
+          <button class="preset-btn" data-preset="custom">自訂</button>
         </div>
 
-        <div class="weight-sliders">
+        <div class="weight-sliders locked" id="weightSlidersBox">
           <div class="weight-row">
             <div class="weight-meta">
               <span class="weight-label"><i class="line-swatch swatch-vix"></i>1. VIX（逆勢）</span>
@@ -740,6 +741,6 @@
     <div id="toast" class="toast hidden" role="status"></div>
   </div>
 
-  <script src="./app.js?v=20261225c"></script>
+  <script src="./app.js?v=20261225d"></script>
 </body>
 </html>
