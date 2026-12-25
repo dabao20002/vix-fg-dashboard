@@ -946,6 +946,10 @@ body {
   gap: 8px;
 }
 
+.bt-metric-wide {
+  grid-column: 1 / -1;
+}
+
 .bt-metric-box {
   background: rgba(15, 23, 42, 0.68);
   border: 1px solid var(--border);
@@ -1970,7 +1974,11 @@ body {
   }
 
   #pageBacktest .bt-metrics-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  #pageBacktest .bt-metric-wide {
+    grid-column: auto;
   }
 
   .app-footer {

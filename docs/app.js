@@ -2219,8 +2219,9 @@ function runBacktestSimulation() {
           date: dateStr,
           type: "div",
           price,
+          shares: Math.round(shares),
           amount: divCash,
-          detail: `配息 ${ev.amount.toFixed(2)} 元/股`,
+          detail: `持股 ${formatNumber(Math.round(shares), 0)} 股 × ${ev.amount.toFixed(2)}元`,
         });
       }
     }
@@ -2241,25 +2242,52 @@ function runBacktestSimulation() {
         value: [dateStr, price],
         signal: Number(sig.toFixed(1)),
         amount: grossBuy,
+        shares: Math.round(boughtShares),
         fee,
       });
       tradeLogs.push({
         date: dateStr,
         type: "buy",
         price,
+        shares: Math.round(boughtShares),
         amount: grossBuy,
         fee,
         signal: sig,
-        detail: `指標 ${sig >= 0 ? "+" : ""}${sig.toFixed(1)} > ${buyCond}`,
+        detail: `+${formatNumber(Math.round(boughtShares), 0)} 股 · 指標 ${sig >= 0 ? "+" : ""}${sig.toFixed(1)}`,
       });
     } else if (sellAmtWan > 0 && sig < sellCond && shares > 0) {
       // 3. 賣出條件：買賣指標 < c
+      // 限制：當總投入成本 < 欲賣出金額時，最多只賣到總投入成本歸 0（總成本最小為 0，不得為負）
+      const currentCost = totalBuyGross + totalFees - totalSellGross;
+      if (currentCost <= 25) {
+        continue;
+      }
+
       const targetSell = sellAmtWan * 10000;
       const maxSellVal = shares * price;
-      const grossSell = Math.min(targetSell, maxSellVal);
+      let grossSell = Math.min(targetSell, maxSellVal);
+      let fee = Math.max(20, Math.round(grossSell * 0.001425));
+      let tax = Math.round(grossSell * 0.001);
+
+      // 若本次賣出淨回收 (grossSell - fee - tax) 會使總成本低於 0，則自動壓縮賣出金額至總成本剛好為 0
+      if (grossSell - fee - tax > currentCost) {
+        const cappedByCost = Math.round(currentCost / (1 - 0.002425));
+        grossSell = Math.min(maxSellVal, cappedByCost);
+        fee = Math.max(20, Math.round(grossSell * 0.001425));
+        tax = Math.round(grossSell * 0.001);
+        // 微調 1~2 元誤差確保總成本不為負
+        while (grossSell - fee - tax > currentCost && grossSell > 0) {
+          grossSell -= 1;
+          fee = Math.max(20, Math.round(grossSell * 0.001425));
+          tax = Math.round(grossSell * 0.001);
+        }
+      }
+
+      if (grossSell <= fee + tax) {
+        continue;
+      }
+
       const soldShares = grossSell / price;
-      const fee = Math.max(20, Math.round(grossSell * 0.001425));
-      const tax = Math.round(grossSell * 0.001);
       shares = Math.max(0, shares - soldShares);
       totalSellGross += grossSell;
       totalFees += fee + tax;
@@ -2269,16 +2297,18 @@ function runBacktestSimulation() {
         value: [dateStr, price],
         signal: Number(sig.toFixed(1)),
         amount: grossSell,
+        shares: Math.round(soldShares),
         fee: fee + tax,
       });
       tradeLogs.push({
         date: dateStr,
         type: "sell",
         price,
+        shares: Math.round(soldShares),
         amount: grossSell,
         fee: fee + tax,
         signal: sig,
-        detail: `指標 ${sig >= 0 ? "+" : ""}${sig.toFixed(1)} < ${sellCond}`,
+        detail: `-${formatNumber(Math.round(soldShares), 0)} 股 · 指標 ${sig >= 0 ? "+" : ""}${sig.toFixed(1)}`,
       });
     }
   }
@@ -2286,8 +2316,8 @@ function runBacktestSimulation() {
   const lastPrice = chartPrices[chartPrices.length - 1];
   const endingMarketValue = shares * lastPrice;
 
-  // 1. 總投入成本（累計買進 + 買賣手續費與證交稅 − 賣出總額）
-  const netInvestedCost = totalBuyGross + totalFees - totalSellGross;
+  // 1. 總投入成本（累計買進 + 買賣手續費與證交稅 − 賣出總額，最小為 0 不得為負）
+  const netInvestedCost = Math.max(0, totalBuyGross + totalFees - totalSellGross);
   // 3. 最終資產（期末持股現值，不含已分列的股息，避免重複計算）
   const finalAssets = endingMarketValue;
   // 總淨損益 = 最終資產 + 股息 − 總投入成本
@@ -2383,9 +2413,9 @@ function renderBacktestChart(res) {
         const sigText = sig !== null ? `${sig >= 0 ? "+" : ""}${sig.toFixed(1)}` : "--";
         let tradeHtml = "";
         if (buyByDate[d]) {
-          tradeHtml = `<div style="color:#f87171;font-weight:700;margin-top:3px">○ 買進成交：${formatTwdWan(buyByDate[d].amount)}</div>`;
+          tradeHtml = `<div style="color:#f87171;font-weight:700;margin-top:3px">○ 買進成交：${formatTwdWan(buyByDate[d].amount)} (+${formatNumber(buyByDate[d].shares, 0)} 股)</div>`;
         } else if (sellByDate[d]) {
-          tradeHtml = `<div style="color:#38bdf8;font-weight:700;margin-top:3px">✕ 賣出成交：${formatTwdWan(sellByDate[d].amount)}</div>`;
+          tradeHtml = `<div style="color:#38bdf8;font-weight:700;margin-top:3px">✕ 賣出成交：${formatTwdWan(sellByDate[d].amount)} (-${formatNumber(sellByDate[d].shares, 0)} 股)</div>`;
         }
         return `
           <div style="font-weight:700;margin-bottom:3px;color:#e2e8f0">${d}</div>
@@ -2474,6 +2504,8 @@ function renderBacktestResults(res) {
 
   const costEl = document.getElementById("btResCost");
   const costSubEl = document.getElementById("btResCostSub");
+  const sharesEl = document.getElementById("btResShares");
+  const sharesSubEl = document.getElementById("btResSharesSub");
   const divEl = document.getElementById("btResDiv");
   const divSubEl = document.getElementById("btResDivSub");
   const finalEl = document.getElementById("btResFinal");
@@ -2486,6 +2518,8 @@ function renderBacktestResults(res) {
   if (res.buyCount === 0) {
     costEl.textContent = "0 元";
     costSubEl.textContent = "此條件在區間內無觸發買進";
+    if (sharesEl) sharesEl.textContent = "0 股";
+    if (sharesSubEl) sharesSubEl.textContent = "無持有部位";
     divEl.textContent = "0 元";
     divSubEl.textContent = "領息 0 次";
     finalEl.textContent = "0 元";
@@ -2498,20 +2532,25 @@ function renderBacktestResults(res) {
     return;
   }
 
-  // 1. 總投入成本（加買賣手續費和扣掉賣出總額）
+  // 1. 總投入成本（加買賣手續費和扣掉賣出總額，最低為 0）
   costEl.textContent = formatTwdWan(res.netInvestedCost);
   costSubEl.textContent = `買 ${formatTwdWan(res.totalBuyGross)} − 賣 ${formatTwdWan(res.totalSellGross)} + 費稅 ${formatNumber(Math.round(res.totalFees), 0)}元`;
 
-  // 2. 股息試算
+  // 2. 總持股數
+  const roundedShares = Math.round(res.shares);
+  if (sharesEl) sharesEl.textContent = `${formatNumber(roundedShares, 0)} 股`;
+  if (sharesSubEl) sharesSubEl.textContent = `約 ${(res.shares / 1000).toFixed(2)} 張 · 期末價 ${res.lastPrice.toFixed(2)}元`;
+
+  // 3. 股息試算
   divEl.textContent = formatTwdWan(res.totalDividends);
   divSubEl.textContent = `真實除息累計 ${res.divCount} 次配息`;
 
-  // 3. 最終資產（期末持股現值）
+  // 4. 最終資產（期末持股現值）
   finalEl.textContent = formatTwdWan(res.finalAssets);
   finalEl.className = `bt-metric-val ${res.totalProfit >= 0 ? "tw-pos" : "tw-neg"}`;
-  finalSubEl.textContent = `期末持股 ${formatNumber(Math.round(res.shares), 0)} 股 × ${res.lastPrice.toFixed(2)} 元`;
+  finalSubEl.textContent = `期末持股 ${formatNumber(roundedShares, 0)} 股 × ${res.lastPrice.toFixed(2)} 元`;
 
-  // 4. 總報酬率 = (最終資產 + 股息 − 總投入成本) / 總投入成本
+  // 5. 總報酬率 = (最終資產 + 股息 − 總投入成本) / 總投入成本
   if (res.totalReturnRate !== null) {
     const roiPct = res.totalReturnRate * 100;
     irrEl.textContent = `${roiPct >= 0 ? "+" : ""}${roiPct.toFixed(2)}%`;

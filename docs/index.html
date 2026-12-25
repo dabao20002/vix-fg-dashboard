@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>VIX × CNN Fear &amp; Greed 儀表板</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="stylesheet" href="./style.css?v=20261225d" />
+  <link rel="stylesheet" href="./style.css?v=20261225e" />
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
 </head>
 <body>
@@ -695,23 +695,29 @@
           <div class="bt-metric-box">
             <div class="bt-metric-label">1. 總投入成本</div>
             <div class="bt-metric-val" id="btResCost">--</div>
-            <div class="bt-metric-sub" id="btResCostSub">累計買進 + 費稅 − 累計賣出</div>
+            <div class="bt-metric-sub" id="btResCostSub">買進 + 費稅 − 賣出（最低 0）</div>
           </div>
 
           <div class="bt-metric-box">
-            <div class="bt-metric-label">2. 股息試算</div>
+            <div class="bt-metric-label">2. 總持股數</div>
+            <div class="bt-metric-val" id="btResShares">--</div>
+            <div class="bt-metric-sub" id="btResSharesSub">期末剩餘持有股數</div>
+          </div>
+
+          <div class="bt-metric-box">
+            <div class="bt-metric-label">3. 股息試算</div>
             <div class="bt-metric-val tw-pos" id="btResDiv">--</div>
             <div class="bt-metric-sub" id="btResDivSub">依歷史除息日與持股試算</div>
           </div>
 
           <div class="bt-metric-box">
-            <div class="bt-metric-label">3. 最終資產</div>
+            <div class="bt-metric-label">4. 最終資產</div>
             <div class="bt-metric-val" id="btResFinal">--</div>
             <div class="bt-metric-sub" id="btResFinalSub">期末持股現值（股數 × 收盤價）</div>
           </div>
 
-          <div class="bt-metric-box">
-            <div class="bt-metric-label">4. 總報酬率</div>
+          <div class="bt-metric-box bt-metric-wide">
+            <div class="bt-metric-label">5. 總報酬率</div>
             <div class="bt-metric-val" id="btResIrr">--</div>
             <div class="bt-metric-sub" id="btResIrrSub">(最終資產 + 股息 − 總成本) / 總成本</div>
           </div>
@@ -741,6 +747,6 @@
     <div id="toast" class="toast hidden" role="status"></div>
   </div>
 
-  <script src="./app.js?v=20261225d"></script>
+  <script src="./app.js?v=20261225e"></script>
 </body>
 </html>
