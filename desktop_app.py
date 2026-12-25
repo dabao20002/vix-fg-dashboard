@@ -22,6 +22,7 @@ import webview
 
 import fetcher
 import tw_fetcher
+import backtest_fetcher
 
 ROOT_DIR = Path(__file__).resolve().parent
 DOCS_DIR = ROOT_DIR / "docs"
@@ -58,6 +59,7 @@ def try_sync_from_cloud(config: dict[str, Any]) -> bool:
     for fname, target in (
         ("history.json", fetcher.HISTORY_JSON),
         ("tw_history.json", tw_fetcher.TW_HISTORY_JSON),
+        ("backtest_10y.json", backtest_fetcher.BACKTEST_JSON),
     ):
         try:
             resp = requests.get(f"{base}/{fname}", timeout=8)

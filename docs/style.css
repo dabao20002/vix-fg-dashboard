@@ -119,12 +119,12 @@ body {
   to { transform: rotate(360deg); }
 }
 
-/* 書籤式分頁切換列（4 分頁） */
+/* 書籤式分頁切換列（5 分頁） */
 .bookmark-tabs {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 4px;
-  padding: 0 2px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+  padding: 0 1px;
   border-bottom: 1px solid rgba(56, 189, 248, 0.25);
 }
 
@@ -133,20 +133,26 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  padding: 9px 4px 8px;
+  gap: 3px;
+  padding: 8px 2px 7px;
   border: 1px solid var(--border);
   border-bottom: none;
-  border-radius: 11px 11px 0 0;
+  border-radius: 10px 10px 0 0;
   background: rgba(15, 23, 42, 0.58);
   color: var(--muted);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0px;
   cursor: pointer;
   transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
   margin-bottom: -1px;
   white-space: nowrap;
+}
+
+@media (max-width: 440px) {
+  .bookmark-tab .tab-dot {
+    display: none;
+  }
 }
 
 .bookmark-tab:hover {
@@ -758,6 +764,249 @@ body {
 
 .formula-notes li {
   margin-bottom: 3px;
+}
+
+/* ==================== 分頁 5：指標獲利回測樣式 ==================== */
+.bt-config-card,
+.bt-results-card {
+  background: linear-gradient(180deg, #131f36 0%, #0f172a 100%);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bt-section {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.bt-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.bt-step-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.bt-sub-hint {
+  font-size: 10px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.bt-btn-grid {
+  display: grid;
+  gap: 6px;
+}
+
+.bt-grid-4 { grid-template-columns: repeat(4, 1fr); }
+.bt-grid-2 { grid-template-columns: repeat(2, 1fr); }
+.bt-grid-1 { grid-template-columns: 1fr; }
+
+.bt-btn-grid .pill {
+  padding: 7px 4px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.bt-strategy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+}
+
+.bt-input-box {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 7px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.bt-buy-box {
+  border-color: rgba(239, 68, 68, 0.32);
+}
+
+.bt-sell-box {
+  border-color: rgba(56, 189, 248, 0.32);
+}
+
+.bt-input-title {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.bt-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.bt-input-wrap input {
+  width: 100%;
+  min-width: 0;
+  background: rgba(2, 6, 23, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 7px;
+  color: #f8fafc;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 4px 7px;
+  font-variant-numeric: tabular-nums;
+  outline: none;
+}
+
+.bt-input-wrap input:focus {
+  border-color: var(--cyan);
+}
+
+.bt-unit {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.bt-inline-sections {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 8px;
+}
+
+.bt-legend {
+  padding-top: 2px;
+}
+
+.bt-sym-buy {
+  font-style: normal;
+  font-weight: 900;
+  font-size: 13px;
+  color: #ef4444;
+  line-height: 1;
+}
+
+.bt-sym-sell {
+  font-style: normal;
+  font-weight: 900;
+  font-size: 11.5px;
+  color: #38bdf8;
+  line-height: 1;
+}
+
+.bt-run-btn {
+  width: 100%;
+  margin-top: 6px;
+  padding: 11px 14px;
+  border: none;
+  border-radius: 11px;
+  background: linear-gradient(90deg, #0284c7 0%, #2563eb 100%);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+  transition: transform 0.14s ease, filter 0.16s ease;
+}
+
+.bt-run-btn:hover {
+  filter: brightness(1.08);
+}
+
+.bt-run-btn:active {
+  transform: scale(0.985);
+}
+
+.bt-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.bt-metric-box {
+  background: rgba(15, 23, 42, 0.68);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.bt-metric-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.bt-metric-val {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.bt-metric-sub {
+  font-size: 10px;
+  color: var(--dim);
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.bt-footnote {
+  font-size: 10.5px;
+  color: var(--muted);
+  line-height: 1.5;
+  background: rgba(15, 23, 42, 0.52);
+  border-radius: 8px;
+  padding: 7px 9px;
+}
+
+.bt-log-list {
+  max-height: 210px;
+}
+
+.bt-log-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.62);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bt-tag-buy {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.48);
+}
+
+.bt-tag-sell {
+  background: rgba(56, 189, 248, 0.2);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.48);
+}
+
+.bt-tag-div {
+  background: rgba(250, 204, 21, 0.18);
+  color: #fde047;
+  border: 1px solid rgba(250, 204, 21, 0.42);
 }
 
 .switch-pill {
@@ -1679,6 +1928,38 @@ body {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 8px;
+  }
+
+  /* 分頁 5（指標獲利回測）：橫向手機／摺疊機雙欄佈局 */
+  #pageBacktest:not([hidden]) {
+    display: grid;
+    grid-template-columns: minmax(275px, 39%) 1fr;
+    gap: 8px;
+    align-items: start;
+  }
+
+  #pageBacktest .bt-config-card {
+    grid-column: 1;
+    padding: 9px 10px;
+    gap: 7px;
+  }
+
+  #pageBacktest .bt-chart-card {
+    grid-column: 2;
+    padding: 8px 10px 8px;
+  }
+
+  #pageBacktest .trend-canvas {
+    height: clamp(210px, calc(100dvh - 200px), 460px);
+  }
+
+  #pageBacktest .bt-results-card,
+  #pageBacktest .bt-log-card {
+    grid-column: 1 / -1;
+  }
+
+  #pageBacktest .bt-metrics-grid {
+    grid-template-columns: repeat(4, 1fr);
   }
 
   .app-footer {

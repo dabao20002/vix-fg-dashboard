@@ -49,6 +49,13 @@ let signalTopMode = "buy";
 let signalChart = null;
 let computedSignalSeries = [];
 
+// Page 5 (Backtest) state
+let backtestRaw = null;
+let backtestChart = null;
+let selectedBtYears = 1;
+let selectedBtEtf = "0050";
+let lastBtResult = null;
+
 // --- 標準分級判定（對齊 CNN 5級 & VIX 4級市場標準） ---
 function classifyFG(score) {
   if (score < 25) return { key: "extreme_fear", zh: "極度恐慌", en: "Extreme Fear" };
@@ -81,7 +88,7 @@ function showToast(msg, durationMs = 2600) {
   showToast._timer = setTimeout(() => el.classList.add("hidden"), durationMs);
 }
 
-// --- 書籤式分頁切換（情緒座標 / 情緒趨勢 / 台股籌碼 / 買賣指標） ---
+// --- 書籤式分頁切換（情緒座標 / 情緒趨勢 / 台股籌碼 / 買賣指標 / 獲利回測） ---
 function switchPage(page) {
   activePage = page;
   const pages = [
@@ -89,6 +96,7 @@ function switchPage(page) {
     { key: "trend", btnId: "tabBtnTrend", panelId: "pageTrend" },
     { key: "tw", btnId: "tabBtnTw", panelId: "pageTw" },
     { key: "signal", btnId: "tabBtnSignal", panelId: "pageSignal" },
+    { key: "backtest", btnId: "tabBtnBacktest", panelId: "pageBacktest" },
   ];
 
   pages.forEach(({ key, btnId, panelId }) => {
@@ -118,6 +126,8 @@ function switchPage(page) {
     } else if (page === "signal") {
       renderSignalPage();
       if (signalChart) signalChart.resize();
+    } else if (page === "backtest") {
+      initBacktestPage();
     }
   });
 }
@@ -201,6 +211,8 @@ async function loadData(preferCloudFirst = false) {
       renderTwChart();
     } else if (activePage === "signal") {
       renderSignalPage();
+    } else if (activePage === "backtest") {
+      initBacktestPage();
     }
   } catch (err) {
     console.error(err);
@@ -1944,6 +1956,604 @@ function renderSignalPage() {
   renderSignalBacktestTables();
 }
 
+// --- 分頁 5：指標獲利回測引擎 (0050 / 006208, 1Y/3Y/5Y/10Y, XIRR + 真實除息) ---
+function formatTwdWan(amount) {
+  const abs = Math.abs(amount);
+  const sign = amount < 0 ? "-" : "";
+  if (abs >= 10000) {
+    return `${sign}${(abs / 10000).toFixed(2)} 萬`;
+  }
+  return `${sign}${formatNumber(Math.round(abs), 0)} 元`;
+}
+
+function updateBtWeightHint() {
+  const hint = document.getElementById("btWeightHint");
+  if (!hint) return;
+  const w = getNormalizedWeights();
+  hint.textContent = `權重 ${Math.round(w.vix * 100)}/${Math.round(w.fg * 100)}/${Math.round(w.margin * 100)}/${Math.round(w.foreign * 100)}/${Math.round(w.futures * 100)}%`;
+}
+
+async function ensureBacktestDataLoaded() {
+  if (backtestRaw) return backtestRaw;
+  const res = await fetchJsonWithFallback("backtest_10y.json");
+  backtestRaw = res.data;
+  return backtestRaw;
+}
+
+function computeBacktestSignals10Y(rows) {
+  // rows format: [date, c0050, c006208, vix, fg, margin, foreign, fut_oi]
+  const n = rows.length;
+  const margin = rows.map((r) => (r[5] !== null && r[5] !== undefined ? Number(r[5]) : null));
+  const foreign = rows.map((r) => (r[6] !== null && r[6] !== undefined ? Number(r[6]) : null));
+  const futOi = rows.map((r) => (r[7] !== null && r[7] !== undefined ? Number(r[7]) : null));
+
+  const marginChg5 = margin.map((v, i) =>
+    i >= 5 && v !== null && margin[i - 5] !== null ? v - margin[i - 5] : null
+  );
+  const futChg5 = futOi.map((v, i) =>
+    i >= 5 && v !== null && futOi[i - 5] !== null ? v - futOi[i - 5] : null
+  );
+  const foreignMa5 = foreign.map((v, i) => {
+    if (v === null) return null;
+    let sum = 0;
+    let cnt = 0;
+    for (let j = Math.max(0, i - 4); j <= i; j++) {
+      if (foreign[j] !== null) {
+        sum += foreign[j];
+        cnt += 1;
+      }
+    }
+    return cnt ? sum / cnt : null;
+  });
+
+  const w = getNormalizedWeights();
+  const signals = new Array(n).fill(null);
+
+  for (let i = 0; i < n; i++) {
+    const vix = rows[i][3] !== null && rows[i][3] !== undefined ? Number(rows[i][3]) : null;
+    const fg = rows[i][4] !== null && rows[i][4] !== undefined ? Number(rows[i][4]) : null;
+
+    const subs = {};
+    if (vix !== null) {
+      subs.vix = 100 * safeTanh((vix - 18) / 7);
+    }
+    if (fg !== null) {
+      subs.fg = Math.max(-100, Math.min(100, 2 * (50 - fg)));
+    }
+    if (margin[i] !== null) {
+      const mStat = rollingMeanStd(margin, i, 60);
+      const mcStat = rollingMeanStd(marginChg5, i, 60);
+      if (mStat.std) {
+        const zLvl = (margin[i] - mStat.mean) / mStat.std;
+        const zChg = marginChg5[i] !== null && mcStat.std ? marginChg5[i] / mcStat.std : 0;
+        subs.margin = -100 * safeTanh((0.5 * zLvl + 0.5 * zChg) / 1.8);
+      }
+    }
+    if (foreign[i] !== null) {
+      const fStat = rollingMeanStd(foreign, i, 60);
+      if (fStat.std) {
+        const fBlend = 0.7 * foreign[i] + 0.3 * (foreignMa5[i] ?? foreign[i]);
+        subs.foreign = 100 * safeTanh(fBlend / (1.5 * fStat.std));
+      }
+    }
+    if (futOi[i] !== null) {
+      const oStat = rollingMeanStd(futOi, i, 60);
+      const ocStat = rollingMeanStd(futChg5, i, 60);
+      if (oStat.std) {
+        const zLvl = (futOi[i] - oStat.mean) / oStat.std;
+        const zChg = futChg5[i] !== null && ocStat.std ? futChg5[i] / ocStat.std : 0;
+        subs.futures = 100 * safeTanh((0.7 * zLvl + 0.3 * zChg) / 1.6);
+      }
+    }
+
+    let wSum = 0;
+    let scoreSum = 0;
+    Object.keys(subs).forEach((k) => {
+      if (w[k] > 0) {
+        wSum += w[k];
+        scoreSum += w[k] * subs[k];
+      }
+    });
+    signals[i] = wSum > 0 ? scoreSum / wSum : null;
+  }
+
+  return signals;
+}
+
+function computeXIRR(cashflows) {
+  // cashflows: [{ amount: number, dateMs: number }]
+  if (!cashflows.length) return null;
+  const hasPos = cashflows.some((c) => c.amount > 0);
+  const hasNeg = cashflows.some((c) => c.amount < 0);
+  if (!hasPos || !hasNeg) return null;
+
+  const t0 = cashflows[0].dateMs;
+  const spanDays = (cashflows[cashflows.length - 1].dateMs - t0) / 86400000;
+  if (spanDays < 7) return null;
+
+  const npv = (rate) => {
+    let total = 0;
+    for (let i = 0; i < cashflows.length; i++) {
+      const years = (cashflows[i].dateMs - t0) / (365.0 * 86400000);
+      total += cashflows[i].amount / Math.pow(1 + rate, years);
+    }
+    return total;
+  };
+
+  // Bracketed bisection over [-0.95, 5.0] for guaranteed convergence
+  let lo = -0.95;
+  let hi = 5.0;
+  let fLo = npv(lo);
+  let fHi = npv(hi);
+  if (Number.isNaN(fLo) || Number.isNaN(fHi) || fLo * fHi > 0) {
+    // Try expanding upper bound
+    hi = 20.0;
+    fHi = npv(hi);
+    if (Number.isNaN(fHi) || fLo * fHi > 0) return null;
+  }
+
+  for (let iter = 0; iter < 90; iter++) {
+    const mid = (lo + hi) / 2;
+    const fMid = npv(mid);
+    if (Math.abs(fMid) < 1e-6 || hi - lo < 1e-7) {
+      return mid;
+    }
+    if (fLo * fMid <= 0) {
+      hi = mid;
+      fHi = fMid;
+    } else {
+      lo = mid;
+      fLo = fMid;
+    }
+  }
+  return (lo + hi) / 2;
+}
+
+function getBacktestStartDateStr(endDateStr, years) {
+  const parts = endDateStr.split("-").map(Number);
+  const y = parts[0] - years;
+  const m = String(parts[1]).padStart(2, "0");
+  const d = String(parts[2]).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function runBacktestSimulation() {
+  if (!backtestRaw || !backtestRaw.rows || !backtestRaw.rows.length) return null;
+
+  const rows = backtestRaw.rows;
+  const priceCol = selectedBtEtf === "006208" ? 2 : 1;
+  const buyCond = Number(document.getElementById("btBuyCond").value);
+  const buyAmtWan = Math.max(0, Number(document.getElementById("btBuyAmt").value));
+  const sellCond = Number(document.getElementById("btSellCond").value);
+  const sellAmtWan = Math.max(0, Number(document.getElementById("btSellAmt").value));
+
+  const signalsAll = computeBacktestSignals10Y(rows);
+
+  const endDateStr = rows[rows.length - 1][0];
+  const targetStartStr = getBacktestStartDateStr(endDateStr, selectedBtYears);
+
+  // Filter indices within [targetStartStr, endDateStr] where chosen ETF has valid price
+  const periodIndices = [];
+  for (let i = 0; i < rows.length; i++) {
+    if (rows[i][0] >= targetStartStr && rows[i][priceCol] !== null && rows[i][priceCol] !== undefined) {
+      periodIndices.push(i);
+    }
+  }
+  if (!periodIndices.length) return null;
+
+  const actualStartStr = rows[periodIndices[0]][0];
+  const actualEndStr = rows[periodIndices[periodIndices.length - 1]][0];
+
+  const divList = ((backtestRaw.dividends || {})[selectedBtEtf] || [])
+    .filter((ev) => ev.date >= actualStartStr && ev.date <= actualEndStr)
+    .slice()
+    .sort((a, b) => a.date.localeCompare(b.date));
+  let divPtr = 0;
+
+  let shares = 0;
+  let totalBuyGross = 0;
+  let totalSellGross = 0;
+  let totalFees = 0;
+  let totalDividends = 0;
+  let buyCount = 0;
+  let sellCount = 0;
+  let divCount = 0;
+
+  const cashflows = [];
+  const buyMarkers = [];
+  const sellMarkers = [];
+  const tradeLogs = [];
+  const chartDates = [];
+  const chartPrices = [];
+  const chartSignals = [];
+
+  for (let k = 0; k < periodIndices.length; k++) {
+    const idx = periodIndices[k];
+    const dateStr = rows[idx][0];
+    const price = Number(rows[idx][priceCol]);
+    const sig = signalsAll[idx];
+    const dateMs = new Date(dateStr + "T00:00:00Z").getTime();
+
+    chartDates.push(dateStr);
+    chartPrices.push(price);
+    chartSignals.push(sig !== null ? Number(sig.toFixed(1)) : null);
+
+    // 1. 處理除息日配息（除息日當天開盤前已持有股數領息）
+    while (divPtr < divList.length && divList[divPtr].date <= dateStr) {
+      const ev = divList[divPtr];
+      divPtr += 1;
+      if (shares > 0 && ev.amount > 0) {
+        const divCash = shares * Number(ev.amount);
+        totalDividends += divCash;
+        divCount += 1;
+        cashflows.push({ amount: divCash, dateMs });
+        tradeLogs.push({
+          date: dateStr,
+          type: "div",
+          price,
+          amount: divCash,
+          detail: `配息 ${ev.amount.toFixed(2)} 元/股`,
+        });
+      }
+    }
+
+    if (sig === null) continue;
+
+    // 2. 買進條件：買賣指標 > a
+    if (buyAmtWan > 0 && sig > buyCond) {
+      const grossBuy = buyAmtWan * 10000;
+      const fee = Math.max(20, Math.round(grossBuy * 0.001425));
+      const boughtShares = grossBuy / price;
+      shares += boughtShares;
+      totalBuyGross += grossBuy;
+      totalFees += fee;
+      buyCount += 1;
+      cashflows.push({ amount: -(grossBuy + fee), dateMs });
+      buyMarkers.push({
+        value: [dateStr, price],
+        signal: Number(sig.toFixed(1)),
+        amount: grossBuy,
+        fee,
+      });
+      tradeLogs.push({
+        date: dateStr,
+        type: "buy",
+        price,
+        amount: grossBuy,
+        fee,
+        signal: sig,
+        detail: `指標 ${sig >= 0 ? "+" : ""}${sig.toFixed(1)} > ${buyCond}`,
+      });
+    } else if (sellAmtWan > 0 && sig < sellCond && shares > 0) {
+      // 3. 賣出條件：買賣指標 < c
+      const targetSell = sellAmtWan * 10000;
+      const maxSellVal = shares * price;
+      const grossSell = Math.min(targetSell, maxSellVal);
+      const soldShares = grossSell / price;
+      const fee = Math.max(20, Math.round(grossSell * 0.001425));
+      const tax = Math.round(grossSell * 0.001);
+      shares = Math.max(0, shares - soldShares);
+      totalSellGross += grossSell;
+      totalFees += fee + tax;
+      sellCount += 1;
+      cashflows.push({ amount: grossSell - fee - tax, dateMs });
+      sellMarkers.push({
+        value: [dateStr, price],
+        signal: Number(sig.toFixed(1)),
+        amount: grossSell,
+        fee: fee + tax,
+      });
+      tradeLogs.push({
+        date: dateStr,
+        type: "sell",
+        price,
+        amount: grossSell,
+        fee: fee + tax,
+        signal: sig,
+        detail: `指標 ${sig >= 0 ? "+" : ""}${sig.toFixed(1)} < ${sellCond}`,
+      });
+    }
+  }
+
+  const lastPrice = chartPrices[chartPrices.length - 1];
+  const endDateMs = new Date(actualEndStr + "T00:00:00Z").getTime();
+  const endingMarketValue = shares * lastPrice;
+
+  // 1. 總投入成本（累計買進 + 買賣手續費與證交稅 − 賣出總額）
+  const netInvestedCost = totalBuyGross + totalFees - totalSellGross;
+  // 3. 最終資產（期末持股現值 + 累計現金股息）
+  const finalAssets = endingMarketValue + totalDividends;
+  const totalProfit = finalAssets - netInvestedCost;
+
+  // 4. 真實資金加權年化報酬率 (XIRR)
+  const xirrFlows = cashflows.slice();
+  if (endingMarketValue > 0) {
+    xirrFlows.push({ amount: endingMarketValue, dateMs: endDateMs });
+  }
+  const xirr = computeXIRR(xirrFlows);
+
+  return {
+    etf: selectedBtEtf,
+    years: selectedBtYears,
+    actualStartStr,
+    actualEndStr,
+    buyCond,
+    buyAmtWan,
+    sellCond,
+    sellAmtWan,
+    chartDates,
+    chartPrices,
+    chartSignals,
+    buyMarkers,
+    sellMarkers,
+    buyCount,
+    sellCount,
+    divCount,
+    shares,
+    lastPrice,
+    totalBuyGross,
+    totalSellGross,
+    totalFees,
+    netInvestedCost,
+    totalDividends,
+    endingMarketValue,
+    finalAssets,
+    totalProfit,
+    xirr,
+    tradeLogs,
+  };
+}
+
+function renderBacktestChart(res) {
+  const container = document.getElementById("btChart");
+  if (!container || document.getElementById("pageBacktest").hidden) return;
+  if (!backtestChart) {
+    backtestChart = echarts.init(container, null, { renderer: "canvas" });
+  }
+
+  document.getElementById("btChartTitle").textContent = `成交日圖（${res.etf} 每日收盤價）`;
+  document.getElementById("btTradeCount").textContent = `買 ${res.buyCount} / 賣 ${res.sellCount}`;
+  document.getElementById("btBuyCntLegend").textContent = String(res.buyCount);
+  document.getElementById("btSellCntLegend").textContent = String(res.sellCount);
+
+  const minP = Math.min(...res.chartPrices);
+  const maxP = Math.max(...res.chartPrices);
+  const pad = Math.max(1, (maxP - minP) * 0.08);
+  const yMin = Math.max(0, Math.floor(minP - pad));
+  const yMax = Math.ceil(maxP + pad);
+
+  const buyByDate = {};
+  res.buyMarkers.forEach((m) => {
+    buyByDate[m.value[0]] = m;
+  });
+  const sellByDate = {};
+  res.sellMarkers.forEach((m) => {
+    sellByDate[m.value[0]] = m;
+  });
+
+  const isWide = container.clientWidth >= 430;
+  const option = {
+    animationDuration: 360,
+    grid: {
+      top: 24,
+      left: isWide ? 44 : 38,
+      right: 16,
+      bottom: 30,
+    },
+    tooltip: {
+      trigger: "axis",
+      axisPointer: {
+        type: "line",
+        lineStyle: { color: "rgba(148, 163, 184, 0.45)", type: "dashed" },
+      },
+      backgroundColor: "rgba(15, 23, 42, 0.96)",
+      borderColor: "rgba(56, 189, 248, 0.45)",
+      borderWidth: 1,
+      textStyle: { color: "#f1f5f9", fontSize: 11.5 },
+      formatter: (params) => {
+        if (!params || !params.length) return "";
+        const d = params[0].axisValue;
+        const idx = res.chartDates.indexOf(d);
+        if (idx < 0) return "";
+        const p = res.chartPrices[idx];
+        const sig = res.chartSignals[idx];
+        const sigText = sig !== null ? `${sig >= 0 ? "+" : ""}${sig.toFixed(1)}` : "--";
+        let tradeHtml = "";
+        if (buyByDate[d]) {
+          tradeHtml = `<div style="color:#f87171;font-weight:700;margin-top:3px">○ 買進成交：${formatTwdWan(buyByDate[d].amount)}</div>`;
+        } else if (sellByDate[d]) {
+          tradeHtml = `<div style="color:#38bdf8;font-weight:700;margin-top:3px">✕ 賣出成交：${formatTwdWan(sellByDate[d].amount)}</div>`;
+        }
+        return `
+          <div style="font-weight:700;margin-bottom:3px;color:#e2e8f0">${d}</div>
+          <div>${res.etf} 收盤價：<b>${p.toFixed(2)} 元</b></div>
+          <div>買賣指標：<b>${sigText}</b></div>
+          ${tradeHtml}
+        `;
+      },
+    },
+    xAxis: {
+      type: "category",
+      data: res.chartDates,
+      boundaryGap: false,
+      axisLine: { lineStyle: { color: "rgba(148,163,184,0.35)" } },
+      axisTick: { show: false },
+      axisLabel: {
+        color: "#94a3b8",
+        fontSize: 9.5,
+        formatter: (val) =>
+          res.years >= 3 ? `${val.slice(2, 4)}/${val.slice(5, 7)}` : `${val.slice(5, 7)}/${val.slice(8, 10)}`,
+      },
+    },
+    yAxis: {
+      type: "value",
+      name: "元",
+      nameGap: 8,
+      nameTextStyle: { color: "#94a3b8", fontSize: 9.5 },
+      min: yMin,
+      max: yMax,
+      splitNumber: 4,
+      axisLine: { show: true, lineStyle: { color: "rgba(148,163,184,0.3)" } },
+      axisLabel: { color: "#cbd5e1", fontSize: 9.5, margin: 5 },
+      splitLine: { show: true, lineStyle: { color: "rgba(148, 163, 184, 0.12)", type: "dashed" } },
+    },
+    series: [
+      {
+        name: `${res.etf} 收盤價`,
+        type: "line",
+        data: res.chartPrices,
+        showSymbol: false,
+        smooth: false,
+        lineStyle: { color: "#38bdf8", width: 1.8 },
+        areaStyle: {
+          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+            { offset: 0, color: "rgba(56, 189, 248, 0.16)" },
+            { offset: 1, color: "rgba(56, 189, 248, 0.0)" },
+          ]),
+        },
+        z: 2,
+      },
+      {
+        name: "買進成交",
+        type: "scatter",
+        data: res.buyMarkers,
+        symbol: "emptyCircle",
+        symbolSize: res.years >= 5 ? 6.5 : 8.5,
+        itemStyle: {
+          color: "#ef4444",
+          borderColor: "#ef4444",
+          borderWidth: 2.2,
+        },
+        z: 5,
+      },
+      {
+        name: "賣出成交",
+        type: "scatter",
+        data: res.sellMarkers,
+        symbol: "path://M-5,-5 L5,5 M5,-5 L-5,5",
+        symbolSize: res.years >= 5 ? 7 : 9,
+        itemStyle: {
+          color: "#38bdf8",
+          borderColor: "#38bdf8",
+          borderWidth: 2.2,
+        },
+        z: 6,
+      },
+    ],
+  };
+
+  backtestChart.setOption(option, true);
+}
+
+function renderBacktestResults(res) {
+  document.getElementById("btDateRangeLabel").textContent =
+    `${res.actualStartStr.replace(/-/g, "/")} ~ ${res.actualEndStr.replace(/-/g, "/")}`;
+
+  const costEl = document.getElementById("btResCost");
+  const costSubEl = document.getElementById("btResCostSub");
+  const divEl = document.getElementById("btResDiv");
+  const divSubEl = document.getElementById("btResDivSub");
+  const finalEl = document.getElementById("btResFinal");
+  const finalSubEl = document.getElementById("btResFinalSub");
+  const irrEl = document.getElementById("btResIrr");
+  const irrSubEl = document.getElementById("btResIrrSub");
+  const noteEl = document.getElementById("btFootnote");
+  const logEl = document.getElementById("btLogList");
+
+  if (res.buyCount === 0) {
+    costEl.textContent = "0 元";
+    costSubEl.textContent = "此條件在區間內無觸發買進";
+    divEl.textContent = "0 元";
+    divSubEl.textContent = "領息 0 次";
+    finalEl.textContent = "0 元";
+    finalSubEl.textContent = "請試著調降買進門檻 a";
+    irrEl.textContent = "--";
+    irrEl.className = "bt-metric-val";
+    irrSubEl.textContent = "無成交紀錄";
+    noteEl.textContent = "提醒：您設定的「買進條件 > a」在所選投資區間內未曾觸發，請調低門檻 a 後再按「計算回測結果」。";
+    logEl.innerHTML = `<div class="empty-state">區間內無成交紀錄</div>`;
+    return;
+  }
+
+  // 1. 總投入成本（加買賣手續費和扣掉賣出總額）
+  costEl.textContent = formatTwdWan(res.netInvestedCost);
+  costSubEl.textContent = `買 ${formatTwdWan(res.totalBuyGross)} − 賣 ${formatTwdWan(res.totalSellGross)} + 費稅 ${formatNumber(Math.round(res.totalFees), 0)}元`;
+
+  // 2. 股息試算
+  divEl.textContent = formatTwdWan(res.totalDividends);
+  divSubEl.textContent = `真實除息累計 ${res.divCount} 次配息`;
+
+  // 3. 最終資產（期末持股現值 + 累計股息）
+  finalEl.textContent = formatTwdWan(res.finalAssets);
+  finalEl.className = `bt-metric-val ${res.totalProfit >= 0 ? "tw-pos" : "tw-neg"}`;
+  finalSubEl.textContent = `持股 ${formatNumber(Math.round(res.shares), 0)} 股 (${formatTwdWan(res.endingMarketValue)}) + 股息`;
+
+  // 4. 年化報酬率 (XIRR)
+  if (res.xirr !== null) {
+    const irrPct = res.xirr * 100;
+    irrEl.textContent = `${irrPct >= 0 ? "+" : ""}${irrPct.toFixed(2)}%`;
+    irrEl.className = `bt-metric-val ${irrPct >= 0 ? "tw-pos" : "tw-neg"}`;
+  } else {
+    irrEl.textContent = "--";
+    irrEl.className = "bt-metric-val";
+  }
+  const profitSign = res.totalProfit >= 0 ? "+" : "";
+  irrSubEl.textContent = `淨損益 ${profitSign}${formatTwdWan(res.totalProfit)} · 買 ${res.buyCount} / 賣 ${res.sellCount} 次`;
+
+  // 說明附註（特別針對 10Y 誠實說明早期指標覆蓋）
+  const cov = (backtestRaw && backtestRaw.coverage) || {};
+  const extraCovNote =
+    res.years >= 10
+      ? `註：CNN F&G 資料自 ${cov.fg_start || "2020-09"} 起、外資期貨未平倉自 ${cov.futures_start || "2018-06"} 起，更早期自動將其餘有效指標權重歸一化為 1。`
+      : `註：0050 已含 2025/06 一拆四還原分割價與對應配息；手續費採 0.1425%（最低 20 元）、ETF 賣出證交稅 0.1%。`;
+  noteEl.textContent = extraCovNote;
+
+  // 最近 40 筆成交與配息紀錄
+  const recentLogs = res.tradeLogs.slice(-40).reverse();
+  logEl.innerHTML = recentLogs
+    .map((item) => {
+      const tagCls =
+        item.type === "buy" ? "bt-tag-buy" : item.type === "sell" ? "bt-tag-sell" : "bt-tag-div";
+      const tagTxt = item.type === "buy" ? "買進 ○" : item.type === "sell" ? "賣出 ✕" : "股息 ★";
+      return `
+        <div class="bt-log-row">
+          <span>
+            <span class="mini-tag ${tagCls}">${tagTxt}</span>
+            &nbsp;<b>${item.date}</b> · ${item.price.toFixed(2)}元
+          </span>
+          <span style="text-align:right">
+            <b>${formatTwdWan(item.amount)}</b>
+            <span style="color:#64748b;font-size:10px"> (${item.detail})</span>
+          </span>
+        </div>
+      `;
+    })
+    .join("");
+}
+
+async function initBacktestPage(showDoneToast = false) {
+  updateBtWeightHint();
+  try {
+    if (!backtestRaw) {
+      document.getElementById("btDateRangeLabel").textContent = "載入 10 年歷史資料中...";
+      await ensureBacktestDataLoaded();
+    }
+    const res = runBacktestSimulation();
+    if (res) {
+      lastBtResult = res;
+      renderBacktestChart(res);
+      renderBacktestResults(res);
+      if (backtestChart) backtestChart.resize();
+      if (showDoneToast) {
+        showToast(`回測完成 (${res.etf} ${res.years}Y)：買 ${res.buyCount} 次 / 賣 ${res.sellCount} 次`);
+      }
+    }
+  } catch (err) {
+    console.error(err);
+    showToast("無法載入回測歷史資料，請稍後再試");
+  }
+}
+
 // --- 渲染分頁 1：底部近期每日紀錄清單 ---
 function renderHistoryList() {
   const listEl = document.getElementById("historyList");
@@ -2113,6 +2723,36 @@ function bindEvents() {
     });
   });
 
+  // Page 5: 指標獲利回測控制項
+  document.querySelectorAll(".bt-year-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".bt-year-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedBtYears = Number(btn.dataset.years);
+      if (backtestRaw) {
+        const endD = backtestRaw.rows[backtestRaw.rows.length - 1][0];
+        const startD = getBacktestStartDateStr(endD, selectedBtYears);
+        document.getElementById("btDateRangeLabel").textContent =
+          `${startD.replace(/-/g, "/")} ~ ${endD.replace(/-/g, "/")}`;
+      }
+    });
+  });
+
+  document.querySelectorAll(".bt-etf-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".bt-etf-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedBtEtf = btn.dataset.etf;
+    });
+  });
+
+  const btRunBtn = document.getElementById("btRunBtn");
+  if (btRunBtn) {
+    btRunBtn.addEventListener("click", () => {
+      initBacktestPage(true);
+    });
+  }
+
   const handleViewportChange = () => {
     clearTimeout(handleViewportChange._timer);
     handleViewportChange._timer = setTimeout(() => {
@@ -2128,6 +2768,9 @@ function bindEvents() {
       } else if (activePage === "signal") {
         if (signalChart) signalChart.resize();
         renderSignalChart();
+      } else if (activePage === "backtest") {
+        if (backtestChart) backtestChart.resize();
+        if (lastBtResult) renderBacktestChart(lastBtResult);
       }
     }, 120);
   };

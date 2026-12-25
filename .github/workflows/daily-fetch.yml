@@ -34,11 +34,14 @@ jobs:
       - name: Fetch latest TWSE & TAIFEX Taiwan market data
         run: python tw_fetcher.py
 
+      - name: Update 10Y ETF & Signal backtest dataset
+        run: python backtest_fetcher.py
+
       - name: Commit updated public JSON data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/data/history.json docs/data/latest.json docs/data/history.csv docs/data/tw_history.json docs/data/tw_latest.json docs/data/tw_history.csv
+          git add docs/data/history.json docs/data/latest.json docs/data/history.csv docs/data/tw_history.json docs/data/tw_latest.json docs/data/tw_history.csv docs/data/backtest_10y.json
           if git diff --staged --quiet; then
             echo "No new market data changes to commit."
           else

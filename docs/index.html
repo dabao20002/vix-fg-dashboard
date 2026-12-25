@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>VIX × CNN Fear &amp; Greed 儀表板</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="stylesheet" href="./style.css?v=20261225" />
+  <link rel="stylesheet" href="./style.css?v=20261225b" />
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
 </head>
 <body>
@@ -30,7 +30,7 @@
         </div>
       </header>
 
-      <!-- 書籤式頁面切換列（4 分頁） -->
+      <!-- 書籤式頁面切換列（5 分頁） -->
       <nav class="bookmark-tabs" role="tablist" aria-label="儀表板分頁">
         <button
           class="bookmark-tab active"
@@ -75,6 +75,17 @@
         >
           <span class="tab-dot"></span>
           <span>買賣指標</span>
+        </button>
+        <button
+          class="bookmark-tab"
+          id="tabBtnBacktest"
+          role="tab"
+          aria-selected="false"
+          aria-controls="pageBacktest"
+          data-page="backtest"
+        >
+          <span class="tab-dot"></span>
+          <span>獲利回測</span>
         </button>
       </nav>
     </div>
@@ -566,6 +577,160 @@
       </section>
     </main>
 
+    <!-- ==================== 分頁 5：指標獲利回測 ==================== -->
+    <main id="pageBacktest" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnBacktest" hidden>
+      <!-- 回測參數設定卡片（4 個選項依序排列） -->
+      <section class="bt-config-card" aria-label="回測參數設定">
+        <div class="history-header">
+          <h3 class="history-title">指標獲利回測設定</h3>
+          <span class="history-hint" id="btWeightHint">套用第 4 頁權重</span>
+        </div>
+
+        <!-- 選項 1：投資區間 (1Y / 3Y / 5Y / 10Y) -->
+        <div class="bt-section">
+          <div class="bt-label-row">
+            <span class="bt-step-label">1. 投資區間</span>
+            <span class="bt-sub-hint" id="btDateRangeLabel">--</span>
+          </div>
+          <div class="bt-btn-grid bt-grid-4" role="group" aria-label="投資區間">
+            <button class="pill bt-year-btn active" data-years="1">1Y</button>
+            <button class="pill bt-year-btn" data-years="3">3Y</button>
+            <button class="pill bt-year-btn" data-years="5">5Y</button>
+            <button class="pill bt-year-btn" data-years="10">10Y</button>
+          </div>
+        </div>
+
+        <!-- 選項 2：買賣策略 (a, b, c, d) -->
+        <div class="bt-section">
+          <div class="bt-label-row">
+            <span class="bt-step-label">2. 買賣策略</span>
+            <span class="bt-sub-hint">依第 4 頁買賣指標 (-100~+100)</span>
+          </div>
+          <div class="bt-strategy-grid">
+            <label class="bt-input-box bt-buy-box">
+              <span class="bt-input-title">買進條件：指標 &gt; a</span>
+              <div class="bt-input-wrap">
+                <input type="number" id="btBuyCond" value="15" step="1" min="-100" max="100" />
+                <span class="bt-unit">分</span>
+              </div>
+            </label>
+            <label class="bt-input-box bt-buy-box">
+              <span class="bt-input-title">單次買進金額 b</span>
+              <div class="bt-input-wrap">
+                <input type="number" id="btBuyAmt" value="5" step="1" min="0" max="10000" />
+                <span class="bt-unit">萬元</span>
+              </div>
+            </label>
+            <label class="bt-input-box bt-sell-box">
+              <span class="bt-input-title">賣出條件：指標 &lt; c</span>
+              <div class="bt-input-wrap">
+                <input type="number" id="btSellCond" value="-35" step="1" min="-100" max="100" />
+                <span class="bt-unit">分</span>
+              </div>
+            </label>
+            <label class="bt-input-box bt-sell-box">
+              <span class="bt-input-title">單次賣出金額 d</span>
+              <div class="bt-input-wrap">
+                <input type="number" id="btSellAmt" value="5" step="1" min="0" max="10000" />
+                <span class="bt-unit">萬元</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- 選項 3：買進標的 (0050 / 006208) & 選項 4：交易價格 (當日收盤價) -->
+        <div class="bt-inline-sections">
+          <div class="bt-section">
+            <div class="bt-label-row">
+              <span class="bt-step-label">3. 買進標的</span>
+            </div>
+            <div class="bt-btn-grid bt-grid-2" role="group" aria-label="買進標的">
+              <button class="pill bt-etf-btn active" data-etf="0050">0050</button>
+              <button class="pill bt-etf-btn" data-etf="006208">006208</button>
+            </div>
+          </div>
+
+          <div class="bt-section">
+            <div class="bt-label-row">
+              <span class="bt-step-label">4. 交易價格</span>
+            </div>
+            <div class="bt-btn-grid bt-grid-1" role="group" aria-label="交易價格">
+              <button class="pill bt-price-btn active" data-price="close">當日收盤價</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 成交日圖（X: 投資區間日, Y: 標的每日收盤價, 買進紅o / 賣出藍x） -->
+      <section class="chart-card bt-chart-card" aria-label="成交日圖">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title" id="btChartTitle">成交日圖（0050 收盤價）</h2>
+            <p class="chart-subtitle">紅 o：買進成交日 &nbsp;·&nbsp; 藍 x：賣出成交日（含權息還原分割）</p>
+          </div>
+          <span class="point-count" id="btTradeCount">-- 筆</span>
+        </div>
+
+        <div id="btChart" class="chart-canvas trend-canvas"></div>
+
+        <div class="chart-legend bt-legend">
+          <span class="legend-item"><i class="bt-sym-buy">o</i>買進日 (<b id="btBuyCntLegend">0</b>)</span>
+          <span class="legend-item"><i class="bt-sym-sell">✕</i>賣出日 (<b id="btSellCntLegend">0</b>)</span>
+          <span class="legend-item"><i class="line-swatch swatch-fg"></i>每日收盤價</span>
+        </div>
+
+        <!-- 計算回測結果主按鈕 -->
+        <button id="btRunBtn" class="bt-run-btn" type="button">計算回測結果</button>
+      </section>
+
+      <!-- 回測績效結果（4 大項目：總投入成本 / 股息試算 / 最終資產 / 年化報酬率） -->
+      <section class="bt-results-card" id="btResultsCard" aria-label="回測績效結果">
+        <div class="history-header">
+          <h3 class="history-title">回測績效結果</h3>
+          <span class="history-hint" id="btFeeNote">手續費 0.1425% · ETF 稅 0.1%</span>
+        </div>
+
+        <div class="bt-metrics-grid">
+          <div class="bt-metric-box">
+            <div class="bt-metric-label">1. 總投入成本</div>
+            <div class="bt-metric-val" id="btResCost">--</div>
+            <div class="bt-metric-sub" id="btResCostSub">累計買進 + 費稅 − 累計賣出</div>
+          </div>
+
+          <div class="bt-metric-box">
+            <div class="bt-metric-label">2. 股息試算</div>
+            <div class="bt-metric-val tw-pos" id="btResDiv">--</div>
+            <div class="bt-metric-sub" id="btResDivSub">依歷史除息日與持股試算</div>
+          </div>
+
+          <div class="bt-metric-box">
+            <div class="bt-metric-label">3. 最終資產</div>
+            <div class="bt-metric-val" id="btResFinal">--</div>
+            <div class="bt-metric-sub" id="btResFinalSub">期末持股現值 + 累計股息</div>
+          </div>
+
+          <div class="bt-metric-box">
+            <div class="bt-metric-label">4. 年化報酬率</div>
+            <div class="bt-metric-val" id="btResIrr">--</div>
+            <div class="bt-metric-sub" id="btResIrrSub">XIRR 資金加權年化</div>
+          </div>
+        </div>
+
+        <div class="bt-footnote" id="btFootnote"></div>
+      </section>
+
+      <!-- 成交與配息明細 -->
+      <section class="history-card bt-log-card" aria-label="成交與配息明細">
+        <div class="history-header">
+          <h3 class="history-title">最近成交與配息紀錄</h3>
+          <span class="history-hint" id="btLogHint">最新 40 筆</span>
+        </div>
+        <div class="history-list bt-log-list" id="btLogList">
+          <div class="empty-state">點擊「計算回測結果」查看明細</div>
+        </div>
+      </section>
+    </main>
+
     <!-- 底部資訊列 -->
     <footer class="app-footer">
       <span>每日收盤後自動更新 · <a href="./data/latest.json" target="_blank" rel="noopener">美股 JSON</a> · <a href="./data/tw_latest.json" target="_blank" rel="noopener">台股 JSON</a></span>
@@ -575,6 +740,6 @@
     <div id="toast" class="toast hidden" role="status"></div>
   </div>
 
-  <script src="./app.js?v=20261220b"></script>
+  <script src="./app.js?v=20261225b"></script>
 </body>
 </html>
