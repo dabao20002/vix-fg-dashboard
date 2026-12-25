@@ -2187,6 +2187,14 @@ function runBacktestSimulation() {
   let sellCount = 0;
   let divCount = 0;
 
+  // 對照組：區間內每月 1 日（若休市取當月首交易日）收盤價固定買進 5 萬元，只買不賣
+  let dcaShares = 0;
+  let dcaCost = 0;
+  let dcaDividends = 0;
+  let dcaCount = 0;
+  let lastDcaMonth = "";
+  let dcaDivPtr = 0;
+
   const cashflows = [];
   const buyMarkers = [];
   const sellMarkers = [];
@@ -2224,6 +2232,25 @@ function runBacktestSimulation() {
           detail: `持股 ${formatNumber(Math.round(shares), 0)} 股 × ${ev.amount.toFixed(2)}元`,
         });
       }
+    }
+
+    // 對照組（每月定期定額）：先結算當日除息，再於每月 1 日（當月首交易日）收盤買進 5 萬元
+    while (dcaDivPtr < divList.length && divList[dcaDivPtr].date <= dateStr) {
+      const ev = divList[dcaDivPtr];
+      dcaDivPtr += 1;
+      if (dcaShares > 0 && ev.amount > 0) {
+        dcaDividends += dcaShares * Number(ev.amount);
+      }
+    }
+    const ym = dateStr.slice(0, 7);
+    const monthFirstStr = `${ym}-01`;
+    if (monthFirstStr >= actualStartStr && ym !== lastDcaMonth) {
+      lastDcaMonth = ym;
+      const dcaGross = 50000;
+      const dcaFee = Math.max(20, Math.round(dcaGross * 0.001425));
+      dcaShares += dcaGross / price;
+      dcaCost += dcaGross + dcaFee;
+      dcaCount += 1;
     }
 
     if (sig === null) continue;
@@ -2322,8 +2349,13 @@ function runBacktestSimulation() {
   const finalAssets = endingMarketValue;
   // 總淨損益 = 最終資產 + 股息 − 總投入成本
   const totalProfit = finalAssets + totalDividends - netInvestedCost;
-  // 4. 總報酬率 = (最終資產 + 股息 − 總投入成本) / 總投入成本
+  // 5. 總報酬率 = (最終資產 + 股息 − 總投入成本) / 總投入成本
   const totalReturnRate = netInvestedCost > 0 ? totalProfit / netInvestedCost : null;
+
+  // 6. 每月定期定額對照組（固定每月 1 日收盤買進 5 萬元、只買不賣）
+  const dcaFinalAssets = dcaShares * lastPrice;
+  const dcaTotalProfit = dcaFinalAssets + dcaDividends - dcaCost;
+  const dcaReturnRate = dcaCost > 0 ? dcaTotalProfit / dcaCost : null;
 
   return {
     etf: selectedBtEtf,
@@ -2353,6 +2385,11 @@ function runBacktestSimulation() {
     finalAssets,
     totalProfit,
     totalReturnRate,
+    dcaCount,
+    dcaCost,
+    dcaDividends,
+    dcaFinalAssets,
+    dcaReturnRate,
     tradeLogs,
   };
 }
@@ -2512,8 +2549,24 @@ function renderBacktestResults(res) {
   const finalSubEl = document.getElementById("btResFinalSub");
   const irrEl = document.getElementById("btResIrr");
   const irrSubEl = document.getElementById("btResIrrSub");
+  const dcaEl = document.getElementById("btResDca");
+  const dcaSubEl = document.getElementById("btResDcaSub");
   const noteEl = document.getElementById("btFootnote");
   const logEl = document.getElementById("btLogList");
+
+  // 6. 每月定期定額總報酬率（不論策略有無成交皆可顯示基準對照）
+  if (dcaEl && dcaSubEl) {
+    if (res.dcaReturnRate !== null) {
+      const dcaPct = res.dcaReturnRate * 100;
+      dcaEl.textContent = `${dcaPct >= 0 ? "+" : ""}${dcaPct.toFixed(2)}%`;
+      dcaEl.className = `bt-metric-val ${dcaPct >= 0 ? "tw-pos" : "tw-neg"}`;
+      dcaSubEl.textContent = `每月1日買5萬(${res.dcaCount}次) · 成本${formatTwdWan(res.dcaCost)} · 資產+息${formatTwdWan(res.dcaFinalAssets + res.dcaDividends)}`;
+    } else {
+      dcaEl.textContent = "--";
+      dcaEl.className = "bt-metric-val";
+      dcaSubEl.textContent = "區間內無定期定額買進日";
+    }
+  }
 
   if (res.buyCount === 0) {
     costEl.textContent = "0 元";

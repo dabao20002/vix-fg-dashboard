@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>VIX × CNN Fear &amp; Greed 儀表板</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="stylesheet" href="./style.css?v=20261225e" />
+  <link rel="stylesheet" href="./style.css?v=20261225f" />
   <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
 </head>
 <body>
@@ -716,10 +716,16 @@
             <div class="bt-metric-sub" id="btResFinalSub">期末持股現值（股數 × 收盤價）</div>
           </div>
 
-          <div class="bt-metric-box bt-metric-wide">
+          <div class="bt-metric-box">
             <div class="bt-metric-label">5. 總報酬率</div>
             <div class="bt-metric-val" id="btResIrr">--</div>
             <div class="bt-metric-sub" id="btResIrrSub">(最終資產 + 股息 − 總成本) / 總成本</div>
+          </div>
+
+          <div class="bt-metric-box bt-metric-dca">
+            <div class="bt-metric-label">6. 每月定期定額總報酬率</div>
+            <div class="bt-metric-val" id="btResDca">--</div>
+            <div class="bt-metric-sub" id="btResDcaSub">每月1日收盤買5萬・只買不賣</div>
           </div>
         </div>
 
@@ -747,6 +753,6 @@
     <div id="toast" class="toast hidden" role="status"></div>
   </div>
 
-  <script src="./app.js?v=20261225e"></script>
+  <script src="./app.js?v=20261225f"></script>
 </body>
 </html>
