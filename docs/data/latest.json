@@ -1,15 +1,15 @@
 {
   "date": "2026-12-28",
-  "vix": 17.16,
-  "vix_change": 2.34,
-  "vix_change_pct": 15.79,
+  "vix": 16.87,
+  "vix_change": 2.05,
+  "vix_change_pct": 13.83,
   "vix_zone": {
     "key": "normal",
     "en": "Normal",
     "zh": "正常區間"
   },
-  "fg_score": 54.29,
-  "fg_change": 0.0,
+  "fg_score": 51.66,
+  "fg_change": -0.14,
   "fg_rating": "neutral",
   "fg_zone": {
     "key": "neutral",
@@ -24,7 +24,7 @@
   "taiex_change_pct": -0.45,
   "previous_date": "2026-12-24",
   "total_records": 284,
-  "updated_at": "2026-12-28T09:34:27Z",
+  "updated_at": "2026-12-28T14:27:51Z",
   "sources": {
     "vix": "yahoo_finance",
     "fg": "cnn_dataviz",
