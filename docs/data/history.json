@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T14:27:51Z",
+  "updated_at": "2026-12-28T22:05:39Z",
   "sources": {
     "vix": "yahoo_finance",
     "fg": "cnn_dataviz",
@@ -2267,17 +2267,17 @@
     {
       "date": "2026-12-24",
       "vix": 14.82,
-      "fg_score": 51.8,
+      "fg_score": 52.4,
       "fg_rating": "neutral",
       "sp500": 7430.93,
       "taiex": 38040.02
     },
     {
       "date": "2026-12-28",
-      "vix": 16.87,
-      "fg_score": 51.66,
+      "vix": 15.43,
+      "fg_score": 52.29,
       "fg_rating": "neutral",
-      "sp500": null,
+      "sp500": 7418.97,
       "taiex": 37870.34
     }
   ]
