@@ -1,30 +1,30 @@
 {
   "date": "2026-12-30",
-  "vix": 15.59,
-  "vix_change": 0.04,
-  "vix_change_pct": 0.26,
+  "vix": 16.82,
+  "vix_change": 1.27,
+  "vix_change_pct": 8.17,
   "vix_zone": {
     "key": "normal",
     "en": "Normal",
     "zh": "正常區間"
   },
-  "fg_score": 51.46,
-  "fg_change": 0.0,
-  "fg_rating": "neutral",
+  "fg_score": 44.43,
+  "fg_change": -6.83,
+  "fg_rating": "fear",
   "fg_zone": {
-    "key": "neutral",
-    "en": "Neutral",
-    "zh": "中性"
+    "key": "fear",
+    "en": "Fear",
+    "zh": "恐慌"
   },
-  "sp500": null,
-  "sp500_change": 0.0,
-  "sp500_change_pct": 0.0,
+  "sp500": 7331.44,
+  "sp500_change": -61.96,
+  "sp500_change_pct": -0.84,
   "taiex": 39075.91,
   "taiex_change": 301.47,
   "taiex_change_pct": 0.78,
   "previous_date": "2026-12-29",
   "total_records": 286,
-  "updated_at": "2026-12-30T14:24:16Z",
+  "updated_at": "2026-12-30T23:41:01Z",
   "sources": {
     "vix": "yahoo_finance",
     "fg": "cnn_dataviz",
