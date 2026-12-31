@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-30T23:41:01Z",
+  "updated_at": "2026-12-31T09:15:59Z",
   "sources": {
     "vix": "yahoo_finance",
     "fg": "cnn_dataviz",
     "sp500": "yahoo_finance",
     "taiex": "yahoo_finance"
   },
-  "count": 286,
+  "count": 287,
   "records": [
     {
       "date": "2025-11-10",
@@ -2295,6 +2295,14 @@
       "fg_rating": "fear",
       "sp500": 7331.44,
       "taiex": 39075.91
+    },
+    {
+      "date": "2026-12-31",
+      "vix": 17.78,
+      "fg_score": 44.43,
+      "fg_rating": "fear",
+      "sp500": null,
+      "taiex": 38835.27
     }
   ]
 }
